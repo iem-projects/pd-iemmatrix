@@ -483,6 +483,7 @@ static void mtx_convolver_tilde_read(t_mtx_convolver_tilde *x,
 
 static void *mtx_convolver_tilde_new(t_symbol *s, int argc, t_atom *argv)
 {
+  t_symbol     *sym_signal = gensym("signal");
   setmultiout_f setmultiout =
       (CLASS_MULTICHANNEL) ? iemmatrix_getpdfun("signal_setmultiout") : 0;
   t_mtx_convolver_tilde *x              = 0;
@@ -531,14 +532,14 @@ static void *mtx_convolver_tilde_new(t_symbol *s, int argc, t_atom *argv)
       x->outs = (o > 1) ? o : 1;
     }
     for (unsigned int i = 0; i < x->ins; i++) {
-      inlet_new(&x->x_obj, &x->x_obj.ob_pd, &s_signal, &s_signal);
+      inlet_new(&x->x_obj, &x->x_obj.ob_pd, sym_signal, sym_signal);
     }
     for (unsigned int i = 0; i < x->outs; i++) {
-      outlet_new(&x->x_obj, &s_signal);
+      outlet_new(&x->x_obj, sym_signal);
     }
   } else {
-    inlet_new(&x->x_obj, &x->x_obj.ob_pd, &s_signal, &s_signal);
-    outlet_new(&x->x_obj, &s_signal);
+    inlet_new(&x->x_obj, &x->x_obj.ob_pd, sym_signal, sym_signal);
+    outlet_new(&x->x_obj, sym_signal);
   }
   x->x_canvas       = canvas_getcurrent();
   x->coherent_xfade = 1;

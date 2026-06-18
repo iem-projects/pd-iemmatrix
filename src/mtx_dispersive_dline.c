@@ -211,7 +211,7 @@ static void *mtx_dispersive_dline_new(t_symbol *s, int argc, t_atom *argv)
   t_atom  resize_msg[2];
   (void)s; /* unused */
 
-  x->list_outlet = outlet_new(&x->x_obj, &s_list);
+  x->list_outlet = outlet_new(&x->x_obj, gensym("list"));
 
   switch ((argc > 2) ? 2 : argc) {
   case 2:

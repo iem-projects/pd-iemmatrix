@@ -72,7 +72,7 @@ static void *newMTXMinMax(t_symbol *s)
   mtx_minmax_obj->max_outlet =
       outlet_new(&mtx_minmax_obj->x_obj, gensym("matrix"));
 
-  if ((NULL != s) && (&s_ != s) && (NULL != s->s_name)) {
+  if ((NULL != s) && (gensym("") != s) && (NULL != s->s_name)) {
     mTXSetMinMaxMode(mtx_minmax_obj, s);
   }
 

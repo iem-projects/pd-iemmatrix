@@ -1005,6 +1005,7 @@ static void *matrix_multilde_new(t_symbol *s, int argc, t_atom *argv)
   t_float            interpoltime = 0.;
   int                compat       = IEMMATRIX;
   int                i;
+  t_symbol          *sym_signal = gensym("signal");
 
   t_atom *ap_in, *ap_out, *ap_time;
 
@@ -1165,11 +1166,11 @@ static void *matrix_multilde_new(t_symbol *s, int argc, t_atom *argv)
     portsOut = 1;
   i = portsIn - !!x->x_compat;
   while (i--) {
-    inlet_new(&x->x_obj, &x->x_obj.ob_pd, &s_signal, &s_signal);
+    inlet_new(&x->x_obj, &x->x_obj.ob_pd, sym_signal, sym_signal);
   }
   i = portsOut;
   while (i--) {
-    outlet_new(&x->x_obj, &s_signal);
+    outlet_new(&x->x_obj, sym_signal);
   }
 
   /* creating the matrix-inlet for [matrix~] */
@@ -1179,7 +1180,7 @@ static void *matrix_multilde_new(t_symbol *s, int argc, t_atom *argv)
 
   /* creating time-inlet (not for [matrix_mul_linie~]) */
   if (x->x_compat != IEM_MATRIX) {
-    inlet_new(&x->x_obj, &x->x_obj.ob_pd, &s_float, gensym("time"));
+    inlet_new(&x->x_obj, &x->x_obj.ob_pd, gensym("float"), gensym("time"));
   }
 
   /* setting up internal values */

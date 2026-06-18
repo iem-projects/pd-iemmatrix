@@ -38,7 +38,7 @@ static void     mtx_print(t_mtxprint *x, t_symbol *s, int argc, t_atom *argv)
 static void *mtx_print_new(t_symbol *s)
 {
   t_mtxprint *x = (t_mtxprint *)pd_new(mtx_print_class);
-  x->x_s        = (s && s != &s_) ? s : gensym("matrix");
+  x->x_s        = (s && s != gensym("")) ? s : gensym("matrix");
   return (x);
 }
 void mtx_print_setup(void)

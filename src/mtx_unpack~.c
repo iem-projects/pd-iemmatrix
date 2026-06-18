@@ -201,7 +201,7 @@ void *mtx_unpack_new(t_symbol *s, int argc, t_atom *argv)
 
   num_chan = x->num_ports;
   while (num_chan--) {
-    outlet_new(&x->x_obj, &s_signal);
+    outlet_new(&x->x_obj, gensym("signal"));
   }
 
   return (void *)x;

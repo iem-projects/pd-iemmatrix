@@ -301,8 +301,8 @@ static void mtx_sndfileread_free(t_mtx_sndfileread *x)
 static void *mtx_sndfileread_new(void)
 {
   t_mtx_sndfileread *x  = (t_mtx_sndfileread *)pd_new(mtx_sndfileread_class);
-  x->x_message_outlet   = outlet_new(&x->x_ob, &s_list);
-  x->x_readybang_outlet = outlet_new(&x->x_ob, &s_bang);
+  x->x_message_outlet   = outlet_new(&x->x_ob, gensym("list"));
+  x->x_readybang_outlet = outlet_new(&x->x_ob, gensym("bang"));
   x->x_sndfileread      = 0;
   if (!(my_open && my_close && my_readf_float)) {
     static int warn_sndfile = 1;

@@ -3,6 +3,11 @@
 # setup: 'apt install pre-commit; pre-commit install'
 # docs : https://pre-commit.com/
 repos:
+# consistent formatting
+- repo: https://github.com/pre-commit/mirrors-clang-format
+  rev: v22.1.5
+  hooks:
+  - id: clang-format
 - repo: https://github.com/pre-commit/pre-commit-hooks
   rev: v4.5.0
   hooks:

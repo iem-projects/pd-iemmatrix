@@ -14,7 +14,6 @@
  *
  ******************************************************/
 
-
 /* ------------------------ mtx_dispersive_dline~ ----------------------------- */
 
 /* builds a tap vector with first order all-passes A instead of unit delays.
@@ -44,152 +43,151 @@ outlet: C rows and L columns matrix with current state of the dispersive delay
 static t_class *mtx_dispersive_dline_class;
 
 typedef struct _mtx_dispersive_dline {
-  t_object x_obj;
-  t_float lambda;
-  int length;
-  int channels;
-  int size;
-  t_float *z;
-  t_float *tap;
-  t_atom *list_out;
+  t_object  x_obj;
+  t_float   lambda;
+  int       length;
+  int       channels;
+  int       size;
+  t_float  *z;
+  t_float  *tap;
+  t_atom   *list_out;
   t_outlet *list_outlet;
 } t_mtx_dispersive_dline;
 
-static void mtx_dispersive_dline_bang (t_mtx_dispersive_dline *x)
+static void mtx_dispersive_dline_bang(t_mtx_dispersive_dline *x)
 {
-  int count;
+  int     count;
   t_atom *list = x->list_out;
-  SETFLOAT(list, (t_float) x->channels);
-  SETFLOAT(list+1, (t_float) x->length);
+  SETFLOAT(list, (t_float)x->channels);
+  SETFLOAT(list + 1, (t_float)x->length);
 
-  list+=2;
-  for (count=0; count < x->size; count++) {
-    SETFLOAT(&list[count],x->tap[count]);
+  list += 2;
+  for (count = 0; count < x->size; count++) {
+    SETFLOAT(&list[count], x->tap[count]);
   }
-  outlet_anything (x->list_outlet, gensym("matrix"), x->size+2, x->list_out);
-
+  outlet_anything(x->list_outlet, gensym("matrix"), x->size + 2, x->list_out);
 }
 
 static void mtx_dispersive_dline_set_lambda(t_mtx_dispersive_dline *x,
-    t_floatarg f)
+                                            t_floatarg              f)
 {
-  if ((f<1.0f)&&(f>-1.0f)) {
+  if ((f < 1.0f) && (f > -1.0f)) {
     x->lambda = f;
   } else {
-    pd_error(x, "[mtx_dispersive_dline]: stable allpass coefficient must be -1<lambda<1");
+    pd_error(x, "[mtx_dispersive_dline]: stable allpass coefficient must be "
+                "-1<lambda<1");
   }
 }
 
 static void mtx_dispersive_dline_reset(t_mtx_dispersive_dline *x)
 {
   int count;
-  for (count=0; count<x->size; count++) {
-    x->tap[count]=0;
-    x->z[count]=0;
+  for (count = 0; count < x->size; count++) {
+    x->tap[count] = 0;
+    x->z[count]   = 0;
   }
 }
 
 static void mtx_dispersive_dline_delete(t_mtx_dispersive_dline *x)
 {
-  if(x->list_out) {
-    freebytes(x->list_out, sizeof(t_atom)*(x->size+2));
+  if (x->list_out) {
+    freebytes(x->list_out, sizeof(t_atom) * (x->size + 2));
   }
-  if(x->tap) {
-    freebytes(x->tap, sizeof(t_float)*x->size);
+  if (x->tap) {
+    freebytes(x->tap, sizeof(t_float) * x->size);
   }
-  if(x->z) {
-    freebytes(x->z, sizeof(t_float)*x->size);
+  if (x->z) {
+    freebytes(x->z, sizeof(t_float) * x->size);
   }
-  x->z=0;
-  x->tap=0;
-  x->list_out=0;
+  x->z        = 0;
+  x->tap      = 0;
+  x->list_out = 0;
 }
 
-
-static void mtx_dispersive_dline_resize(t_mtx_dispersive_dline *x,
-                                        t_symbol *s,
+static void mtx_dispersive_dline_resize(t_mtx_dispersive_dline *x, t_symbol *s,
                                         int argc, t_atom *argv)
 {
-  int length=(int)atom_getfloat(argv);
-  int channels=x->channels;
-  int size=length*channels;
+  int length   = (int)atom_getfloat(argv);
+  int channels = x->channels;
+  int size     = length * channels;
   (void)s; /* unused */
 
-  if (argc>1) {
-    channels=(int)atom_getfloat(argv+1);
-    size=length*channels;
-    if ((channels<1)||(channels>1000)) {
-      pd_error(x, "[mtx_dispersive_dline]: number of channels (input rows) must lie between 1 and 1000!");
+  if (argc > 1) {
+    channels = (int)atom_getfloat(argv + 1);
+    size     = length * channels;
+    if ((channels < 1) || (channels > 1000)) {
+      pd_error(x, "[mtx_dispersive_dline]: number of channels (input rows) "
+                  "must lie between 1 and 1000!");
       return;
     }
   }
 
-  if ((length<1)||(length>10000)) {
+  if ((length < 1) || (length > 10000)) {
     pd_error(x, "[mtx_dispersive_dline]: length not between 1 and 10000!");
     return;
   }
-  if ((x->size!=size)) {
+  if ((x->size != size)) {
     mtx_dispersive_dline_delete(x);
-    if(!(x->list_out=(t_atom*) getbytes(sizeof(t_atom)*(size+2)))) {
+    if (!(x->list_out = (t_atom *)getbytes(sizeof(t_atom) * (size + 2)))) {
       pd_error(x, "[mtx_dispersive_dline]: out of memory");
       mtx_dispersive_dline_delete(x);
       return;
     }
-    if(!(x->tap=(t_float*) getbytes(sizeof(t_float)*size))) {
+    if (!(x->tap = (t_float *)getbytes(sizeof(t_float) * size))) {
       pd_error(x, "[mtx_dispersive_dline]: out of memory");
       mtx_dispersive_dline_delete(x);
       return;
     }
-    if(!(x->z = (t_float*) getbytes(sizeof(t_float)*size))) {
+    if (!(x->z = (t_float *)getbytes(sizeof(t_float) * size))) {
       pd_error(x, "[mtx_dispersive_dline]: out of memory");
       mtx_dispersive_dline_delete(x);
       return;
     }
-    x->length=length;
-    x->channels=channels;
-    x->size=size;
+    x->length   = length;
+    x->channels = channels;
+    x->size     = size;
   }
 }
 
-static void allpass_chain_cycle (t_float x, t_float *y, t_float *z, int n,
-                                 t_float a)
+static void allpass_chain_cycle(t_float x, t_float *y, t_float *z, int n,
+                                t_float a)
 {
   t_float w, in;
-  int c;
+  int     c;
   in = y[0] = x;
   // z[0] unused here
-  for (c=1; c<n; c++) {
+  for (c = 1; c < n; c++) {
     w  = in + a * z[c];
     in = y[c] = z[c] - a * w;
-    z[c] = w;
+    z[c]      = w;
   }
 }
 
-static void mtx_dispersive_dline_matrix(t_mtx_dispersive_dline *x,
-                                        t_symbol *s,
+static void mtx_dispersive_dline_matrix(t_mtx_dispersive_dline *x, t_symbol *s,
                                         int argc, t_atom *argv)
 {
-  int channels=(int)atom_getfloat(argv);
-  int samples=(int)atom_getfloat(argv+1);
-  int c,n,n2;
+  int    channels = (int)atom_getfloat(argv);
+  int    samples  = (int)atom_getfloat(argv + 1);
+  int    c, n, n2;
   t_atom resize_msg[2];
   (void)s; /* unused */
 
-  if(iemmatrix_check(x, s, argc, argv, 0))return;
+  if (iemmatrix_check(x, s, argc, argv, 0))
+    return;
 
-  logpost(x, 4, "%d samples, %d channels",samples,channels);
+  logpost(x, 4, "%d samples, %d channels", samples, channels);
 
-  SETFLOAT(resize_msg,(t_float)x->length);
-  SETFLOAT(resize_msg+1,(t_float)channels);
-  mtx_dispersive_dline_resize(x,gensym("resize"),2,resize_msg);
+  SETFLOAT(resize_msg, (t_float)x->length);
+  SETFLOAT(resize_msg + 1, (t_float)channels);
+  mtx_dispersive_dline_resize(x, gensym("resize"), 2, resize_msg);
 
-  logpost(x, 4, "%d new size",x->size);
+  logpost(x, 4, "%d new size", x->size);
 
-  argv+=2;
-  for (c=0, n2=0; c<x->size; c+=x->length) {
-    for (n=0; n<samples; n++, n2++) {
-      allpass_chain_cycle (atom_getfloat(argv+n2),x->tap+c,x->z+c,x->length,
-                           x->lambda);
+  argv += 2;
+  for (c = 0, n2 = 0; c < x->size; c += x->length) {
+    for (n = 0; n < samples; n++, n2++) {
+      allpass_chain_cycle(atom_getfloat(argv + n2), x->tap + c, x->z + c,
+                          x->length, x->lambda);
     }
   }
 
@@ -206,64 +204,56 @@ static void mtx_dispersive_dline_helper(void)
 
 static void *mtx_dispersive_dline_new(t_symbol *s, int argc, t_atom *argv)
 {
-  t_mtx_dispersive_dline *x = (t_mtx_dispersive_dline *)pd_new(
-                                mtx_dispersive_dline_class);
-  t_float length=1;
-  t_float lambda=0;
-  t_atom resize_msg[2];
+  t_mtx_dispersive_dline *x =
+      (t_mtx_dispersive_dline *)pd_new(mtx_dispersive_dline_class);
+  t_float length = 1;
+  t_float lambda = 0;
+  t_atom  resize_msg[2];
   (void)s; /* unused */
 
   x->list_outlet = outlet_new(&x->x_obj, &s_list);
 
-  switch ((argc>2)?2:argc) {
+  switch ((argc > 2) ? 2 : argc) {
   case 2:
-    lambda=atom_getfloat(argv+1);
+    lambda = atom_getfloat(argv + 1);
     /* fall through */
-  case 1:
-    length=atom_getfloat(argv);
+  case 1: length = atom_getfloat(argv);
   }
 
-  x->length=0;
-  x->channels=0;
-  x->size=0;
-  x->z=0;
-  x->tap=0;
-  x->list_out=0;
-  mtx_dispersive_dline_set_lambda (x,lambda);
-  SETFLOAT(resize_msg,(t_float)length);
-  SETFLOAT(resize_msg+1,(t_float)1);
-  mtx_dispersive_dline_resize (x,gensym("resize"),2,resize_msg);
-  mtx_dispersive_dline_reset (x);
+  x->length   = 0;
+  x->channels = 0;
+  x->size     = 0;
+  x->z        = 0;
+  x->tap      = 0;
+  x->list_out = 0;
+  mtx_dispersive_dline_set_lambda(x, lambda);
+  SETFLOAT(resize_msg, (t_float)length);
+  SETFLOAT(resize_msg + 1, (t_float)1);
+  mtx_dispersive_dline_resize(x, gensym("resize"), 2, resize_msg);
+  mtx_dispersive_dline_reset(x);
   return (x);
 }
 
 void mtx_dispersive_dline_setup(void)
 {
   mtx_dispersive_dline_class = class_new(
-                                 gensym("mtx_dispersive_dline"),
-                                 (t_newmethod)mtx_dispersive_dline_new,
-                                 (t_method)mtx_dispersive_dline_delete,
-                                 sizeof(t_mtx_dispersive_dline),
-                                 CLASS_DEFAULT,
-                                 A_GIMME,0);
-  class_addmethod (mtx_dispersive_dline_class,
-                   (t_method) mtx_dispersive_dline_matrix,
-                   gensym("matrix"),A_GIMME,0);
-  class_addmethod (mtx_dispersive_dline_class,
-                   (t_method) mtx_dispersive_dline_reset,
-                   gensym("reset"), 0);
-  class_addmethod (mtx_dispersive_dline_class,
-                   (t_method) mtx_dispersive_dline_resize,
-                   gensym("resize"), A_GIMME,0);
-  class_addmethod (mtx_dispersive_dline_class,
-                   (t_method) mtx_dispersive_dline_set_lambda,
-                   gensym("lambda"), A_DEFFLOAT,0);
+      gensym("mtx_dispersive_dline"), (t_newmethod)mtx_dispersive_dline_new,
+      (t_method)mtx_dispersive_dline_delete, sizeof(t_mtx_dispersive_dline),
+      CLASS_DEFAULT, A_GIMME, 0);
+  class_addmethod(mtx_dispersive_dline_class,
+                  (t_method)mtx_dispersive_dline_matrix, gensym("matrix"),
+                  A_GIMME, 0);
+  class_addmethod(mtx_dispersive_dline_class,
+                  (t_method)mtx_dispersive_dline_reset, gensym("reset"), 0);
+  class_addmethod(mtx_dispersive_dline_class,
+                  (t_method)mtx_dispersive_dline_resize, gensym("resize"),
+                  A_GIMME, 0);
+  class_addmethod(mtx_dispersive_dline_class,
+                  (t_method)mtx_dispersive_dline_set_lambda, gensym("lambda"),
+                  A_DEFFLOAT, 0);
 
   class_addmethod(mtx_dispersive_dline_class,
                   (t_method)mtx_dispersive_dline_helper, gensym("help"), 0);
 }
 
-void iemtx_dispersive_dline_setup(void)
-{
-  mtx_dispersive_dline_setup();
-}
+void iemtx_dispersive_dline_setup(void) { mtx_dispersive_dline_setup(); }

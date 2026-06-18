@@ -15,7 +15,8 @@
 
 /* mtx_sqrt: B=sqrt(A); */
 
-static t_float unop(t_float f) {
+static t_float unop(t_float f)
+{
 #if PD_FLOATSIZE == 32
   return sqrtf(f);
 #else
@@ -23,13 +24,9 @@ static t_float unop(t_float f) {
 #endif
 }
 
-
 void mtx_sqrt_setup(void)
 {
-  iemmatrix_unop_setup("mtx_sqrt", 0, unop, (char*)0);
+  iemmatrix_unop_setup("mtx_sqrt", 0, unop, (char *)0);
 }
 
-void iemtx_sqrt_setup(void)
-{
-  mtx_sqrt_setup();
-}
+void iemtx_sqrt_setup(void) { mtx_sqrt_setup(); }

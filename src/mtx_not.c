@@ -17,16 +17,14 @@
 
 #define MTX_ALMOSTZERO 1e-19
 
-static t_float unop(t_float f) {
-  return (t_float)(f<MTX_ALMOSTZERO&&f>-MTX_ALMOSTZERO);
+static t_float unop(t_float f)
+{
+  return (t_float)(f < MTX_ALMOSTZERO && f > -MTX_ALMOSTZERO);
 }
 
 void mtx_not_setup(void)
 {
-  iemmatrix_unop_setup("mtx_not", 0, unop, "mtx_!", (char*)0);
+  iemmatrix_unop_setup("mtx_not", 0, unop, "mtx_!", (char *)0);
 }
 
-void iemtx_not_setup(void)
-{
-  mtx_not_setup();
-}
+void iemtx_not_setup(void) { mtx_not_setup(); }

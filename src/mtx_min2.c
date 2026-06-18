@@ -13,17 +13,11 @@
  */
 #include "iemmatrix.h"
 
-static t_float binop(t_float f1, t_float f2) {
-  return (f1<f2)?f1:f2;
-}
-
+static t_float binop(t_float f1, t_float f2) { return (f1 < f2) ? f1 : f2; }
 
 void mtx_min2_setup(void)
 {
-  iemmatrix_binop_setup("mtx_min2", 0, binop, (char*)0);
+  iemmatrix_binop_setup("mtx_min2", 0, binop, (char *)0);
 }
 
-void iemtx_min2_setup(void)
-{
-  mtx_min2_setup();
-}
+void iemtx_min2_setup(void) { mtx_min2_setup(); }

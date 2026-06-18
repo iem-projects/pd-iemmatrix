@@ -13,17 +13,11 @@
  */
 #include "iemmatrix.h"
 
-static t_float binop(t_float f1, t_float f2) {
-  return f1!=f2;
-}
-
+static t_float binop(t_float f1, t_float f2) { return f1 != f2; }
 
 void mtx_neq_setup(void)
 {
-  iemmatrix_binop_setup("mtx_neq", 0, binop, "mtx_!=", (char*)0);
+  iemmatrix_binop_setup("mtx_neq", 0, binop, "mtx_!=", (char *)0);
 }
 
-void iemtx_neq_setup(void)
-{
-  mtx_neq_setup();
-}
+void iemtx_neq_setup(void) { mtx_neq_setup(); }

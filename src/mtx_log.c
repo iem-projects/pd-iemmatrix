@@ -15,7 +15,8 @@
 
 /* mtx_log: B=log(A); */
 
-static t_float unop(t_float f) {
+static t_float unop(t_float f)
+{
 #if PD_FLOATSIZE == 32
   return logf(f);
 #else
@@ -23,13 +24,9 @@ static t_float unop(t_float f) {
 #endif
 }
 
-
 void mtx_log_setup(void)
 {
-  iemmatrix_unop_setup("mtx_log", 0, unop, (char*)0);
+  iemmatrix_unop_setup("mtx_log", 0, unop, (char *)0);
 }
 
-void iemtx_log_setup(void)
-{
-  mtx_log_setup();
-}
+void iemtx_log_setup(void) { mtx_log_setup(); }

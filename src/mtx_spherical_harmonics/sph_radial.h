@@ -15,12 +15,12 @@
 #ifndef __SPH_RADIAL_H__
 #define __SPH_RADIAL_H__
 
-void sphBessel (double x, double *y, int n);
+void sphBessel(double x, double *y, int n);
 
-void sphNeumann (double x, double *y, int n);
+void sphNeumann(double x, double *y, int n);
 
-void sphBesselDiff (double x, double *y, int n);
+void sphBesselDiff(double x, double *y, int n);
 
-void sphNeumannDiff (double x, double *y, int n);
+void sphNeumannDiff(double x, double *y, int n);
 
-#endif  // __SPH_RADIAL_H__
+#endif // __SPH_RADIAL_H__

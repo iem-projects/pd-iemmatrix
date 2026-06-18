@@ -12,25 +12,24 @@
  * the "LICENSE" file.
  */
 
-
 #ifndef _sharmonics_normalization_h__
 #define _sharmonics_normalization_h__
 #include <math.h>
 #include <stdlib.h>
 
 typedef enum _SHNormType_ {
-        N3D,
-        N3D4PI,
-        SN3D,
+  N3D,
+  N3D4PI,
+  SN3D,
 } SHNormType;
 
 typedef struct _SHNorml_ {
   double *n;
-  size_t nmax;
+  size_t  nmax;
 } SHNorml;
 
-SHNorml *sharmonics_normalization_new (const size_t nmax, const SHNormType type);
+SHNorml *sharmonics_normalization_new(const size_t nmax, const SHNormType type);
 
-void sharmonics_normalization_free (SHNorml *wn);
+void sharmonics_normalization_free(SHNorml *wn);
 
 #endif

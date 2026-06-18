@@ -15,7 +15,8 @@
 
 /* mtx_abs: B=abs(A); */
 
-static t_float unop(t_float f) {
+static t_float unop(t_float f)
+{
 #if PD_FLOATSIZE == 32
   return fabsf(f);
 #else
@@ -23,13 +24,9 @@ static t_float unop(t_float f) {
 #endif
 }
 
-
 void mtx_abs_setup(void)
 {
-  iemmatrix_unop_setup("mtx_abs", 0, unop, (char*)0);
+  iemmatrix_unop_setup("mtx_abs", 0, unop, (char *)0);
 }
 
-void iemtx_abs_setup(void)
-{
-  mtx_abs_setup();
-}
+void iemtx_abs_setup(void) { mtx_abs_setup(); }

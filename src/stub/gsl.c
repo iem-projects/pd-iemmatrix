@@ -1,11 +1,11 @@
 #ifdef HAVE_LIBGSL
-#include <gsl/gsl_linalg.h>
-#include <gsl/gsl_eigen.h>
-#include <gsl/gsl_sf_bessel.h>
+# include <gsl/gsl_linalg.h>
+# include <gsl/gsl_eigen.h>
+# include <gsl/gsl_sf_bessel.h>
 
 # undef STUB
-# define STUB(x) \
-  void* iemmatrix_##x() { return x; }
+# define STUB(x)                                                               \
+   void* iemmatrix_##x() { return x; }
 
 STUB(gsl_sf_bessel_Jn);
 STUB(gsl_sf_bessel_Yn);

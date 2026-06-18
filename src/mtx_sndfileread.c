@@ -5,17 +5,17 @@
 #ifdef HAVE_SNDFILE_H
 # include <sndfile.h>
 #else
-typedef struct sf_private_tag   SNDFILE;
-typedef int64_t sf_count_t;
-typedef struct
-{    sf_count_t  frames ;     /* Used to be called samples. */
-  int         samplerate ;
-  int         channels ;
-  int         format ;
-  int         sections ;
-  int         seekable ;
-} SF_INFO ;
-#define SFM_READ 0x10
+typedef struct sf_private_tag SNDFILE;
+typedef int64_t               sf_count_t;
+typedef struct {
+  sf_count_t frames; /* Used to be called samples. */
+  int        samplerate;
+  int        channels;
+  int        format;
+  int        sections;
+  int        seekable;
+} SF_INFO;
+# define SFM_READ 0x10
 #endif
 
 #ifdef __WIN32__
@@ -115,207 +115,212 @@ typedef struct
 //          };
 //
 
+typedef SNDFILE *(*t_sf_open)(const char *, int, SF_INFO *);
+typedef SNDFILE *(*t_sf_close)(SNDFILE *);
+typedef sf_count_t (*t_sf_readf_float)(SNDFILE *, float *, sf_count_t);
 
-typedef SNDFILE*(*t_sf_open)(const char*, int, SF_INFO*);
-typedef SNDFILE*(*t_sf_close)(SNDFILE*);
-typedef sf_count_t(*t_sf_readf_float)(SNDFILE*, float*, sf_count_t) ;
-
-static t_sf_open my_open = 0;
-static t_sf_close my_close = 0;
+static t_sf_open        my_open        = 0;
+static t_sf_close       my_close       = 0;
 static t_sf_readf_float my_readf_float = 0;
 
 static t_class *mtx_sndfileread_class;
 
 typedef struct mtx_sndfileread {
-  t_object x_ob;
-  SNDFILE *x_sndfileread;
-  SF_INFO x_sfinfo;
+  t_object  x_ob;
+  SNDFILE  *x_sndfileread;
+  SF_INFO   x_sfinfo;
   t_outlet *x_message_outlet;
   t_outlet *x_readybang_outlet;
   t_canvas *x_canvas;
-  float *x_float;
-  t_atom *x_outlist;
-  int num_chan;
-  int num_frames;
+  float    *x_float;
+  t_atom   *x_outlist;
+  int       num_chan;
+  int       num_frames;
 } t_mtx_sndfileread;
 
-
-static void mtx_sndfileread_close (t_mtx_sndfileread *x)
+static void mtx_sndfileread_close(t_mtx_sndfileread *x)
 {
-  if(my_close && x->x_sndfileread) {
-    my_close (x->x_sndfileread);
+  if (my_close && x->x_sndfileread) {
+    my_close(x->x_sndfileread);
   }
-  x->x_sndfileread=0;
+  x->x_sndfileread = 0;
 
-  if(x->x_outlist) {
-    freebytes(x->x_outlist, sizeof(t_atom)*(2+x->num_chan*x->num_frames));
+  if (x->x_outlist) {
+    freebytes(x->x_outlist, sizeof(t_atom) * (2 + x->num_chan * x->num_frames));
   }
-  x->x_outlist=0;
+  x->x_outlist = 0;
 
-  if(x->x_float) {
-    freebytes(x->x_float, sizeof(float)*(x->num_chan*x->num_frames));
+  if (x->x_float) {
+    freebytes(x->x_float, sizeof(float) * (x->num_chan * x->num_frames));
   }
-  x->x_float=0;
+  x->x_float = 0;
 }
 
 typedef int (*fdclose_fun_t)(int fd);
-static void mtx_sndfileread_open (t_mtx_sndfileread *x, t_symbol *s,
-                                  t_symbol*type)
+static void mtx_sndfileread_open(t_mtx_sndfileread *x, t_symbol *s,
+                                 t_symbol *type)
 {
   static fdclose_fun_t myclose = 0;
   (void)type; /* unused */
-  if(!myclose)
+  if (!myclose)
     myclose = (fdclose_fun_t)iemmatrix_getpdfun("sys_close");
-  if(!myclose)
+  if (!myclose)
     myclose = close;
   char filenamebuf[MAXPDSTRING], *filenamebufptr;
-  int fd;
+  int  fd;
 
   mtx_sndfileread_close(x);
 
-  if(!my_open) {
+  if (!my_open) {
     pd_error(x, "[mtx_sndfileread] missing libsndfile");
     return;
   }
 
   /* directory, filename, extension, dirresult, nameresult, unsigned int size, int bin */
-  fd=canvas_open(x->x_canvas, s->s_name, "", filenamebuf, &filenamebufptr,
-                 MAXPDSTRING, 1);
-  if(fd<0) {
-    pd_error(x, "[mtx_sndfileread]: failed to open %s : %s", s->s_name, filenamebuf);
+  fd = canvas_open(x->x_canvas, s->s_name, "", filenamebuf, &filenamebufptr,
+                   MAXPDSTRING, 1);
+  if (fd < 0) {
+    pd_error(x, "[mtx_sndfileread]: failed to open %s : %s", s->s_name,
+             filenamebuf);
     return;
   }
   myclose(fd);
-  if(!filenamebufptr[-1]) {
-    filenamebufptr[-1]='/';
+  if (!filenamebufptr[-1]) {
+    filenamebufptr[-1] = '/';
   }
-  if (!(x->x_sndfileread = my_open (filenamebuf, SFM_READ, &x->x_sfinfo))) {
-    pd_error(x, "[mtx_sndfileread]: failed to sfopen %s : %s", s->s_name, filenamebuf);
+  if (!(x->x_sndfileread = my_open(filenamebuf, SFM_READ, &x->x_sfinfo))) {
+    pd_error(x, "[mtx_sndfileread]: failed to sfopen %s : %s", s->s_name,
+             filenamebuf);
     mtx_sndfileread_close(x);
     return;
   }
   x->num_chan = x->x_sfinfo.channels;
 }
 
-static void mtx_sndfileread_frame (t_mtx_sndfileread *x)
+static void mtx_sndfileread_frame(t_mtx_sndfileread *x)
 {
-  int n;
+  int     n;
   t_atom *ptr;
 
-  if ((!x->x_sndfileread)||(x->num_chan<=0)) {
-    pd_error(x, "[mtx_sndfileread] read_frame: no or damaged file opened for reading");
+  if ((!x->x_sndfileread) || (x->num_chan <= 0)) {
+    pd_error(
+        x,
+        "[mtx_sndfileread] read_frame: no or damaged file opened for reading");
     return;
   }
 
-  if (!(x->x_float)||(x->num_frames<1)) {
-    if(!(x->x_outlist=(t_atom*)getbytes(sizeof(t_atom)*(2+x->num_chan)))) {
+  if (!(x->x_float) || (x->num_frames < 1)) {
+    if (!(x->x_outlist =
+              (t_atom *)getbytes(sizeof(t_atom) * (2 + x->num_chan)))) {
       pd_error(x, "[mtx_sndfileread] read_frame: out of memory!");
       return;
     }
-    if (!(x->x_float=(float*)getbytes(sizeof(float)*x->num_chan))) {
-      freebytes(x->x_outlist,sizeof(t_atom)*(2+x->num_chan));
-      x->x_outlist=0;
+    if (!(x->x_float = (float *)getbytes(sizeof(float) * x->num_chan))) {
+      freebytes(x->x_outlist, sizeof(t_atom) * (2 + x->num_chan));
+      x->x_outlist = 0;
       pd_error(x, "[mtx_sndfileread] read_frame: out of memory!!");
       return;
     }
-    x->num_frames=1;
+    x->num_frames = 1;
   }
 
-  if (my_readf_float(x->x_sndfileread, x->x_float, (sf_count_t)1)<1) {
+  if (my_readf_float(x->x_sndfileread, x->x_float, (sf_count_t)1) < 1) {
     mtx_sndfileread_close(x);
     outlet_bang(x->x_readybang_outlet);
   } else {
-    SETFLOAT(x->x_outlist,(t_float)x->num_chan);
-    SETFLOAT(x->x_outlist+1,(t_float)1);
-    ptr=x->x_outlist+2;
-    for (n=0; n<x->num_chan; n++) {
-      SETFLOAT(&ptr[n],x->x_float[n]);
+    SETFLOAT(x->x_outlist, (t_float)x->num_chan);
+    SETFLOAT(x->x_outlist + 1, (t_float)1);
+    ptr = x->x_outlist + 2;
+    for (n = 0; n < x->num_chan; n++) {
+      SETFLOAT(&ptr[n], x->x_float[n]);
     }
-    outlet_anything(x->x_message_outlet,gensym("matrix"),x->num_chan+2,
+    outlet_anything(x->x_message_outlet, gensym("matrix"), x->num_chan + 2,
                     x->x_outlist);
   }
 }
 
-static void mtx_sndfileread_frames (t_mtx_sndfileread *x, t_float f)
+static void mtx_sndfileread_frames(t_mtx_sndfileread *x, t_float f)
 {
-  int n,n2,c;
+  int        n, n2, c;
   sf_count_t frames_read;
-  int num_frames=(int)f;
-  t_atom *ptr;
+  int        num_frames = (int)f;
+  t_atom    *ptr;
 
-  if ((!x->x_sndfileread)||(x->num_chan<=0)) {
-    pd_error(x, "[mtx_sndfileread] read_frames: no or damaged file opened for reading");
+  if ((!x->x_sndfileread) || (x->num_chan <= 0)) {
+    pd_error(
+        x,
+        "[mtx_sndfileread] read_frames: no or damaged file opened for reading");
     return;
   }
 
-  if (!(x->x_float)||(x->num_frames<num_frames)) {
-    if(!(x->x_outlist=(t_atom*)getbytes(sizeof(t_atom)*(2
-                                        +num_frames*x->num_chan)))) {
+  if (!(x->x_float) || (x->num_frames < num_frames)) {
+    if (!(x->x_outlist = (t_atom *)getbytes(sizeof(t_atom) *
+                                            (2 + num_frames * x->num_chan)))) {
       pd_error(x, "[mtx_sndfileread] read_frames: out of memory!");
       return;
     }
-    if (!(x->x_float=(float*)getbytes(sizeof(float)*num_frames*x->num_chan))) {
-      freebytes(x->x_outlist,sizeof(t_atom)*(2+num_frames*x->num_chan));
-      x->x_outlist=0;
+    if (!(x->x_float =
+              (float *)getbytes(sizeof(float) * num_frames * x->num_chan))) {
+      freebytes(x->x_outlist, sizeof(t_atom) * (2 + num_frames * x->num_chan));
+      x->x_outlist = 0;
       pd_error(x, "[mtx_sndfileread] read_frames: out of memory!!");
       return;
     }
-    x->num_frames=num_frames;
+    x->num_frames = num_frames;
   }
 
-  if ((frames_read=my_readf_float(x->x_sndfileread,
-                                  x->x_float,
-                                  (sf_count_t)num_frames))<1) {
+  if ((frames_read = my_readf_float(x->x_sndfileread, x->x_float,
+                                    (sf_count_t)num_frames)) < 1) {
     mtx_sndfileread_close(x);
     outlet_bang(x->x_readybang_outlet);
   } else {
-    SETFLOAT(x->x_outlist,(t_float)x->num_chan);
-    SETFLOAT(x->x_outlist+1,(t_float)frames_read);
-    ptr=x->x_outlist+2;
-    for (n=0,c=0; c<x->num_chan; c++) {
-      for (n2=c; n2<frames_read*x->num_chan; n++, n2+=x->num_chan) {
-        SETFLOAT(&ptr[n],x->x_float[n2]);
+    SETFLOAT(x->x_outlist, (t_float)x->num_chan);
+    SETFLOAT(x->x_outlist + 1, (t_float)frames_read);
+    ptr = x->x_outlist + 2;
+    for (n = 0, c = 0; c < x->num_chan; c++) {
+      for (n2 = c; n2 < frames_read * x->num_chan; n++, n2 += x->num_chan) {
+        SETFLOAT(&ptr[n], x->x_float[n2]);
       }
     }
-    outlet_anything(x->x_message_outlet,gensym("matrix"),
-                    frames_read*x->num_chan+2,x->x_outlist);
-    if (frames_read<num_frames) {
+    outlet_anything(x->x_message_outlet, gensym("matrix"),
+                    frames_read * x->num_chan + 2, x->x_outlist);
+    if (frames_read < num_frames) {
       mtx_sndfileread_close(x);
       outlet_bang(x->x_readybang_outlet);
     }
   }
 }
 
-static void mtx_sndfileread_free (t_mtx_sndfileread *x)
+static void mtx_sndfileread_free(t_mtx_sndfileread *x)
 {
   mtx_sndfileread_close(x);
-  outlet_free (x->x_message_outlet);
-  outlet_free (x->x_readybang_outlet);
+  outlet_free(x->x_message_outlet);
+  outlet_free(x->x_readybang_outlet);
 }
 
 static void *mtx_sndfileread_new(void)
 {
-  t_mtx_sndfileread *x = (t_mtx_sndfileread *)pd_new(mtx_sndfileread_class);
-  x->x_message_outlet = outlet_new(&x->x_ob, &s_list);
+  t_mtx_sndfileread *x  = (t_mtx_sndfileread *)pd_new(mtx_sndfileread_class);
+  x->x_message_outlet   = outlet_new(&x->x_ob, &s_list);
   x->x_readybang_outlet = outlet_new(&x->x_ob, &s_bang);
-  x->x_sndfileread=0;
+  x->x_sndfileread      = 0;
   if (!(my_open && my_close && my_readf_float)) {
     static int warn_sndfile = 1;
-    if(warn_sndfile)
+    if (warn_sndfile)
       pd_error(x, "[mtx_sndfileread] won't work: missing libsndfile!");
     warn_sndfile = 0;
   }
-  x->num_chan=0;
-  x->num_frames=0;
-  x->x_canvas = canvas_getcurrent();
+  x->num_chan   = 0;
+  x->num_frames = 0;
+  x->x_canvas   = canvas_getcurrent();
   return (void *)x;
 }
 
 void mtx_sndfileread_setup(void)
 {
-  mtx_sndfileread_class = class_new(gensym("mtx_sndfileread"),
-                                    (t_newmethod)mtx_sndfileread_new,
-                                    (t_method) mtx_sndfileread_free, sizeof(t_mtx_sndfileread), 0, 0);
+  mtx_sndfileread_class = class_new(
+      gensym("mtx_sndfileread"), (t_newmethod)mtx_sndfileread_new,
+      (t_method)mtx_sndfileread_free, sizeof(t_mtx_sndfileread), 0, 0);
   class_addmethod(mtx_sndfileread_class, (t_method)mtx_sndfileread_open,
                   gensym("open"), A_SYMBOL, A_DEFSYM, 0);
   class_addmethod(mtx_sndfileread_class, (t_method)mtx_sndfileread_close,
@@ -324,13 +329,10 @@ void mtx_sndfileread_setup(void)
   class_addfloat(mtx_sndfileread_class, (t_method)mtx_sndfileread_frames);
 
 #ifdef HAVE_SNDFILE_H
-  my_open = iemmatrix_get_stub("sf_open", mtx_sndfileread_class);
-  my_close = iemmatrix_get_stub("sf_close", mtx_sndfileread_class);
+  my_open        = iemmatrix_get_stub("sf_open", mtx_sndfileread_class);
+  my_close       = iemmatrix_get_stub("sf_close", mtx_sndfileread_class);
   my_readf_float = iemmatrix_get_stub("sf_readf_float", mtx_sndfileread_class);
 #endif
 }
 
-void iemtx_sndfileread_setup (void)
-{
-  mtx_sndfileread_setup();
-}
+void iemtx_sndfileread_setup(void) { mtx_sndfileread_setup(); }

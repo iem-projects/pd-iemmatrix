@@ -14,13 +14,9 @@
 #include "iemmatrix.h"
 /* mtx_powtodb: B=powtodb(A); B[n,m]=powtodb(A[n,m])  */
 
-
 void mtx_powtodb_setup(void)
 {
-  iemmatrix_unop_setup("mtx_powtodb", 0, powtodb, (char*)0);
+  iemmatrix_unop_setup("mtx_powtodb", 0, powtodb, (char *)0);
 }
 
-void iemtx_powtodb_setup(void)
-{
-  mtx_powtodb_setup();
-}
+void iemtx_powtodb_setup(void) { mtx_powtodb_setup(); }

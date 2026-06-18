@@ -14,133 +14,135 @@
 
 #include "iemmatrix.h"
 
-static t_class *mtx_sort_class;
+static t_class  *mtx_sort_class;
 static t_symbol *row_sym;
 static t_symbol *col_sym;
 static t_symbol *col_sym2;
 
 typedef struct _MTXSort_ MTXSort;
 struct _MTXSort_ {
-  t_object x_obj;
-  int rows;
-  int columns;
-  int size;
+  t_object  x_obj;
+  int       rows;
+  int       columns;
+  int       size;
   t_symbol *sort_mode;
-  int sort_direction;
+  int       sort_direction;
 
   t_outlet *list_outlet1;
   t_outlet *list_outlet2;
 
-  t_atom *list_out1;
-  t_atom *list_out2;
-  t_atom *list_in;
+  t_atom  *list_out1;
+  t_atom  *list_out2;
+  t_atom  *list_in;
   t_float *x;
   t_float *i;
 };
 
-static void deleteMTXSort (MTXSort *mtx_sort_obj)
+static void deleteMTXSort(MTXSort *mtx_sort_obj)
 {
   if (mtx_sort_obj->list_out1) {
-    freebytes (mtx_sort_obj->list_out1,
-               sizeof(t_atom)*(mtx_sort_obj->size+2));
+    freebytes(mtx_sort_obj->list_out1,
+              sizeof(t_atom) * (mtx_sort_obj->size + 2));
   }
   if (mtx_sort_obj->list_out2) {
-    freebytes (mtx_sort_obj->list_out2,
-               sizeof(t_atom)*(mtx_sort_obj->size+2));
+    freebytes(mtx_sort_obj->list_out2,
+              sizeof(t_atom) * (mtx_sort_obj->size + 2));
   }
   if (mtx_sort_obj->x) {
-    freebytes (mtx_sort_obj->x, sizeof(t_float)*(mtx_sort_obj->size));
+    freebytes(mtx_sort_obj->x, sizeof(t_float) * (mtx_sort_obj->size));
   }
   /*
     if (mtx_sort_obj->y)
       freebytes (mtx_sort_obj->y, sizeof(t_float)*(mtx_sort_obj->size));
   */
   if (mtx_sort_obj->i) {
-    freebytes (mtx_sort_obj->i, sizeof(t_float)*(mtx_sort_obj->size));
+    freebytes(mtx_sort_obj->i, sizeof(t_float) * (mtx_sort_obj->size));
   }
 }
 
-static void mTXSetSortDirection (MTXSort *mtx_sort_obj, t_float s_dir)
+static void mTXSetSortDirection(MTXSort *mtx_sort_obj, t_float s_dir)
 {
-  int direction = (int) s_dir;
-  mtx_sort_obj->sort_direction = (direction==-1)?direction:1;
+  int direction                = (int)s_dir;
+  mtx_sort_obj->sort_direction = (direction == -1) ? direction : 1;
 }
 
-static void mTXSetSortMode (MTXSort *mtx_sort_obj, t_symbol *m_sym)
+static void mTXSetSortMode(MTXSort *mtx_sort_obj, t_symbol *m_sym)
 {
   mtx_sort_obj->sort_mode = m_sym;
 }
 
-static void *newMTXSort (t_symbol *s, int argc, t_atom *argv)
+static void *newMTXSort(t_symbol *s, int argc, t_atom *argv)
 {
-  MTXSort *mtx_sort_obj = (MTXSort *) pd_new (mtx_sort_class);
+  MTXSort *mtx_sort_obj = (MTXSort *)pd_new(mtx_sort_class);
   (void)s; /* unused */
 
   /* defaults: */
-  mTXSetSortMode (mtx_sort_obj, gensym(":"));
-  mTXSetSortDirection (mtx_sort_obj, 1.0f);
-  if (argc>=1) {
+  mTXSetSortMode(mtx_sort_obj, gensym(":"));
+  mTXSetSortDirection(mtx_sort_obj, 1.0f);
+  if (argc >= 1) {
     if (argv[0].a_type == A_SYMBOL) {
-      mTXSetSortMode (mtx_sort_obj, atom_getsymbol (argv));
-      if (argc>=2) {
+      mTXSetSortMode(mtx_sort_obj, atom_getsymbol(argv));
+      if (argc >= 2) {
         if (argv[1].a_type != A_SYMBOL) {
-          mTXSetSortDirection (mtx_sort_obj, atom_getfloat (argv+1));
+          mTXSetSortDirection(mtx_sort_obj, atom_getfloat(argv + 1));
         } else {
-          pd_error(mtx_sort_obj, "[mtx_sort]: 2nd arg ignored. supposed to be float");
+          pd_error(mtx_sort_obj,
+                   "[mtx_sort]: 2nd arg ignored. supposed to be float");
         }
       }
     } else {
-      mTXSetSortDirection (mtx_sort_obj, atom_getfloat (argv));
-      if (argc>=2) {
+      mTXSetSortDirection(mtx_sort_obj, atom_getfloat(argv));
+      if (argc >= 2) {
         if (argv[1].a_type == A_SYMBOL) {
-          mTXSetSortMode (mtx_sort_obj, atom_getsymbol (argv+1));
+          mTXSetSortMode(mtx_sort_obj, atom_getsymbol(argv + 1));
         } else {
-          pd_error(mtx_sort_obj, "[mtx_sort]: 2nd arg ignored. supposed to be symbolic, e.g. \"row\", \"col\", \":\"");
+          pd_error(mtx_sort_obj, "[mtx_sort]: 2nd arg ignored. supposed to be "
+                                 "symbolic, e.g. \"row\", \"col\", \":\"");
         }
       }
     }
   }
 
-  mtx_sort_obj->list_outlet1 = outlet_new (&mtx_sort_obj->x_obj,
-                               gensym("matrix"));
-  mtx_sort_obj->list_outlet2 = outlet_new (&mtx_sort_obj->x_obj,
-                               gensym("matrix"));
-  return ((void *) mtx_sort_obj);
+  mtx_sort_obj->list_outlet1 =
+      outlet_new(&mtx_sort_obj->x_obj, gensym("matrix"));
+  mtx_sort_obj->list_outlet2 =
+      outlet_new(&mtx_sort_obj->x_obj, gensym("matrix"));
+  return ((void *)mtx_sort_obj);
 }
 
-static void mTXSortBang (MTXSort *mtx_sort_obj)
+static void mTXSortBang(MTXSort *mtx_sort_obj)
 {
   if (mtx_sort_obj->list_out2)
     outlet_anything(mtx_sort_obj->list_outlet2, gensym("matrix"),
-                    mtx_sort_obj->size+2, mtx_sort_obj->list_out2);
+                    mtx_sort_obj->size + 2, mtx_sort_obj->list_out2);
   if (mtx_sort_obj->list_out1)
     outlet_anything(mtx_sort_obj->list_outlet1, gensym("matrix"),
-                    mtx_sort_obj->size+2, mtx_sort_obj->list_out1);
+                    mtx_sort_obj->size + 2, mtx_sort_obj->list_out1);
 }
 
-static void sortVector (int n, t_float *x, t_float *i, int direction)
+static void sortVector(int n, t_float *x, t_float *i, int direction)
 {
-  int step = n;
-  int size = n;
-  int k, loops = 1;
-  int i_tmp;
+  int     step = n;
+  int     size = n;
+  int     k, loops = 1;
+  int     i_tmp;
   t_float x_tmp;
 
   switch (direction) {
   case -1:
     while (step > 1) {
-      step = (step % 2)?(step+1)/2:step/2;
-      k = loops;
+      step = (step % 2) ? (step + 1) / 2 : step / 2;
+      k    = loops;
       loops += 2;
-      while(k--) { /* there might be some optimization in here */
-        for (n=0; n<(size-step); n++)
-          if (x[n] < x[n+step]) {
-            i_tmp = i[n];
-            x_tmp = x[n];
-            x[n]        = x[n+step];
-            x[n+step]   = x_tmp;
-            i[n]        = i[n+step];
-            i[n+step]   = i_tmp;
+      while (k--) { /* there might be some optimization in here */
+        for (n = 0; n < (size - step); n++)
+          if (x[n] < x[n + step]) {
+            i_tmp       = i[n];
+            x_tmp       = x[n];
+            x[n]        = x[n + step];
+            x[n + step] = x_tmp;
+            i[n]        = i[n + step];
+            i[n + step] = i_tmp;
           }
       }
     }
@@ -148,18 +150,18 @@ static void sortVector (int n, t_float *x, t_float *i, int direction)
   default:
   case 1:
     while (step > 1) {
-      step = (step % 2)?(step+1)/2:step/2;
-      k = loops;
+      step = (step % 2) ? (step + 1) / 2 : step / 2;
+      k    = loops;
       loops += 2;
-      while(k--) { /* there might be some optimization in here */
-        for (n=0; n<(size-step); n++)
-          if (x[n] > x[n+step]) {
-            i_tmp = i[n];
-            x_tmp = x[n];
-            x[n]        = x[n+step];
-            x[n+step]   = x_tmp;
-            i[n]        = i[n+step];
-            i[n+step]   = i_tmp;
+      while (k--) { /* there might be some optimization in here */
+        for (n = 0; n < (size - step); n++)
+          if (x[n] > x[n + step]) {
+            i_tmp       = i[n];
+            x_tmp       = x[n];
+            x[n]        = x[n + step];
+            x[n + step] = x_tmp;
+            i[n]        = i[n + step];
+            i[n + step] = i_tmp;
           }
       }
     }
@@ -190,14 +192,14 @@ static void indexingVector (int n, int m, int dimension, t_float *i)
    }
 }
 */
-static void indexingVector (int n, int m, t_symbol *sort_mode, t_float *i)
+static void indexingVector(int n, int m, t_symbol *sort_mode, t_float *i)
 {
-  int count;
-  int count2;
-  int idx = n;
+  int      count;
+  int      count2;
+  int      idx = n;
   t_float *ptr;
   i += n;
-  if ((sort_mode == col_sym)||(sort_mode == col_sym2)) {
+  if ((sort_mode == col_sym) || (sort_mode == col_sym2)) {
     n /= m;
     for (count = m; count--;) {
       ptr = --i;
@@ -212,73 +214,71 @@ static void indexingVector (int n, int m, t_symbol *sort_mode, t_float *i)
   }
 }
 
-
-static void mTXSortMatrix (MTXSort *mtx_sort_obj, t_symbol *s,
-                           int argc, t_atom *argv)
+static void mTXSortMatrix(MTXSort *mtx_sort_obj, t_symbol *s, int argc,
+                          t_atom *argv)
 {
-  int rows, columns, size;
-  t_atom *list_ptr = argv + 2;
-  t_atom *list_out1 = mtx_sort_obj->list_out1;
-  t_atom *list_out2 = mtx_sort_obj->list_out2;
-  t_float *x = mtx_sort_obj->x;
-  t_float *i = mtx_sort_obj->i;
-  int count;
+  int      rows, columns, size;
+  t_atom  *list_ptr  = argv + 2;
+  t_atom  *list_out1 = mtx_sort_obj->list_out1;
+  t_atom  *list_out2 = mtx_sort_obj->list_out2;
+  t_float *x         = mtx_sort_obj->x;
+  t_float *i         = mtx_sort_obj->i;
+  int      count;
 
   /* size check */
-  if(iemmatrix_check(mtx_sort_obj, s, argc, argv, 0))return;
+  if (iemmatrix_check(mtx_sort_obj, s, argc, argv, 0))
+    return;
 
-  rows = atom_getint (argv++);
-  columns = atom_getint (argv++);
-  size = rows * columns;
-  if ((!x)||(!list_out1)||(!list_out2)/*||(!y)*/) {
+  rows    = atom_getint(argv++);
+  columns = atom_getint(argv++);
+  size    = rows * columns;
+  if ((!x) || (!list_out1) || (!list_out2) /*||(!y)*/) {
     if (!x) {
-      x = (t_float *) getbytes (sizeof (t_float) * (size));
+      x = (t_float *)getbytes(sizeof(t_float) * (size));
     }
     /*if (!y)
      *   y = (t_float *) getbytes (sizeof (t_float) * (size));
      */
     if (!i) {
-      i = (t_float *) getbytes (sizeof (t_float) * (size));
+      i = (t_float *)getbytes(sizeof(t_float) * (size));
     }
     if (!list_out1) {
-      list_out1 = (t_atom *) getbytes (sizeof (t_atom) * (size+2));
+      list_out1 = (t_atom *)getbytes(sizeof(t_atom) * (size + 2));
     }
     if (!list_out2) {
-      list_out2 = (t_atom *) getbytes (sizeof (t_atom) * (size+2));
+      list_out2 = (t_atom *)getbytes(sizeof(t_atom) * (size + 2));
     }
   } else if (size != mtx_sort_obj->size) {
-    x = (t_float *) resizebytes (x,
-                                 sizeof (t_float) * (mtx_sort_obj->size),
-                                 sizeof (t_float) * (size));
-    i = (t_float *) resizebytes (i,
-                                 sizeof (t_float) * (mtx_sort_obj->size),
-                                 sizeof (t_float) * (size));
-    list_out1 = (t_atom *) resizebytes (list_out1,
-                                        sizeof (t_atom) * (mtx_sort_obj->size+2),
-                                        sizeof (t_atom) * (size + 2));
-    list_out2 = (t_atom *) resizebytes (list_out2,
-                                        sizeof (t_atom) * (mtx_sort_obj->size+2),
-                                        sizeof (t_atom) * (size + 2));
+    x = (t_float *)resizebytes(x, sizeof(t_float) * (mtx_sort_obj->size),
+                               sizeof(t_float) * (size));
+    i = (t_float *)resizebytes(i, sizeof(t_float) * (mtx_sort_obj->size),
+                               sizeof(t_float) * (size));
+    list_out1 = (t_atom *)resizebytes(list_out1,
+                                      sizeof(t_atom) * (mtx_sort_obj->size + 2),
+                                      sizeof(t_atom) * (size + 2));
+    list_out2 = (t_atom *)resizebytes(list_out2,
+                                      sizeof(t_atom) * (mtx_sort_obj->size + 2),
+                                      sizeof(t_atom) * (size + 2));
   }
 
   mtx_sort_obj->list_out1 = list_out1;
   mtx_sort_obj->list_out2 = list_out2;
-  mtx_sort_obj->x = x;
-  mtx_sort_obj->i = i;
-  mtx_sort_obj->size = size;
-  mtx_sort_obj->rows = rows;
-  mtx_sort_obj->columns = columns;
+  mtx_sort_obj->x         = x;
+  mtx_sort_obj->i         = i;
+  mtx_sort_obj->size      = size;
+  mtx_sort_obj->rows      = rows;
+  mtx_sort_obj->columns   = columns;
 
   /* generating indexing vector */
-  indexingVector (size, columns, mtx_sort_obj->sort_mode, i);
+  indexingVector(size, columns, mtx_sort_obj->sort_mode, i);
 
   /* main part */
   /* reading matrix from inlet */
-  if ((mtx_sort_obj->sort_mode == col_sym)||
+  if ((mtx_sort_obj->sort_mode == col_sym) ||
       (mtx_sort_obj->sort_mode == col_sym2)) {
     iemmatrix_list2floats_modulo(x, list_ptr, size, columns);
     columns = mtx_sort_obj->rows;
-    rows = mtx_sort_obj->columns;
+    rows    = mtx_sort_obj->columns;
   } else {
     iemmatrix_list2floats(x, list_ptr, size);
   }
@@ -287,24 +287,24 @@ static void mTXSortMatrix (MTXSort *mtx_sort_obj, t_symbol *s,
   if ((mtx_sort_obj->sort_mode != col_sym) &&
       (mtx_sort_obj->sort_mode != col_sym2) &&
       (mtx_sort_obj->sort_mode != row_sym)) {
-    sortVector (size,x,i,mtx_sort_obj->sort_direction);
+    sortVector(size, x, i, mtx_sort_obj->sort_direction);
   } else
-    for (count = rows; count--; x+=columns,i+=columns) {
-      sortVector (columns,x,i,mtx_sort_obj->sort_direction);
+    for (count = rows; count--; x += columns, i += columns) {
+      sortVector(columns, x, i, mtx_sort_obj->sort_direction);
     }
   x = mtx_sort_obj->x;
   i = mtx_sort_obj->i;
 
   /* writing matrix to outlet */
-  if ((mtx_sort_obj->sort_mode == col_sym)||
+  if ((mtx_sort_obj->sort_mode == col_sym) ||
       (mtx_sort_obj->sort_mode == col_sym2)) {
     columns = mtx_sort_obj->columns;
-    rows = mtx_sort_obj->rows;
-    iemmatrix_floats2list_modulo(list_out1+2, x, size, columns);
-    iemmatrix_floats2list_modulo(list_out2+2, i, size, columns);
+    rows    = mtx_sort_obj->rows;
+    iemmatrix_floats2list_modulo(list_out1 + 2, x, size, columns);
+    iemmatrix_floats2list_modulo(list_out2 + 2, i, size, columns);
   } else {
-    iemmatrix_floats2list(list_out1+2, x, size);
-    iemmatrix_floats2list(list_out2+2, i, size);
+    iemmatrix_floats2list(list_out1 + 2, x, size);
+    iemmatrix_floats2list(list_out2 + 2, i, size);
   }
 
   /* writing indices */
@@ -312,37 +312,31 @@ static void mTXSortMatrix (MTXSort *mtx_sort_obj, t_symbol *s,
   SETFLOAT(list_out2, rows);
   SETFLOAT(&list_out2[1], columns);
   outlet_anything(mtx_sort_obj->list_outlet2, gensym("matrix"),
-                  mtx_sort_obj->size+2, list_out2);
+                  mtx_sort_obj->size + 2, list_out2);
   /* writing sorted values */
   SETSYMBOL(list_out1, gensym("matrix"));
   SETFLOAT(list_out1, rows);
   SETFLOAT(&list_out1[1], columns);
   outlet_anything(mtx_sort_obj->list_outlet1, gensym("matrix"),
-                  mtx_sort_obj->size+2, list_out1);
+                  mtx_sort_obj->size + 2, list_out1);
 }
 
-void mtx_sort_setup (void)
+void mtx_sort_setup(void)
 {
-  mtx_sort_class = class_new
-                   (gensym("mtx_sort"),
-                    (t_newmethod) newMTXSort,
-                    (t_method) deleteMTXSort,
-                    sizeof (MTXSort),
-                    CLASS_DEFAULT, A_GIMME, 0);
-  class_addbang (mtx_sort_class, (t_method) mTXSortBang);
-  class_addmethod (mtx_sort_class, (t_method) mTXSortMatrix,
-                   gensym("matrix"), A_GIMME,0);
-  class_addmethod (mtx_sort_class, (t_method) mTXSetSortMode, gensym("mode"),
-                   A_DEFSYMBOL,0);
-  class_addmethod (mtx_sort_class, (t_method) mTXSetSortDirection,
-                   gensym("direction"), A_DEFFLOAT,0);
+  mtx_sort_class = class_new(gensym("mtx_sort"), (t_newmethod)newMTXSort,
+                             (t_method)deleteMTXSort, sizeof(MTXSort),
+                             CLASS_DEFAULT, A_GIMME, 0);
+  class_addbang(mtx_sort_class, (t_method)mTXSortBang);
+  class_addmethod(mtx_sort_class, (t_method)mTXSortMatrix, gensym("matrix"),
+                  A_GIMME, 0);
+  class_addmethod(mtx_sort_class, (t_method)mTXSetSortMode, gensym("mode"),
+                  A_DEFSYMBOL, 0);
+  class_addmethod(mtx_sort_class, (t_method)mTXSetSortDirection,
+                  gensym("direction"), A_DEFFLOAT, 0);
 
-  row_sym = gensym("row");
-  col_sym = gensym("col");
+  row_sym  = gensym("row");
+  col_sym  = gensym("col");
   col_sym2 = gensym("column");
 }
 
-void iemtx_sort_setup(void)
-{
-  mtx_sort_setup();
-}
+void iemtx_sort_setup(void) { mtx_sort_setup(); }

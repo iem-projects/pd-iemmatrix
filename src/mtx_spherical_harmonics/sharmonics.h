@@ -21,14 +21,14 @@
 #include "sharmonics_normalization.h"
 
 typedef struct _SHWorkSpace_ {
-  size_t nmax;
-  size_t l;
+  size_t     nmax;
+  size_t     l;
   SHNormType ntype;
 
   double *y;
 
-  SHNorml *wn;
-  Cheby12WorkSpace *wc;
+  SHNorml           *wn;
+  Cheby12WorkSpace  *wc;
   LegendreWorkSpace *wl;
 
 } SHWorkSpace;

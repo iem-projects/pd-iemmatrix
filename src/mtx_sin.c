@@ -15,7 +15,8 @@
 
 /* mtx_sin: B=sin(A); */
 
-static t_float unop(t_float f) {
+static t_float unop(t_float f)
+{
 #if PD_FLOATSIZE == 32
   return sinf(f);
 #else
@@ -23,13 +24,9 @@ static t_float unop(t_float f) {
 #endif
 }
 
-
 void mtx_sin_setup(void)
 {
-  iemmatrix_unop_setup("mtx_sin", 0, unop, (char*)0);
+  iemmatrix_unop_setup("mtx_sin", 0, unop, (char *)0);
 }
 
-void iemtx_sin_setup(void)
-{
-  mtx_sin_setup();
-}
+void iemtx_sin_setup(void) { mtx_sin_setup(); }

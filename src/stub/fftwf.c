@@ -1,9 +1,9 @@
 #ifdef HAVE_FFTWF
-#include <fftw3.h>
+# include <fftw3.h>
 
-#undef STUB
-#define STUB(x) \
-  void* iemmatrix_ ## x() { return x; }
+# undef STUB
+# define STUB(x)                                                               \
+   void* iemmatrix_##x() { return x; }
 
 STUB(fftwf_malloc);
 STUB(fftwf_free);

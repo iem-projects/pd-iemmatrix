@@ -13,7 +13,8 @@
  */
 #include "iemmatrix.h"
 
-static t_float binop(t_float f1, t_float f2) {
+static t_float binop(t_float f1, t_float f2)
+{
 #if PD_FLOATSIZE == 32
   return atan2f(f1, f2);
 #else
@@ -21,13 +22,9 @@ static t_float binop(t_float f1, t_float f2) {
 #endif
 }
 
-
 void mtx_atan2_setup(void)
 {
-  iemmatrix_binop_setup("mtx_atan2", 0, binop, (char*)0);
+  iemmatrix_binop_setup("mtx_atan2", 0, binop, (char *)0);
 }
 
-void iemtx_atan2_setup(void)
-{
-  mtx_atan2_setup();
-}
+void iemtx_atan2_setup(void) { mtx_atan2_setup(); }

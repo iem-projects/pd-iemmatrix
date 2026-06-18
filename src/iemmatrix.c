@@ -18,17 +18,16 @@
 # define BUILD_DATE "" __DATE__ " : " __TIME__
 #endif
 
-
 void iemmatrix_setup()
 {
   post("");
-  post("iemmatrix "VERSION);
+  post("iemmatrix " VERSION);
   post("\tobjects for manipulating 2d-matrices");
   post("\t(c) 2001-2026 iem");
   post("\t\tIOhannes m zmölnig");
   post("\t\tThomas Musil");
   post("\t\tFranz Zotter");
-  post("\tcompiled "BUILD_DATE);
+  post("\tcompiled " BUILD_DATE);
 
   iemmatrix_sources_setup();
 

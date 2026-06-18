@@ -14,15 +14,14 @@
 
 */
 
-
 #ifndef _legendre_a_h__
 #define _legendre_a_h__
 #include <math.h>
 #include <stdlib.h>
 
 typedef struct _LegendreWorkSpace_ {
-  size_t nmax;
-  size_t l;
+  size_t  nmax;
+  size_t  l;
   double *p;
 } LegendreWorkSpace;
 

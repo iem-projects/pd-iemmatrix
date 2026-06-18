@@ -16,55 +16,53 @@
 
 #include "mtx_spherical_harmonics/legendre_a.h"
 
-static void legendre_first_recurrence (double *sintheta,
-                                       LegendreWorkSpace *wl)
+static void legendre_first_recurrence(double *sintheta, LegendreWorkSpace *wl)
 {
-  unsigned int l,l0;
-  size_t nmo0=0;
-  size_t n0=1;
-  const size_t incr=(wl->nmax+1)*(wl->nmax+2)/2;
+  unsigned int l, l0;
+  size_t       nmo0 = 0;
+  size_t       n0   = 1;
+  const size_t incr = (wl->nmax + 1) * (wl->nmax + 2) / 2;
 
   // computes the legendre functions P_n^m(costheta) for m=n
   // from P_0^0
-  for (int n=1; n<=(int)wl->nmax; n++) {
-    for (l=0,l0=0; l<wl->l; l++,l0+=incr) {
-      wl->p[l0+n0+n] = -(2*n-1) * wl->p[l0+nmo0+n-1] * sintheta[l];
+  for (int n = 1; n <= (int)wl->nmax; n++) {
+    for (l = 0, l0 = 0; l < wl->l; l++, l0 += incr) {
+      wl->p[l0 + n0 + n] =
+          -(2 * n - 1) * wl->p[l0 + nmo0 + n - 1] * sintheta[l];
     }
-    nmo0=n0;
-    n0+=n+1;
+    nmo0 = n0;
+    n0 += n + 1;
   }
 }
 
-static void legendre_second_recurrence (double *costheta,
-                                        LegendreWorkSpace *wl)
+static void legendre_second_recurrence(double *costheta, LegendreWorkSpace *wl)
 {
-  int nmt0=-1;
-  int nmo0=0;
-  int n0=1;
-  const int incr=(wl->nmax+1)*(wl->nmax+2)/2;
+  int       nmt0 = -1;
+  int       nmo0 = 0;
+  int       n0   = 1;
+  const int incr = (wl->nmax + 1) * (wl->nmax + 2) / 2;
 
   // computes the Legendre functions P_n^m(costheta) from
   // P_n^m with m=n
-  for (size_t n=1; n<=wl->nmax; n++) {
-    for (size_t m=0; m<n; m++) {
-      if (m+2<=n) {
-        for (size_t l=0,l0=0; l<wl->l; l++,l0+=incr) {
-          wl->p[l0+n0+m] = (
-                             (2*n-1) * costheta[l] * wl->p[l0+nmo0+m]
-                             - (n+m-1) * wl->p[l0+nmt0+m]
-                           ) / (n-m);
+  for (size_t n = 1; n <= wl->nmax; n++) {
+    for (size_t m = 0; m < n; m++) {
+      if (m + 2 <= n) {
+        for (size_t l = 0, l0 = 0; l < wl->l; l++, l0 += incr) {
+          wl->p[l0 + n0 + m] =
+              ((2 * n - 1) * costheta[l] * wl->p[l0 + nmo0 + m] -
+               (n + m - 1) * wl->p[l0 + nmt0 + m]) /
+              (n - m);
         }
       } else {
-        for (size_t l=0,l0=0; l<wl->l; l++,l0+=incr) {
-          wl->p[l0+n0+m] = (
-                             (2*n-1) * costheta[l] * wl->p[l0+nmo0+m]
-                           ) / (n-m);
+        for (size_t l = 0, l0 = 0; l < wl->l; l++, l0 += incr) {
+          wl->p[l0 + n0 + m] =
+              ((2 * n - 1) * costheta[l] * wl->p[l0 + nmo0 + m]) / (n - m);
         }
       }
     }
-    nmt0=nmo0;
-    nmo0=n0;
-    n0+=n+1;
+    nmt0 = nmo0;
+    nmo0 = n0;
+    n0 += n + 1;
   }
 }
 
@@ -72,10 +70,11 @@ LegendreWorkSpace *legendre_a_alloc(const size_t nmax, const size_t l)
 {
   LegendreWorkSpace *wl;
   // memory allocation
-  if ((wl=(LegendreWorkSpace*)calloc(1,sizeof(LegendreWorkSpace)))!=0) {
-    wl->l=l;
-    wl->nmax=nmax;
-    if ((wl->p=(double*)calloc(l*(nmax+1)*(nmax+2)/2,sizeof(double)))==0) {
+  if ((wl = (LegendreWorkSpace *)calloc(1, sizeof(LegendreWorkSpace))) != 0) {
+    wl->l    = l;
+    wl->nmax = nmax;
+    if ((wl->p = (double *)calloc(l * (nmax + 1) * (nmax + 2) / 2,
+                                  sizeof(double))) == 0) {
       free(wl);
       wl = 0;
     }
@@ -85,7 +84,7 @@ LegendreWorkSpace *legendre_a_alloc(const size_t nmax, const size_t l)
 
 void legendre_a_free(LegendreWorkSpace *wl)
 {
-  if (wl!=0) {
+  if (wl != 0) {
     free(wl->p);
     free(wl);
   }
@@ -93,30 +92,30 @@ void legendre_a_free(LegendreWorkSpace *wl)
 
 void legendre_a(double *theta, LegendreWorkSpace *wl)
 {
-  unsigned int l,l0;
-  const int incr=wl?((wl->nmax+1)*(wl->nmax+2)/2):0;
-  double *costheta;
-  double *sintheta;
+  unsigned int l, l0;
+  const int    incr = wl ? ((wl->nmax + 1) * (wl->nmax + 2) / 2) : 0;
+  double      *costheta;
+  double      *sintheta;
 
   // memory allocation
-  if ((wl!=0)&&(theta!=0)) {
-    if ((costheta=(double*)calloc(wl->l,sizeof(double)))==0) {
+  if ((wl != 0) && (theta != 0)) {
+    if ((costheta = (double *)calloc(wl->l, sizeof(double))) == 0) {
       return;
     }
-    if ((sintheta=(double*)calloc(wl->l,sizeof(double)))==0) {
+    if ((sintheta = (double *)calloc(wl->l, sizeof(double))) == 0) {
       free(costheta);
       return;
     }
     // constants and initialization
-    for (l=0, l0=0; l<wl->l; l++, l0+=incr) {
-      costheta[l]=cos(theta[l]);
-      sintheta[l]=sin(theta[l]);
+    for (l = 0, l0 = 0; l < wl->l; l++, l0 += incr) {
+      costheta[l] = cos(theta[l]);
+      sintheta[l] = sin(theta[l]);
       // initial value P_0^0=1
-      wl->p[l0]=1;
+      wl->p[l0] = 1;
     }
     // recurrences evaluating all the Legendre functions
-    legendre_first_recurrence(sintheta,wl);
-    legendre_second_recurrence(costheta,wl);
+    legendre_first_recurrence(sintheta, wl);
+    legendre_second_recurrence(costheta, wl);
     free(sintheta);
     free(costheta);
   }

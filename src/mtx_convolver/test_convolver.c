@@ -39,35 +39,36 @@ University of Music and Performing Arts Graz
 
 /* MAIN TESTING ROUTINE */
 /*-----------------------------------------------------------------------------------------------------------------------------*/
-int main() {
+int main()
+{
 
-  float **in;
+  float  **in;
   float ***inh;
-  float **out;
-  float **target;
-  float *targettemp;
-  float **intemp;
-  float **outtemp;
-  float eCounter = 0;
-  float e;
+  float  **out;
+  float  **target;
+  float   *targettemp;
+  float  **intemp;
+  float  **outtemp;
+  float    eCounter = 0;
+  float    e;
 
-  int M = 4;
-  int L = 6;
-  int P = 3;
+  int M        = 4;
+  int L        = 6;
+  int P        = 3;
   int Hann_len = L;
-  int INPUT = 2;
-  int OUTPUT = 5;
+  int INPUT    = 2;
+  int OUTPUT   = 5;
 
   conv_data *conv = initConvolution(L, P, Hann_len, INPUT, OUTPUT);
 
   // printf("hello!");
-  in = new2DArray(conv->num_inputs, conv->L * M);
-  inh = new3DArray(conv->num_outputs, conv->num_inputs, conv->L * conv->P);
-  out = new2DArray(conv->num_outputs, conv->L * M);
+  in     = new2DArray(conv->num_inputs, conv->L * M);
+  inh    = new3DArray(conv->num_outputs, conv->num_inputs, conv->L * conv->P);
+  out    = new2DArray(conv->num_outputs, conv->L * M);
   target = new2DArray(conv->num_outputs, conv->L * M);
   targettemp = new1DArray(conv->L * M);
 
-  intemp = new2DArray(conv->num_inputs, conv->L);
+  intemp  = new2DArray(conv->num_inputs, conv->L);
   outtemp = new2DArray(conv->num_outputs, conv->L);
 
   /*reset in ,inh, out and target*/

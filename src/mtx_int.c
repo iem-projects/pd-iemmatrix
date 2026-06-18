@@ -15,19 +15,15 @@
 
 /* mtx_int: B=int(A); */
 
-
-static t_float unop(t_float f) {
+static t_float unop(t_float f)
+{
   int i = (int)f;
   return (t_float)i;
 }
 
-
 void mtx_int_setup(void)
 {
-  iemmatrix_unop_setup("mtx_int", 0, unop, (char*)0);
+  iemmatrix_unop_setup("mtx_int", 0, unop, (char *)0);
 }
 
-void iemtx_int_setup(void)
-{
-  mtx_int_setup();
-}
+void iemtx_int_setup(void) { mtx_int_setup(); }

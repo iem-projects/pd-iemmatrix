@@ -15,7 +15,8 @@
 
 /* mtx_exp: B=exp(A); */
 
-static t_float unop(t_float f) {
+static t_float unop(t_float f)
+{
 #if PD_FLOATSIZE == 32
   return expf(f);
 #else
@@ -23,13 +24,9 @@ static t_float unop(t_float f) {
 #endif
 }
 
-
 void mtx_exp_setup(void)
 {
-  iemmatrix_unop_setup("mtx_exp", 0, unop, (char*)0);
+  iemmatrix_unop_setup("mtx_exp", 0, unop, (char *)0);
 }
 
-void iemtx_exp_setup(void)
-{
-  mtx_exp_setup();
-}
+void iemtx_exp_setup(void) { mtx_exp_setup(); }

@@ -14,13 +14,9 @@
 #include "iemmatrix.h"
 /* mtx_rmstodb: B=rmstodb(A); B[n,m]=rmstodb(A[n,m])  */
 
-
 void mtx_rmstodb_setup(void)
 {
-  iemmatrix_unop_setup("mtx_rmstodb", 0, rmstodb, (char*)0);
+  iemmatrix_unop_setup("mtx_rmstodb", 0, rmstodb, (char *)0);
 }
 
-void iemtx_rmstodb_setup(void)
-{
-  mtx_rmstodb_setup();
-}
+void iemtx_rmstodb_setup(void) { mtx_rmstodb_setup(); }

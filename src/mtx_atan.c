@@ -15,7 +15,8 @@
 
 /* mtx_atan: B=atan(A); */
 
-static t_float unop(t_float f) {
+static t_float unop(t_float f)
+{
 #if PD_FLOATSIZE == 32
   return atanf(f);
 #else
@@ -23,13 +24,9 @@ static t_float unop(t_float f) {
 #endif
 }
 
-
 void mtx_atan_setup(void)
 {
-  iemmatrix_unop_setup("mtx_atan", 0, unop, (char*)0);
+  iemmatrix_unop_setup("mtx_atan", 0, unop, (char *)0);
 }
 
-void iemtx_atan_setup(void)
-{
-  mtx_atan_setup();
-}
+void iemtx_atan_setup(void) { mtx_atan_setup(); }

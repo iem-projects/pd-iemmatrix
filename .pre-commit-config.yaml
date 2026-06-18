@@ -9,7 +9,7 @@ repos:
   - id: trailing-whitespace
   - id: end-of-file-fixer
 # we cannot use the standard 'check-yaml' hook,
-# as this falis with gitlab's special '!reference' syntax
+# as this fails with gitlab's special '!reference' syntax
 # and our habit to have jobIDs with colons and dots
 - repo: https://github.com/adrienverge/yamllint
   rev: v1.33.0

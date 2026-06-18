@@ -324,3 +324,8 @@ clean.local:
 
 # build stub libraries
 -include src/stub/Make.stublibs
+
+.PHONY: style
+style:
+	find src -type f -name "*.c" -exec clang-format -i {} +
+	find src -type f -name "*.h" -exec clang-format -i {} +

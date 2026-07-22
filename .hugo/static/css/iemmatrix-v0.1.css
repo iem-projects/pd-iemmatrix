@@ -50,6 +50,14 @@
                      );
 }
 
+a.pdBorder:has(.pdobj):hover {
+    background: none;
+}
+a.pdBorder .pdobj:hover {
+    background-color:#eeeee4;
+}
+
+
 .warning {
     border: 1px solid #ccc !important;
     padding: 0.01em 16px;

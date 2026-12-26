@@ -1,8 +1,8 @@
 #N canvas 626 94 791 650 12;
 #X obj 30 498 mtx_qhull;
 #X obj 30 582 mtx_print facet_list;
-#X text 455 579 Franz Zotter \, 2026;
-#X msg 30 50 matrix 4 3 1 1 1 1 -1 -1 -1 -1 1 -1 1 -1;
+#X text 615 593 Franz Zotter \, 2026;
+#X msg 30 59 matrix 4 3 1 1 1 1 -1 -1 -1 -1 1 -1 1 -1;
 #X text 322 65 1 FLU (1 \, 1 \, 1);
 #X text 322 78 2 FRD (1 \, -1 \, -1);
 #X text 322 90 3 BRU (-1 \, -1 \, 1);
@@ -33,7 +33,6 @@
 #X floatatom 37 554 5 0 0 0 - - - 0;
 #X text 78 554 triangles;
 #X text 165 531 iterations used (internally);
-#X text 25 23 [mtx_qhull] convex hull of three-dimensional (Nx3) points.;
 #X msg 65 351 matrix 12 3 0 1 1.618 0 1 -1.618 0 -1 1.618 0 -1 -1.618 1.618 0 1 -1.618 0 1 1.618 0 -1 -1.618 0 -1 1 1.618 0 1 -1.618 0 -1 1.618 0 -1 -1.618 0;
 #X text 509 397 dodecahedron;
 #X msg 68 402 matrix 20 3 1 1 1 1 -1 1 -1 -1 1 -1 1 1 1 1 -1 1 -1 -1 -1 -1 -1 -1 1 -1 0 0.618034 1.61803 0 0.618034 -1.61803 0 -0.618034 1.61803 0 -0.618034 -1.61803 1.61803 0 0.618034 -1.61803 0 0.618034 1.61803 0 -0.618034 -1.61803 0 -0.618034 0.618034 1.61803 0 0.618034 -1.61803 0 -0.618034 1.61803 0 -0.618034 -1.61803 0;
@@ -55,7 +54,7 @@
 #X connect 0 0 1 0;
 #X connect 1 0 3 0;
 #X connect 1 1 4 0;
-#X restore 457 530 pd mtx_qhull_half_octahedron_crash;
+#X restore 531 460 pd mtx_qhull_half_octahedron_crash;
 #N canvas 92 125 633 501 mtx_qhull_tdesign_180_pts_speed 0;
 #X obj 118 351 mtx_qhull;
 #X text 109 61 t-design with 180 points to check for iterations;
@@ -97,11 +96,14 @@
 #X connect 15 0 6 0;
 #X connect 16 0 17 0;
 #X connect 17 0 18 0;
-#X restore 457 552 pd mtx_qhull_tdesign_180_pts_speed;
-#X text 210 555 points in the plane (Nx2): outline;
-#X msg 210 575 matrix 5 2 1 1 -1 1 -1 -1 1 -1 0 0;
-#X obj 210 598 mtx_qhull;
-#X obj 210 620 mtx_print edge_list;
+#X restore 531 482 pd mtx_qhull_tdesign_180_pts_speed;
+#X text 433 526 points in the plane (Nx2): outline;
+#X msg 433 546 matrix 5 2 1 1 -1 1 -1 -1 1 -1 0 0;
+#X obj 433 569 mtx_qhull;
+#X obj 433 591 mtx_print edge_list;
+#X text 682 547 square;
+#X text 531 567 with inner point (not in hull);
+#X text 25 23 [mtx_qhull] convex hull of two-/three-dimensional sets of points \, (Nx2) or (Nx3) input.;
 #X connect 0 0 1 0;
 #X connect 0 0 30 0;
 #X connect 0 1 29 0;
@@ -111,7 +113,7 @@
 #X connect 24 0 0 0;
 #X connect 26 0 0 0;
 #X connect 30 0 31 0;
-#X connect 35 0 0 0;
-#X connect 37 0 0 0;
+#X connect 34 0 0 0;
+#X connect 36 0 0 0;
+#X connect 47 0 48 0;
 #X connect 48 0 49 0;
-#X connect 49 0 50 0;

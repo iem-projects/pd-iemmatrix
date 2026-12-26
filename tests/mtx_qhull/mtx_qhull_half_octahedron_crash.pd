@@ -1,0 +1,11 @@
+#N canvas 385 142 711 466 10;
+#X msg 122 151 matrix 8 3 0 2 0 2 0 0 -1 -1 0 0 -2 0 0 0 0 1 -1 0 -2 0 0 0 0 2;
+#X obj 122 207 mtx_qhull;
+#X text 119 120 (crashed Pd / mtx_qhull before commit 4a42a74);
+#X obj 122 272 mtx_print triangles;
+#X obj 173 234 print iterations used (internal);
+#X obj 274 190 mtx_print;
+#X connect 0 0 5 0;
+#X connect 0 0 1 0;
+#X connect 1 0 3 0;
+#X connect 1 1 4 0;

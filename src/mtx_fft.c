@@ -74,8 +74,10 @@ static void *newMtxFFT()
 static void mtxFFTBang(MtxFFT *x)
 {
   if (x->msg_size) {
-    outlet_anything(x->msg_im_out, gensym("matrix"), x->msg_size, x->msg_im);
-    outlet_anything(x->msg_re_out, gensym("matrix"), x->msg_size, x->msg_re);
+    outlet_anything(x->msg_im_out, gensym("matrix"), x->msg_size + 2,
+                    x->msg_im);
+    outlet_anything(x->msg_re_out, gensym("matrix"), x->msg_size + 2,
+                    x->msg_re);
   }
 }
 

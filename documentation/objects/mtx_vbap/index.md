@@ -3,7 +3,7 @@ title: mtx_vbap
 description: loudspeaker gains for vector-base amplitude panning (VBAP)
 categories:
 - object
-pdcategory: Coordinates
+pdcategory: Immersive Audio
 see_also:
 - mtx_qhull
 - mtx_sph2cart
@@ -37,6 +37,10 @@ The steps are the same in 3D and 2D:
 2. Send the source directions to the 1st inlet. This triggers the output.
 
 At least 4 loudspeakers are required in 3D, and at least 3 in 2D, including imaginary ones (see below).
+
+The help patch shows this in 3D and 2D, with the loudspeakers and sources of the examples below:
+
+![help patch of mtx_vbap with an example in 3D and one in 2D](mtx_vbap-help.pd.svg)
 
 ## Example in 3D
 

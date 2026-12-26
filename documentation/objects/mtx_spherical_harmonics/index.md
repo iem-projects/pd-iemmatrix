@@ -3,7 +3,7 @@ title: mtx_spherical_harmonics
 description: evaluate the spherical harmonics as matrix
 categories:
 - object
-pdcategory: Spherical Harmonics
+pdcategory: Immersive Audio
 see_also:
 - mtx_circular_harmonics
 - mtx_spherical_harmonics_rotator
@@ -17,4 +17,9 @@ outlets:
     description: \(L\times (N+1)^2\) matrix with the spherical harmonics evaluated from zeroth to \(N^\mathrm{th}\) order using the numerical creation argument \(N\) of the object
 draft: false
 ---
-Useful for Ambisonic encoding and decoding. The object permits several different normalizations N3D (default), N3D4PI, SN3D, SN3D
+Useful for Ambisonic encoding and decoding. The object permits several different normalizations N3D (default), N3D4PI, and SN3D.
+
+The help patch evaluates the spherical harmonics on a grid of azimuth and zenith angles
+and plots the one that is selected by its index, here \(n=2\), \(m=-1\):
+
+![help patch of mtx_spherical_harmonics with a plot of one of the spherical harmonics](mtx_spherical_harmonics-help.pd.svg)

@@ -3,12 +3,12 @@ title: mtx_spherical_harmonics_rotator
 description: create a rotation matrix for spherical harmonics
 categories:
 - object
-pdcategory: Spherical Harmonics
+pdcategory: Immersive Audio
 see_also:
 - mtx_spherical_harmonics
 arguments:
 - type: float
-  description: order \(n\) of the spherical hamronics
+  description: order \(n\) of the spherical harmonics
 inlets:
   1st:
   - type: list <float> <float> <float>
@@ -23,3 +23,8 @@ Creates a 3D rotation matrix for spherical harmonics of order \(n\).
 
 
 Useful for manipulating Ambisonic encoded soundfields.
+
+The help patch rotates three directions (x, y, and z axis) that are encoded in spherical harmonics of the order \(n=7\),
+and plots the result over azimuth and zenith, here before the rotation:
+
+![help patch of mtx_spherical_harmonics_rotator with a plot of the three encoded directions](mtx_spherical_harmonics_rotator-help.pd.svg)

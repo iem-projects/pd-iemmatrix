@@ -10,7 +10,7 @@ pdcategories:
 - Element Math
 - Digital Fourier Transformation
 - Coordinates
-- Spherical Harmonics
+- Immersive Audio
 - Misc
 - Audio Math
 - Obsolete

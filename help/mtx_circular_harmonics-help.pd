@@ -2,9 +2,9 @@
 #X declare -lib iemmatrix;
 #X text 620 234 for m>=0;
 #X text 619 250 for m< 0;
-#X text 288 118 [mtx_circular_harmonics] requires a numerical creation argument <nmax> specifyiing the maximum order 0<=n<=nmax.;
+#X text 288 118 [mtx_circular_harmonics] requires a numerical creation argument <nmax> specifying the maximum order 0<=n<=nmax.;
 #X text 74 54 [mtx_circular_harmonics] circular harmonics evaluated at a set of points given in phi coordinates.;
-#X text 284 160 for an L points 2xL input matrix \, [mtx_spherical_harmonics] evaluates the (2*nmax+2) circular harmonics at L points and delivers an Lx(2*nmax+2) output matrix.;
+#X text 284 160 for an L points 1xL input matrix \, [mtx_circular_harmonics] evaluates the (2*nmax+1) circular harmonics at L points and delivers an Lx(2*nmax+1) output matrix.;
 #X text 167 235 PHI_m(phi) = sqrt((2-delta_m) / (2*pi)) * cos(m*phi);
 #X text 126 284 The order of the harmonics in the output columns is specified by the linear index k=nmax+m+1.;
 #N canvas 0 0 450 300 (subpatch) 0;
@@ -92,7 +92,7 @@
 #X text 231 332 uses sqrt(2-delta_m)/sqrt(2pi) altogether to normalize;
 #X text 231 350 uses sqrt(2-delta_m) \, omitting 1/sqrt(2pi) to normalize;
 #X obj 46 366 mtx_circular_harmonics 1 SN2D;
-#X text 231 366 uses 1 \, so no nromalization;
+#X text 231 366 uses 1 \, so no normalization;
 #X text 74 388 Typical 2D Ambisonic encoding choice is SN2D;
 #X text 75 400 Typical mathematical integral orthonormalization choice: N2D;
 #X connect 12 0 14 0;

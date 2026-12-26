@@ -117,6 +117,10 @@ static void mTXRepmatMatrix(MTXrepmat *mtx_repmat_obj, t_symbol *s, int argc,
   /* size check */
   if (iemmatrix_check(mtx_repmat_obj, s, argc, argv, 0))
     return;
+  if (rep_rows < 1 || rep_cols < 1) {
+    pd_error(mtx_repmat_obj, "[mtx_repmat]: repetitions must be at least 1");
+    return;
+  }
 
   mrows    = rows * rep_rows;
   mcolumns = columns * rep_cols;

@@ -815,6 +815,26 @@ static int findInitialTriangle(const zhull_t *const zh, const list_t list,
   return 0;
 }
 
+// outline of points in the xy plane, counter-clockwise; empty if all of them are
+// on one line
+list_t calculateZHull2d(zhull_t *zh)
+{
+  index_t idx[3];
+  list_t  hull = emptyList();
+  list_t  points;
+  if (getNumPoints(zh->pts) != 0) {
+    setTolerance(zh);
+    points = initListFromTo(0, getNumPoints(zh->pts) - 1);
+    removeCollocatedPoints(zh, &points);
+    if (findInitialTriangle(zh, points, idx))
+      hull = convexHull2d(zh, points,
+                          initPlane(initVector(0.0f, 0.0f, 1.0f),
+                                    initVector(0.0f, 0.0f, 0.0f)));
+    freeList(&points);
+  }
+  return hull;
+}
+
 // replaces both sides of the initial triangle by those of the 2d convex hull:
 // a pyramid of zero height, whose horizon runs along the outline and back
 static void enlargeFlatHull(zhull_t *const zh)

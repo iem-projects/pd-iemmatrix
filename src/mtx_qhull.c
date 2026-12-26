@@ -67,6 +67,7 @@ static void mTXQhullMatrix(MTXQhull *xo, t_symbol *s, int argc, t_atom *argv)
   float       *x;
   float       *y;
   float       *z;
+  list_t       outline = emptyList();
 
   /* size check */
   if (iemmatrix_check(xo, s, argc, argv, 0))
@@ -74,8 +75,9 @@ static void mTXQhullMatrix(MTXQhull *xo, t_symbol *s, int argc, t_atom *argv)
   rows    = atom_getint(argv++);
   columns = atom_getint(argv++);
 
-  if ((rows < 4) || (columns != 3)) {
-    pd_error(xo, "[mtx_qhull]: requires an L x 3 matrix with at least L>=4");
+  if ((columns < 2) || (columns > 3) || (rows <= columns)) {
+    pd_error(xo, "[mtx_qhull]: requires an L x 3 matrix with at least L>=4, or "
+                 "an L x 2 matrix with at least L>=3");
     return;
   }
   xo->zh = (zhull_t *)malloc(sizeof(zhull_t));
@@ -86,26 +88,38 @@ static void mTXQhullMatrix(MTXQhull *xo, t_symbol *s, int argc, t_atom *argv)
     for (i = 0; i < rows; i++) {
       x[i] = atom_getfloat(argv++);
       y[i] = atom_getfloat(argv++);
-      z[i] = atom_getfloat(argv++);
+      z[i] = (columns == 3) ? atom_getfloat(argv++) : 0.0f;
     }
     *(xo->zh) = zhullInitPoints(x, y, z, rows);
-    i         = calculateZHull(xo->zh);
+    if (columns == 3) {
+      i             = calculateZHull(xo->zh);
+      xo->hull_size = getLength(xo->zh->facets);
+    } else {
+      outline       = calculateZHull2d(xo->zh);
+      i             = getLength(outline);
+      xo->hull_size = i;
+    }
     outlet_float(xo->outl_fl, (float)i);
     free(x);
     free(y);
     free(z);
-    xo->hull_size = getLength(xo->zh->facets);
     if (xo->list == 0) {
-      xo->list = (t_atom *)malloc((xo->hull_size * 3 + 2) * sizeof(t_atom));
+      xo->list = (t_atom *)malloc((xo->hull_size * columns + 2) * sizeof(t_atom));
     } else {
-      xo->list =
-          (t_atom *)realloc(xo->list, (xo->hull_size * 3 + 2) * sizeof(t_atom));
+      xo->list = (t_atom *)realloc(xo->list, (xo->hull_size * columns + 2) *
+                                                 sizeof(t_atom));
     }
     if (xo->list != 0) {
-      xo->size = (xo->hull_size * 3 + 2);
+      xo->size = (xo->hull_size * columns + 2);
       SETFLOAT(xo->list, (float)xo->hull_size);
-      SETFLOAT(xo->list + 1, (float)3);
-      for (i = 0; i < xo->hull_size; i++) {
+      SETFLOAT(xo->list + 1, (float)columns);
+      for (i = 0; (columns == 2) && (i < xo->hull_size); i++) {
+        entry_t from = getEntry(outline, i);
+        entry_t to   = getEntry(outline, (i + 1) % xo->hull_size);
+        SETFLOAT(xo->list + 2 + 2 * i, (float)entry_getIndex(&from) + 1);
+        SETFLOAT(xo->list + 3 + 2 * i, (float)entry_getIndex(&to) + 1);
+      }
+      for (i = 0; (columns == 3) && (i < xo->hull_size); i++) {
         SETFLOAT(xo->list + 2 + 3 * i,
                  (float)getTriangleCorner(xo->zh, i, 0) + 1);
         SETFLOAT(xo->list + 3 + 3 * i,
@@ -124,6 +138,7 @@ static void mTXQhullMatrix(MTXQhull *xo, t_symbol *s, int argc, t_atom *argv)
       free(xo->zh);
       xo->zh = 0;
     }
+    freeList(&outline);
   } else {
     if (x != 0) {
       free(x);

@@ -47,6 +47,7 @@ typedef struct zhull_ {
 } zhull_t;
 
 int     calculateZHull(zhull_t *zh);
+list_t  calculateZHull2d(zhull_t *zh);
 index_t getTriangleCorner(const zhull_t *const zh, const index_t triangle_idx,
                           const index_t corner_idx);
 void    printZhull(const zhull_t *const zh);

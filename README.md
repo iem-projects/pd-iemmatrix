@@ -1,7 +1,9 @@
 iemmatrix - matrix objects for Pure Data
 ========================================
 
-Homepage: https://git.iem.at/pd/iemmatrix
+Homepage & documentation: https://pd.iem.sh/iemmatrix/
+
+Source code: https://git.iem.at/pd/iemmatrix
 
 `iemmatrix` is a collection of objects for Pure Data (Pd)
 that allow manipulation of simple matrices.

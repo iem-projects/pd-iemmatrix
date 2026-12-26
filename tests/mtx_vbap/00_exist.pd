@@ -1,0 +1,10 @@
+#N canvas 385 142 508 300 10;
+#X obj 122 68 inlet bang;
+#X obj 122 95 t b b;
+#X obj 240 161 mtx_vbap;
+#X msg 122 122 1;
+#X obj 122 200 outlet 1==OK;
+#X text 67 37 test for existence of [mtx_vbap];
+#X connect 0 0 1 0;
+#X connect 1 0 3 0;
+#X connect 3 0 4 0;

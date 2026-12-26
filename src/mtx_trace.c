@@ -34,7 +34,7 @@ static void mtx_trace_matrix(t_mtx_trace *x, t_symbol *s, int argc,
   col    = atom_getint(argv + 1);
   length = (col < row) ? col : row;
   while (length--) {
-    trace += atom_getfloat(argv + length * (col + 1));
+    trace += atom_getfloat(argv + 2 + length * (col + 1));
   }
   x->trace = trace;
   mtx_trace_bang(x);

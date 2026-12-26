@@ -395,9 +395,27 @@ t_matrixfloat *mtx_doInvert(t_matrixfloat *input, int rowcol, int *err)
 
   /* 2. do the Gauss-Jordan */
   for (k = 0; k < row; k++) {
+    t_matrixfloat diagel, i_diagel;
+
+    /* pivoting: get the largest remaining element of column k to the diagonal */
+    int p = k;
+    for (i = k + 1; i < row; i++)
+      if (fabs(original[i * col + k]) > fabs(original[p * col + k])) {
+        p = i;
+      }
+    if (p != k)
+      for (i = 0; i < col; i++) {
+        t_matrixfloat f       = original[k * col + i];
+        original[k * col + i] = original[p * col + i];
+        original[p * col + i] = f;
+        f                     = inverted[k * col + i];
+        inverted[k * col + i] = inverted[p * col + i];
+        inverted[p * col + i] = f;
+      }
+
     /* adjust current row */
-    t_matrixfloat diagel   = original[k * (col + 1)];
-    t_matrixfloat i_diagel = diagel ? 1. / diagel : 0;
+    diagel   = original[k * (col + 1)];
+    i_diagel = diagel ? 1. / diagel : 0;
     if (!diagel) {
       ok++;
     }

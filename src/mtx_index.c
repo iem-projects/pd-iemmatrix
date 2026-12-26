@@ -109,7 +109,7 @@ static void setAtomListConstFloat(int n, t_atom *x, t_float f)
 static void writeIndexedValuesIntoList(int n, int *indx, t_atom *x, t_atom *y)
 {
   for (; n--; indx++, y++)
-    if (*indx) {
+    if (*indx > 0) {
       *y = x[*indx - 1];
     }
 }

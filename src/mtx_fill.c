@@ -69,7 +69,7 @@ static int copyNonZeroAtomsToIntegerArrayMax(int *size, t_atom *x, int *y)
   *size   = 0;
   for (; n--; x++) {
     idx = atom_getint(x);
-    if (idx) {
+    if (idx > 0) {
       size[0]++;
       *y++ = idx;
       max  = (idx > max) ? idx : max;

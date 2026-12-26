@@ -65,7 +65,7 @@ static void mtx_gauss_matrix(t_matrixobj *x, t_symbol *s, int argc,
 
   /* Gauss elimination */
   for (i = 0; i < row; i++) {
-    int nz = 0;
+    int nz = -1; /* no pivot found yet */
     a1     = original + i * (col + 1);
     for (j = i; j < row; j++) {
       const t_matrixfloat f = *a1;
@@ -75,8 +75,7 @@ static void mtx_gauss_matrix(t_matrixobj *x, t_symbol *s, int argc,
       }
       a1 += col;
     }
-    /*if(nz)*/
-    {
+    if (nz >= 0) {
       /* exchange rows "nz" and "i" */
       if (nz != i) {
         mtx_gauss_xch(original + i * col + i, original + nz * col + i, col - i);

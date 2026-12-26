@@ -4,7 +4,7 @@
 @MINGW@ntldd
 
 # libraries
-@MINGW@libsndfile
-@MINGW@fftw
+#OPT:@MINGW@libsndfile
+#OPT:@MINGW@fftw
 #OPT:@MINGW@gsl
 

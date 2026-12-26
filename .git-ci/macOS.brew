@@ -1,4 +1,4 @@
-tap "iem/fatbrew", "https://git.iem.at/dependencies/fatbrew"
+tap "iem/fatbrew", "https://git.iem.at/dependencies/fatbrew.git"
 
 # build-system
 brew "pkg-config"

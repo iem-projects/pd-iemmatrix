@@ -11,13 +11,10 @@ see_also:
 inlets:
   1st:
   - type: matrix
-    description: \(3\times N\) matrix with the Cartesian directions of \(N\) sources, one per column
+    description: directions of \(N\) sources as Cartesian vectors, one per column; \(3\times N\) (3D) or \(2\times N\) (2D)
   2nd:
   - type: matrix
-    description: \(F\times 3\) matrix with the loudspeaker triplets, or pairs (\(F\times 2\)), as output by mtx_qhull
-  3rd:
-  - type: matrix
-    description: \(3\times L\) matrix with the Cartesian directions of \(L\) loudspeakers, one per column
+    description: directions of \(L\) loudspeakers as Cartesian unit vectors, one per column; \(3\times L\) (3D) or \(2\times L\) (2D)
 outlets:
   1st:
   - type: matrix
@@ -25,31 +22,98 @@ outlets:
 draft: false
 ---
 
-For each source, {{< pdobj mtx_vbap >}} looks for the loudspeaker triplet that surrounds its direction,
-and calculates the gains of these three loudspeakers. All other gains are zero.
+For each source, {{< pdobj mtx_vbap >}} finds the loudspeakers around its direction and calculates their gains:
+a triplet of loudspeakers in 3D, or a pair of loudspeakers in 2D. All other gains are zero.
 The gains are normalized, so that their squares sum up to 1.
 
 The output can be used as matrix for {{< pdobj "mtx_*~" >}}.
 
 ## Setup
 
-1. Send the loudspeaker directions to the 3rd inlet.
-2. Send them through {{< pdobj mtx_transpose >}} and {{< pdobj mtx_qhull >}} to the 2nd inlet.
-3. Send the source directions to the 1st inlet.
+The steps are the same in 3D and 2D:
 
-Use {{< pdobj mtx_sph2cart >}} to get Cartesian directions from angles.
+1. Send the loudspeaker directions to the 2nd inlet.
+   Their convex hull ({{< pdobj mtx_qhull >}}) yields the triplets (3D) or the pairs of neighbouring loudspeakers (2D).
+2. Send the source directions to the 1st inlet. This triggers the output.
+
+At least 4 loudspeakers are required in 3D, and at least 3 in 2D, including imaginary ones (see below).
+
+## Example in 3D
+
+Six loudspeakers: front, left, back, right, top, and bottom, with x, y, and z in the rows
+
+$$
+\begin{pmatrix}
+1 & 0 & -1 & 0 & 0 & 0 \cr
+0 & 1 & 0 & -1 & 0 & 0 \cr
+0 & 0 & 0 & 0 & 1 & -1
+\end{pmatrix}
+$$
+
+and three sources: front left, front top, and bottom
+
+$$
+\begin{pmatrix}
+1 & 1 & 0 \cr
+1 & 0 & 0 \cr
+0 & 1 & -1
+\end{pmatrix}
+$$
+
+yield the gains
+
+$$
+\begin{pmatrix}
+0.707 & 0.707 & 0 \cr
+0.707 & 0 & 0 \cr
+0 & 0 & 0 \cr
+0 & 0 & 0 \cr
+0 & 0.707 & 0 \cr
+0 & 0 & 1
+\end{pmatrix}
+$$
+
+{{< pdobj mtx_sph2cart >}} converts angles to such vectors.
+
+## Example in 2D
+
+Four loudspeakers: front, left, back, and right, with x and y in the rows
+
+$$
+\begin{pmatrix}
+1 & 0 & -1 & 0 \cr
+0 & 1 & 0 & -1
+\end{pmatrix}
+$$
+
+and three sources: front left, back left, and right
+
+$$
+\begin{pmatrix}
+1 & -1 & 0 \cr
+1 & 1 & -1
+\end{pmatrix}
+$$
+
+yield the gains
+
+$$
+\begin{pmatrix}
+0.707 & 0 & 0 \cr
+0.707 & 0.707 & 0 \cr
+0 & 0.707 & 0 \cr
+0 & 0 & 1
+\end{pmatrix}
+$$
+
+For an azimuth angle \(\varphi\), the vector is \((\cos\varphi, \sin\varphi)\).
 
 ## Gaps in the loudspeaker layout
 
-The loudspeakers must surround the listener.
-Otherwise, e.g. if there are none below, some sources get no gains at all (all zero),
-and others may be assigned to loudspeakers that are too far apart.
+The loudspeakers must surround the listener. Typical gaps are the missing loudspeakers below a hemisphere (3D),
+or behind a frontal arc (2D). Sources may then get no gains at all (all zero),
+or be assigned to loudspeakers that are too far apart.
 To avoid this, insert an imaginary loudspeaker into the gap, and leave out its row of the output matrix.
-
-## Horizontal loudspeaker rings
-
-For two-dimensional panning, use \(2\times N\) and \(2\times L\) matrices with the x and y coordinates.
-The setup stays the same: {{< pdobj mtx_qhull >}} then yields the pairs of neighbouring loudspeakers.
 
 ## Reference
 

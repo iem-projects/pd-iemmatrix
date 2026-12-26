@@ -3,7 +3,7 @@ title: mtx_roll
 description: shift columns of a matrix
 categories:
 - object
-pdcategory: Matrix Transformation
+pdcategory: Matrix Manipulation
 see_also:
 - mtx_scroll
 inlets:

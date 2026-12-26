@@ -3,8 +3,10 @@ title: mtx_inverse
 description: inverse (or pseudo-inverse) of a matrix
 categories:
 - object
-pdcategory: Matrix Math
+pdcategory: Linear Algebra
 see_also:
+- mtx_pivot
+- mtx_pinverse
 inlets:
   1st:
   - type: matrix

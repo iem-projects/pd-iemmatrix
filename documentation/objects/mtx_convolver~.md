@@ -10,20 +10,26 @@ inlets:
   1st:
   - type: array3
     description: contains the \(n\times m\times len\) impulse responses of filters connecting every of the \(m\) inputs to every of the \(n\)  outputs
+  - type: matrix
+    description: \(n\times m\) matrix of gains, i.e. impulse responses with a length of a single sample
+  - type: read <symbol>
+    description: read the impulse responses from a file containing an array3 or a matrix
   m:
   - type: signal
     description: multiple input signals that are to be convolved using uniformly partitioned overlap save with the FFT size \(2L\), where the partition length \(L\) that subdivides the total impulse response length \(len\) is controlled by the subpatch [block~] setting in Pd. The object permits amplitude-complementary or power-complementary time-varying updates within an L samples output crossfade
 outlets:
-  n:
+  "n":
   - type: signal
     description: multiple output signals of which each is obtained by filtering and summing with the m filters for every input of length L, for the respective output
 arguments:
+  - type: <float> [<float>]
+    description: "number of outputs \\(n\\) and of inputs \\(m\\); a single number is used for both (default: 1, not needed with `-m`)"
   - type: <symbol>
     description: "`-m` option to switch to multichannel input and output connections replacing the individual INs and OUTs"
   - type: <symbol>
     description: "`pow` option to switch from amplitude-complementary to power-complementary crossfades during time-varying updates"
   - type: <symbol>
-    description: file name to read array3 impulse response configuration from
+    description: file name to read the impulse responses from (array3 or matrix)
 
 draft: false
 ---
@@ -32,6 +38,17 @@ draft: false
 The array3 message is {{<pdmsg array3 "<n>" "<m>" "<len>" "<ir-samples>" >}},
 with the linear index $$s+i\times len+o\times m\times len, \qquad \text{indices: } s\dots\text{sample, } i\dots\text{input, } o\dots\text{output}$$
 to shape the impulse response (ir) sample sequence.
+
+## matrix
+The message {{<pdmsg matrix "<n>" "<m>" "<gains>" >}} is a shortcut for impulse responses that consist of a single sample:
+it is the same as {{<pdmsg array3 "<n>" "<m>" 1 "<gains>" >}}.
+Rows are outputs and columns are inputs, so the object works as a matrix mixer that crossfades to the new gains.
+
+## read
+With {{<pdmsg read "<filename>" >}}, the impulse responses are read from a text file that contains either an array3 or a matrix,
+starting with `array3` (or `#array3`) and `matrix` (or `#matrix`), respectively.
+This includes the files written by the {{<pdobj matrix >}} object.
+A relative file name is searched for in the folder of the patch and in Pd's search paths.
 
 ## time-varying MIMO convolver
 The input signal \\(x_i[s]\\) of the input index \\(i\\) and sample index \\(s\\) is divided by Pd (or its local {{<pdobj "block~" "<L>">}} object's setting) into blocks \\(x_b[s]=x[bL+s]\\) of the length \\(L\\) with the local sample index \\(s=0\dots L\\).  Together with the previous block, it is being \\(2L\\) fast Fourier transformed for real-valued signals, at every DSP cycle indexed by \\(b\\):

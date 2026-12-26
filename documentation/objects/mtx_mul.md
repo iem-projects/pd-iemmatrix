@@ -3,7 +3,7 @@ title: mtx_*
 description: matrix multiplication
 categories:
 - object
-pdcategory: Matrix Math
+pdcategory: Linear Algebra
 aliases:
 - mtx_mul
 see_also:

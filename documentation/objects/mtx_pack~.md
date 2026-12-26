@@ -10,7 +10,7 @@ arguments:
   - type: float
     description: number of signal inlets
 inlets:
-  n:
+  "n":
   - type: signal
     description: input signals (possibly multichannel)
 outlets:

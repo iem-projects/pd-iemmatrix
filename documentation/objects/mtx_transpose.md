@@ -3,7 +3,7 @@ title: mtx_transpose
 description: transpose a matrix
 categories:
 - object
-pdcategory: Matrix Transformation
+pdcategory: Matrix Manipulation
 see_also:
 inlets:
   1st:

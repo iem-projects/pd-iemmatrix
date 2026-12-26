@@ -4,8 +4,9 @@ shorttitle: object reference
 pdcategories:
 - General
 - Matrix Creation
-- Matrix Transformation
+- Matrix Manipulation
 - Matrix Math
+- Linear Algebra
 - Element Math
 - Digital Fourier Transformation
 - Coordinates

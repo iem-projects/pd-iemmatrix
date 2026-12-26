@@ -3,7 +3,7 @@ title: mtx_element
 description: set elements of a matrix
 categories:
 - object
-pdcategory: Matrix Creation
+pdcategory: Matrix Manipulation
 see_also:
 - matrix
 - mtx_row
@@ -27,7 +27,7 @@ arguments:
 ---
 
 This object allows you to change specific elements of a matrix.
-The element to change is selected by its 2D index to the 2nd outlet.
+The element to change is selected by its 2D index to the 2nd inlet.
 
 Indices are *`1`-based*, so the position {{<pdmsg 1 1 >}} refers to the element at the 1st column in the 1st row.
 

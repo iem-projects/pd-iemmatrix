@@ -16,7 +16,7 @@ inlets:
   - type: matrix
     description: signal vectors
 outlets:
-  n:
+  "n":
   - type: signal
     description: output signal; in multichannel mode, there's only a single outlet
 ---

@@ -3,8 +3,11 @@ title: mtx_diag
 description: extract diagonal from matrix & create diagonal matrix
 categories:
 - object
-pdcategory: Matrix Creation
+pdcategory:
+- Matrix Creation
+- Matrix Manipulation
 see_also:
+- mtx_trace
 - matrix
 - mtx_eye
 - mtx_diegg

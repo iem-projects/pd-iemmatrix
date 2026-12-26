@@ -3,7 +3,7 @@ title: mtx_eig
 description: eigenvalue decomposition of a matrix
 categories:
 - object
-pdcategory: Matrix Transformation
+pdcategory: Linear Algebra
 see_also:
 - mtx_svd
 inlets:

@@ -3,7 +3,7 @@ title: mtx_col
 description: set columns of a matrix
 categories:
 - object
-pdcategory: Matrix Creation
+pdcategory: Matrix Manipulation
 see_also:
 - matrix
 - mtx_element
@@ -27,7 +27,7 @@ arguments:
 ---
 
 This object allows you to change a specific column of a matrix.
-The column to change is selected by its index to the 2nd outlet.
+The column to change is selected by its index to the 2nd inlet.
 
 Indices are *`1`-based*, so the index {{<pdmsg 2 >}} refers to the 2nd column.
 

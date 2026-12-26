@@ -28,9 +28,16 @@
   <div id="components">
     <div class="row gutters">
       {{ range $cat := .Page.Params.pdcategories}}
+      {{/* pdcategory is either a single category or a list of categories */}}
+      {{ $catpages := where $pages "Params.pdcategory" $cat }}
+      {{ range $pages }}
+      {{ if and (reflect.IsSlice .Params.pdcategory) (in .Params.pdcategory $cat) }}
+      {{ $catpages = $catpages | append . }}
+      {{ end }}
+      {{ end }}
       <h3 id="{{$cat | anchorize}}">{{$cat}}<a href="#{{$cat | anchorize}}"
         class="hanchor" > &#128279</a></h3>
-      {{ range where $pages "Params.pdcategory" $cat }}
+      {{ range sort $catpages "Title" }}
       <div class="col col-4 item">
         <p style="margin: 3px"><span class="pdBorder"><a class="pdobj" href="{{ .Permalink }}">{{ .Title }}</a></span>
         {{ with .Params.description }} - {{ . }} {{ end }}</p>

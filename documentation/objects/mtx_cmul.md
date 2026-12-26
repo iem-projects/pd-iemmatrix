@@ -3,7 +3,7 @@ title: mtx_cmul
 description: multiplication of complex-valued matrix
 categories:
 - object
-pdcategory: Matrix Math
+pdcategory: Linear Algebra
 see_also:
 - mtx_*
 - mtx_.cmul

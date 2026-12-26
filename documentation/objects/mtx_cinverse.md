@@ -3,7 +3,7 @@ title: mtx_cinverse
 description: matrix inverse of complex-valued matrix
 categories:
 - object
-pdcategory: Matrix Math
+pdcategory: Linear Algebra
 see_also:
 - mtx_inverse
 inlets:

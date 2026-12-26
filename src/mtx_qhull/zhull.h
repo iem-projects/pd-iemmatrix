@@ -6,10 +6,8 @@
 #include <math.h>
 #include <stdlib.h>
 #include <stdio.h>
-#define TOL_OUTSIDEPOINT 1e-7
-#define TOL_INSIDEPOINT  -1e-7
-#define TOL_DEGENERATE   1e-6
-#define MAXIT            1000000
+#define TOL_DEGENERATE 1e-6
+#define MAXIT          1000000
 /*
  *  zhull
  *
@@ -45,6 +43,7 @@ typedef struct zhull_ {
   list_t   facets;
   list_t   facets_with_outsidepoints;
   list_t   facets_with_insidepoints;
+  float    tol;
 } zhull_t;
 
 int     calculateZHull(zhull_t *zh);
@@ -55,4 +54,10 @@ void    freeZhull(zhull_t *zh);
 zhull_t zhullInitPoints(const float *x, const float *y, const float *z,
                         const size_t num_points);
 void    printFacet(const zhull_t *const zh, const facet_t *const f);
+
+// other interior functions for expert use:
+list_t convexHull1d(const zhull_t *const zh, const list_t list);
+list_t convexHull2d(const zhull_t *const zh, const list_t list,
+                    const plane_t plane);
+
 #endif /* QHULL_ZHULL_H */

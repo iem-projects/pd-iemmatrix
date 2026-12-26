@@ -1,4 +1,17 @@
 #include "zhull.h"
+
+// defined at the end of this file
+static void setTolerance(zhull_t *const zh);
+static void removeCollocatedPoints(const zhull_t *const zh, list_t *list);
+static int  findInitialTriangle(const zhull_t *const zh, const list_t list,
+                                index_t *idx);
+static void enlargeFlatHull(zhull_t *const zh);
+static int  isHorizonClosed(const zhull_t *const zh, const index_t point_index,
+                            const list_t horizon_fcts,
+                            const list_t horizon_fcts_edges,
+                            const list_t other_horizon_edges);
+static void removeOutsidePoint(zhull_t *const zh, facet_t *const f,
+                               const index_t point_index);
 /*
  *  zhull
  *
@@ -31,6 +44,7 @@ static void freeFacet(facet_t *facet)
   freeList(&(facet->outsideset));
   freeList(&(facet->insideset));
   freeList(&(facet->neighbors));
+  free(facet);
 }
 
 static list_t appendNewFacets(zhull_t *const zh, const size_t num_facets)
@@ -218,21 +232,22 @@ static void dividePointsBetweenNewFacets(zhull_t *const zh, const list_t assoc,
   index_t  i, j;
   facet_t *f                       = 0;
   list_t   point_inside_facet_list = emptyList();
-  float    d                       = 0;
+  float    d                       = -1.0f;
   entry_t  e;
   for (i = 0; i < getLength(assoc); i++) {
+    freeList(&point_inside_facet_list);
     e       = getEntry(assoc, i);
     int idx = entry_getIndex(&e);
     for (j = 0; j < getLength(new_facets); j++) {
       f = getFacetByIndex(new_facets, j);
       d = distancePointPlane(getPoint(zh->pts, idx), f->plane);
-      if (d >= TOL_OUTSIDEPOINT) {
+      if (d > zh->tol) {
         break;
-      } else if (d >= TOL_INSIDEPOINT) {
+      } else if (d >= -zh->tol) {
         appendToList(&point_inside_facet_list, entry_makePointer(f));
       }
     }
-    if (d >= TOL_OUTSIDEPOINT) {
+    if (d > zh->tol) {
       appendToList(&(f->outsideset), e);
       if (notInList(entry_makePointer(f), zh->facets_with_outsidepoints)) {
         appendToList(&(zh->facets_with_outsidepoints), entry_makePointer(f));
@@ -265,58 +280,41 @@ static void zhullInitialFacets(zhull_t *zh)
   list_t  new_facets = emptyList();
   index_t i;
   index_t idx[3] = {0, 1, 2};
-  list_t  list   = initListIndex(idx, 3);
+  list_t  list   = emptyList();
   if (getNumPoints(zh->pts) >= 3) {
     //      printf("initListFromTo: %d..%d\n", 0,getNumPoints(zh->pts)-1);
     assoc = initListFromTo(0, getNumPoints(zh->pts) - 1);
     //     printList(assoc);
-    new_facets = appendNewFacets(zh, 2);
+    removeCollocatedPoints(zh, &assoc);
+    if (findInitialTriangle(zh, assoc, idx))
+      new_facets = appendNewFacets(zh, 2);
+    else
+      zh->used_pts = convexHull1d(zh, assoc);
     if (getLength(new_facets) == 2) {
-      do { // circumvent coincident points
-        if (distancePointPoint(getPoint(zh->pts, idx[0]),
-                               getPoint(zh->pts, idx[1])) > TOL_DEGENERATE) {
-          break;
-        } else {
-          idx[1]++;
-        }
-      } while (idx[1] < getNumPoints(zh->pts));
-      if (idx[1] < getNumPoints(zh->pts)) {
-        do { // circumvent degenerate triangles
-          list = initListIndex(idx, 3);
-          if (lengthVector(normalOfListedPoints(zh->pts, list)) >
-              TOL_DEGENERATE) {
-            break;
-          } else {
-            idx[2]++;
-            freeList(&list);
-          }
-        } while (idx[2] < getNumPoints(zh->pts));
-        if (idx[2] < getNumPoints(zh->pts)) {
-          getFacetByIndex(new_facets, 0)->corners = list;
-          appendListToList(&(zh->used_pts), list);
-          list = initListIndex(idx, 3);
-          reverseList(&list);
-          getFacetByIndex(new_facets, 1)->corners   = list;
-          getFacetByIndex(new_facets, 0)->neighbors = initConstantList(
-              entry_makePointer(getFacetByIndex(new_facets, 1)), 3);
-          getFacetByIndex(new_facets, 1)->neighbors = initConstantList(
-              entry_makePointer(getFacetByIndex(new_facets, 0)), 3);
-          for (i = 0; i < 2; i++) {
-            getFacetByIndex(new_facets, i)->plane = planeFromListedPoints(
-                zh->pts, getFacetByIndex(new_facets, i)->corners);
-            getFacetByIndex(new_facets, i)->outsideset  = emptyList();
-            getFacetByIndex(new_facets, i)->insideset   = emptyList();
-            getFacetByIndex(new_facets, i)->maxdistance = 0.0f;
-            //printf("removing facests\n");
-            //printList(getFacetByIndex(new_facets,i)->corners);
-            removeValueListFromList(&assoc,
-                                    getFacetByIndex(new_facets, i)->corners);
-          }
-          //printf("dividePoints...");
-          //printList(assoc);
-          dividePointsBetweenNewFacets(zh, assoc, new_facets);
-        }
+      list                                    = initListIndex(idx, 3);
+      getFacetByIndex(new_facets, 0)->corners = list;
+      appendListToList(&(zh->used_pts), list);
+      list = initListIndex(idx, 3);
+      reverseList(&list);
+      getFacetByIndex(new_facets, 1)->corners   = list;
+      getFacetByIndex(new_facets, 0)->neighbors = initConstantList(
+          entry_makePointer(getFacetByIndex(new_facets, 1)), 3);
+      getFacetByIndex(new_facets, 1)->neighbors = initConstantList(
+          entry_makePointer(getFacetByIndex(new_facets, 0)), 3);
+      for (i = 0; i < 2; i++) {
+        getFacetByIndex(new_facets, i)->plane = planeFromListedPoints(
+            zh->pts, getFacetByIndex(new_facets, i)->corners);
+        getFacetByIndex(new_facets, i)->outsideset  = emptyList();
+        getFacetByIndex(new_facets, i)->insideset   = emptyList();
+        getFacetByIndex(new_facets, i)->maxdistance = 0.0f;
+        //printf("removing facests\n");
+        //printList(getFacetByIndex(new_facets,i)->corners);
+        removeValueListFromList(&assoc,
+                                getFacetByIndex(new_facets, i)->corners);
       }
+      //printf("dividePoints...");
+      //printList(assoc);
+      dividePointsBetweenNewFacets(zh, assoc, new_facets);
     }
     freeList(&new_facets);
     freeList(&assoc);
@@ -398,15 +396,18 @@ static void sortHorizonEdges(list_t *horizon_fcts, list_t *horizon_fcts_edges,
   }
 }
 
-static void removeVisibleFacetsGetHorizonAndAvailablePoints(
-    zhull_t *const zh, index_t point_index, facet_t *f, list_t *horizon_fcts,
-    list_t *horizon_fcts_edges, list_t *other_horizon_edges,
-    list_t *avail_points)
+// facets are visible if the distance of the point exceeds mindist.
+// returns 0 and leaves the hull as it is if the horizon isn't a closed loop
+static int removeVisibleFacetsGetHorizonAndAvailablePoints(
+    zhull_t *const zh, index_t point_index, facet_t *f, const float mindist,
+    list_t *horizon_fcts, list_t *horizon_fcts_edges,
+    list_t *other_horizon_edges, list_t *avail_points)
 {
 
   index_t  j, k;
   facet_t *n;
   float    d;
+  int      closed        = 0;
   list_t   visible_fcts  = emptyList();
   list_t   fcts_to_visit = emptyList();
   list_t   fcts_visited  = emptyList();
@@ -420,17 +421,18 @@ static void removeVisibleFacetsGetHorizonAndAvailablePoints(
   d = distancePointPlane(getPoint(zh->pts, point_index), f->plane);
   //    printf("distance %5.2f\n",d);
   appendToList(&fcts_to_visit, entry_makePointer(f));
-  if (d >= TOL_OUTSIDEPOINT) {
+  if (d > zh->tol) {
     while (getLength(fcts_to_visit) > 0) {
       // visiting only visible facets
       // horizon: edges to invisible or coincident neighbors
       f = getFacetByIndex(fcts_to_visit, 0);
       appendToList(&visible_fcts, entry_makePointer(f));
       appendListToList(avail_points, f->outsideset);
+      appendListToList(avail_points, f->insideset);
       for (j = 0; j < getLength(f->neighbors); j++) {
         n = getFacetByIndex(f->neighbors, j);
         d = distancePointPlane(getPoint(zh->pts, point_index), n->plane);
-        if (d >= TOL_OUTSIDEPOINT) { // visit visible neighbors
+        if (d > mindist) { // visit visible neighbors
           appendToList(&fcts_to_visit, entry_makePointer(n));
         } else { // horizon: coincident or invisible neighbors
           k = findValueInList(
@@ -446,70 +448,18 @@ static void removeVisibleFacetsGetHorizonAndAvailablePoints(
       appendToList(&fcts_visited, entry_makePointer(f));
       removeValueListFromList(&fcts_to_visit, fcts_visited);
     }
-    //        printf("removing facets\n");
-    //        list_for_printing=findValueListInList(visible_fcts,zh->facets);
-    //        printList(list_for_printing);
-    //        freeList(&list_for_printing);
-    removeFacetByPointerList(zh, visible_fcts);
+    uniquefyListEntries(avail_points);
+    sortHorizonEdges(horizon_fcts, horizon_fcts_edges, other_horizon_edges);
+    closed = isHorizonClosed(zh, point_index, *horizon_fcts,
+                             *horizon_fcts_edges, *other_horizon_edges);
+    if (closed)
+      removeFacetByPointerList(zh, visible_fcts);
     freeList(&visible_fcts);
     freeList(&fcts_to_visit);
     freeList(&fcts_visited);
-    sortHorizonEdges(horizon_fcts, horizon_fcts_edges, other_horizon_edges);
     //printHorizonEdges(horizon_fcts,horizon_fcts_edges,other_horizon_edges);
-  } else if (d >= TOL_INSIDEPOINT) {
-    // all coincident surfaces shall be removed
-    // horizon might not be defined by facets
-    while (getLength(fcts_to_visit) > 0) {
-      f = getFacetByIndex(fcts_to_visit, 0);
-      appendToList(&visible_fcts, entry_makePointer(f));
-      appendListToList(avail_points, f->outsideset);
-      appendListToList(avail_points, f->insideset);
-      for (j = 0; j < getLength(f->neighbors); j++) {
-        n = getFacetByIndex(f->neighbors, j);
-        d = distancePointPlane(getPoint(zh->pts, point_index), n->plane);
-        if (d >= TOL_INSIDEPOINT) { // coincident facet
-          if (notInList(entry_makePointer(n), visible_fcts)) {
-            appendToList(&fcts_to_visit, entry_makePointer(n));
-          }
-          if ((innerProduct(f->plane.normal, n->plane.normal) <
-               -1.0f + TOL_DEGENERATE) &&
-              (distancePointLineOnPlane(getPoint(zh->pts, point_index),
-                                        getLine(zh, f, j),
-                                        f->plane) < TOL_INSIDEPOINT)) {
-            // coincident facets with opposite surface orientation
-            // yield an edge to keep despite all facets will be removed
-            // as soon as edge is invisible to point
-            appendToList(horizon_fcts, entry_makePointer(0));
-            appendToList(other_horizon_edges, getEntry(f->corners, j));
-            appendToList(horizon_fcts_edges,
-                         getEntry(f->corners, (j + 1) % getLength(f->corners)));
-          }
-        } else { // invisible facet forms horizon that persists
-          k = findValueInList(
-              getEntry(f->corners, (j + 1) % getLength(f->corners)),
-              n->corners);
-
-          appendToList(horizon_fcts, entry_makePointer(n));
-          appendToList(horizon_fcts_edges, entry_makeIndex(k));
-          appendToList(other_horizon_edges,
-                       entry_makeIndex(getNumPoints(zh->pts)));
-        }
-      }
-      removeValueFromList(&fcts_to_visit, entry_makePointer(f));
-      appendToList(&fcts_visited, entry_makePointer(f));
-      removeValueListFromList(&fcts_to_visit, fcts_visited);
-    }
-    //        printf("removing facets\n");
-    //        list_for_printing=findValueListInList(visible_fcts,zh->facets);
-    //        printList(list_for_printing);
-    //        freeList(&list_for_printing);
-    removeFacetByPointerList(zh, visible_fcts);
-    sortHorizonEdges(horizon_fcts, horizon_fcts_edges, other_horizon_edges);
-    //printHorizonEdges(horizon_fcts,horizon_fcts_edges,other_horizon_edges);
-    freeList(&visible_fcts);
-    freeList(&fcts_to_visit);
-    freeList(&fcts_visited);
   }
+  return closed;
 }
 
 static void initNewFacets(zhull_t *zh, index_t point_index, list_t new_facets,
@@ -638,42 +588,49 @@ int calculateZHull(zhull_t *zh)
   index_t  fli = 0;
   index_t  pi;
   facet_t *f;
-  int      cnt                 = 0;
-  int      maxit               = getNumPoints(zh->pts);
+  int      cnt   = 0;
+  int      maxit = getNumPoints(zh->pts);
+  int      i, closed;
+  float    mindist;
   list_t   horizon_fcts        = emptyList();
   list_t   horizon_fcts_edges  = emptyList();
   list_t   other_horizon_edges = emptyList();
   list_t   available_points    = emptyList();
-  entry_t  e;
 
   //    if (maxit>MAXIT)
   //        maxit=MAXIT;
   if (getNumPoints(zh->pts) != 0) {
+    setTolerance(zh);
     zhullInitialFacets(zh);
+    // all points are in one plane
+    if ((getLength(zh->facets_with_insidepoints) > 0) &&
+        (getLength(zh->facets_with_outsidepoints) == 0))
+      enlargeFlatHull(zh);
     //printZhull(zh);
-    while (((getLength(zh->facets_with_insidepoints) > 0) ||
-            (getLength(zh->facets_with_outsidepoints) > 0)) &&
-           (cnt++ < maxit)) {
-      //            printf("//////////////// ITERATION %d ///////\n",cnt);
-      if (getLength(zh->facets_with_insidepoints) > 0) {
-        fli %= getLength(zh->facets_with_insidepoints);
-        f  = getFacetByIndex(zh->facets_with_insidepoints, fli);
-        e  = getEntry(f->insideset, 0);
-        pi = entry_getIndex(&e);
-        //                printf("insidepoint\n");
-        //                printList(zh->facets_with_insidepoints);
-      } else {
-        fli %= getLength(zh->facets_with_outsidepoints);
-        f  = getFacetByIndex(zh->facets_with_outsidepoints, fli);
-        pi = f->farthest_outside_point;
+    while ((getLength(zh->facets_with_outsidepoints) > 0) && (cnt++ < maxit)) {
+      //printf("//////////////// ITERATION %d ///////\n",cnt);
+      fli %= getLength(zh->facets_with_outsidepoints);
+      f  = getFacetByIndex(zh->facets_with_outsidepoints, fli);
+      pi = f->farthest_outside_point;
+      //printf("point %d\n",pi);
+      // coplanar facets are replaced, too, which enlarges them; if this is
+      // inconsistent because of rounding, other limits are tried
+      for (i = 1, closed = 0; (i >= -1) && (!closed); i--) {
+        mindist = -i * zh->tol;
+        freeList(&horizon_fcts);
+        freeList(&horizon_fcts_edges);
+        freeList(&other_horizon_edges);
+        freeList(&available_points);
+        closed = removeVisibleFacetsGetHorizonAndAvailablePoints(
+            zh, pi, f, mindist, &horizon_fcts, &horizon_fcts_edges,
+            &other_horizon_edges, &available_points);
       }
-      //            printf("point %d\n",pi);
-      removeVisibleFacetsGetHorizonAndAvailablePoints(
-          zh, pi, f, &horizon_fcts, &horizon_fcts_edges, &other_horizon_edges,
-          &available_points);
-      removeValueFromList(&available_points, entry_makeIndex(pi));
-      makePyramidFacetsToHorizon(zh, pi, horizon_fcts, horizon_fcts_edges,
-                                 other_horizon_edges, available_points);
+      if (closed) {
+        removeValueFromList(&available_points, entry_makeIndex(pi));
+        makePyramidFacetsToHorizon(zh, pi, horizon_fcts, horizon_fcts_edges,
+                                   other_horizon_edges, available_points);
+      } else
+        removeOutsidePoint(zh, f, pi);
       //            printZhull(zh);
       freeList(&horizon_fcts);
       freeList(&horizon_fcts_edges);
@@ -727,4 +684,216 @@ void printFacet(const zhull_t *const zh, const facet_t *const f)
   freeList(&indices);
   printf("pt %lu with maxdist %5.2f\n",
          (unsigned long)(f->farthest_outside_point), f->maxdistance);
+}
+
+// ***********************************
+//
+// points, lines, and planes: 0d, 1d, and 2d hulls
+
+// relative to the largest coordinate, as rounding errors are
+static void setTolerance(zhull_t *const zh)
+{
+  index_t i;
+  int     j;
+  zh->tol = 0.0f;
+  for (i = 0; i < getNumPoints(zh->pts); i++)
+    for (j = 0; j < 3; j++)
+      zh->tol =
+          fmaxf(zh->tol, TOL_DEGENERATE * fabsf(getPoint(zh->pts, i).c[j]));
+}
+
+static vector_t getListedPoint(const zhull_t *const zh, const list_t list,
+                               const index_t i)
+{
+  entry_t e = getEntry(list, i);
+  return getPoint(zh->pts, entry_getIndex(&e));
+}
+
+// 0d: of collocated points, only the one with the lowest index is kept
+static void removeCollocatedPoints(const zhull_t *const zh, list_t *list)
+{
+  index_t i, j;
+  for (i = 0; i < getLength(*list); i++)
+    for (j = getLength(*list) - 1; j > i; j--)
+      if (distancePointPoint(getListedPoint(zh, *list, i),
+                             getListedPoint(zh, *list, j)) <= zh->tol)
+        removeIndexFromList(list, j);
+}
+
+static index_t findFarthestPoint(const zhull_t *const zh, const list_t list,
+                                 const vector_t from)
+{
+  index_t i, far = 0;
+  for (i = 1; i < getLength(list); i++)
+    if (distancePointPoint(from, getListedPoint(zh, list, i)) >
+        distancePointPoint(from, getListedPoint(zh, list, far)))
+      far = i;
+  return far;
+}
+
+// 1d: the two outermost points of a line (one, if there is just one point)
+list_t convexHull1d(const zhull_t *const zh, const list_t list)
+{
+  list_t hull = emptyList();
+  if (getLength(list) > 0) {
+    index_t a = findFarthestPoint(zh, list, getListedPoint(zh, list, 0));
+    index_t b = findFarthestPoint(zh, list, getListedPoint(zh, list, a));
+    appendToList(&hull, getEntry(list, a));
+    if (a != b)
+      appendToList(&hull, getEntry(list, b));
+  }
+  return hull;
+}
+
+// 2d: corners of the outline, counter-clockwise around the normal of the plane.
+// starts at an outermost point and always proceeds to the point that has no
+// others outside; of collinear points, to the farthest one
+list_t convexHull2d(const zhull_t *const zh, const list_t list,
+                    const plane_t plane)
+{
+  list_t        hull = emptyList();
+  index_t       i, b;
+  const index_t start =
+      findFarthestPoint(zh, list, getListedPoint(zh, list, 0));
+  index_t a = start;
+  do {
+    const vector_t pa = getListedPoint(zh, list, a);
+    appendToList(&hull, getEntry(list, a));
+    b = (a == 0) ? 1 : 0;
+    for (i = 0; i < getLength(list); i++) {
+      const vector_t p  = getListedPoint(zh, list, i);
+      const vector_t pb = getListedPoint(zh, list, b);
+      float          d;
+      if ((i == a) || (i == b))
+        continue;
+      d = distancePointLineOnPlane(p, lineFromTwoPoints(pa, pb), plane);
+      if ((d > zh->tol) || ((d >= -zh->tol) && (distancePointPoint(pa, p) >
+                                                distancePointPoint(pa, pb))))
+        b = i;
+    }
+    a = b;
+  } while ((a != start) && (getLength(hull) < getLength(list)));
+  return hull;
+}
+
+// first points that form a triangle, preferably no narrow one
+static int findInitialTriangle(const zhull_t *const zh, const list_t list,
+                               index_t *idx)
+{
+  index_t     i;
+  float       min;
+  list_t      ends = convexHull1d(zh, list);
+  const float size = distancePointPoint(getListedPoint(zh, ends, 0),
+                                        getListedPoint(zh, ends, 1));
+  entry_t     e[3];
+  freeList(&ends);
+  if (getLength(list) < 3)
+    return 0;
+  for (min = 0.1f * size; min > 0.0f;
+       min = (min > zh->tol) ? fmaxf(0.1f * min, zh->tol) : 0.0f) {
+    const vector_t p0 = getListedPoint(zh, list, 0);
+    for (i = 1; i < getLength(list); i++)
+      if (distancePointPoint(p0, getListedPoint(zh, list, i)) > min)
+        break;
+    if (i == getLength(list))
+      continue;
+    e[0] = getEntry(list, 0);
+    e[1] = getEntry(list, i);
+    for (i = 1; i < getLength(list); i++) {
+      e[2] = getEntry(list, i);
+      if (!entry_equals(e + 1, e + 2) &&
+          (distancePointLine(
+               getListedPoint(zh, list, i),
+               lineFromTwoPoints(
+                   p0, getPoint(zh->pts, entry_getIndex(e + 1)))) > min)) {
+        for (i = 0; i < 3; i++)
+          idx[i] = entry_getIndex(e + i);
+        return 1;
+      }
+    }
+  }
+  return 0;
+}
+
+// replaces both sides of the initial triangle by those of the 2d convex hull:
+// a pyramid of zero height, whose horizon runs along the outline and back
+static void enlargeFlatHull(zhull_t *const zh)
+{
+  facet_t     *f      = getFacetByIndex(zh->facets, 0);
+  list_t       points = mergeLists(f->corners, f->insideset);
+  list_t       hull   = convexHull2d(zh, points, f->plane);
+  list_t       none   = emptyList();
+  list_t       horizon_fcts, edge_ends = emptyList(), edge_starts = emptyList();
+  index_t      i, apex = 0;
+  const size_t n = getLength(hull);
+  entry_t      e;
+
+  for (i = 1; i < n; i++) {
+    entry_t e1 = getEntry(hull, i);
+    e          = getEntry(hull, apex);
+    if (entry_getIndex(&e1) > entry_getIndex(&e))
+      apex = i;
+  }
+  if (n >= 3) {
+    for (i = n - 2; i > 0; i--) {
+      appendToList(&edge_starts, getEntry(hull, (apex + i) % n));
+      appendToList(&edge_ends, getEntry(hull, (apex + i + 1) % n));
+    }
+    for (i = 1; i <= n - 2; i++) {
+      appendToList(&edge_starts, getEntry(hull, (apex + i + 1) % n));
+      appendToList(&edge_ends, getEntry(hull, (apex + i) % n));
+    }
+    horizon_fcts = initConstantList(entry_makePointer(0), 2 * (n - 2));
+    e            = getEntry(hull, apex);
+    while (getLength(zh->facets) > 0)
+      removeFacetByIndex(zh, 0);
+    makePyramidFacetsToHorizon(zh, entry_getIndex(&e), horizon_fcts, edge_ends,
+                               edge_starts, none);
+    freeList(&horizon_fcts);
+    freeList(&edge_starts);
+    freeList(&edge_ends);
+  }
+  freeList(&hull);
+  freeList(&points);
+}
+
+// the horizon must be one loop that passes every corner once, and the point
+// must not be on any of its edges
+static int isHorizonClosed(const zhull_t *const zh, const index_t point_index,
+                           const list_t horizon_fcts,
+                           const list_t horizon_fcts_edges,
+                           const list_t other_horizon_edges)
+{
+  index_t      i, j, c1[2], c2[2];
+  const size_t n = getLength(horizon_fcts_edges);
+  for (i = 0; i < n; i++) {
+    getHorizonEdgeByIndex(c1, horizon_fcts, horizon_fcts_edges,
+                          other_horizon_edges, i);
+    getHorizonEdgeByIndex(c2, horizon_fcts, horizon_fcts_edges,
+                          other_horizon_edges, (i + 1) % n);
+    if ((c1[1] != c2[0]) ||
+        !(distancePointLine(getPoint(zh->pts, point_index),
+                            lineFromTwoPoints(getPoint(zh->pts, c1[0]),
+                                              getPoint(zh->pts, c1[1]))) >
+          0.0f))
+      return 0;
+    for (j = i + 1; j < n; j++) {
+      getHorizonEdgeByIndex(c2, horizon_fcts, horizon_fcts_edges,
+                            other_horizon_edges, j);
+      if (c1[0] == c2[0])
+        return 0;
+    }
+  }
+  return (n >= 3);
+}
+
+static void removeOutsidePoint(zhull_t *const zh, facet_t *const f,
+                               const index_t point_index)
+{
+  entry_t e;
+  removeValueFromList(&(f->outsideset), entry_makeIndex(point_index));
+  e                         = getEntry(f->outsideset, 0);
+  f->farthest_outside_point = entry_getIndex(&e);
+  if (getLength(f->outsideset) == 0)
+    removeValueFromList(&(zh->facets_with_outsidepoints), entry_makePointer(f));
 }

@@ -5,6 +5,7 @@ categories:
 - object
 pdcategory: Immersive Audio
 see_also:
+- mtx_ambisonics_dome
 - mtx_qhull
 - mtx_sph2cart
 - mtx_*~
@@ -115,10 +116,11 @@ For an azimuth angle \(\varphi\), the vector is \((\cos\varphi, \sin\varphi)\).
 ## Panning functions on a world map
 
 Each row of the output matrix is the panning function of one loudspeaker: its gain for all the source directions.
-The subpatch {{< pdobj "pd panning_functions" >}} of the help patch calculates the gains of 12 loudspeakers for many directions at once, and a slider selects the loudspeaker to show.
-The loudspeakers are the corners of an icosahedron: one at the top, ten in a zigzag around the horizon, and one at the bottom.
+The subpatch {{< pdobj "pd panning_functions" >}} of the help patch calculates the gains for many directions at once, and a slider selects the loudspeaker to show.
+The layout is {{< pdobj mtx_ambisonics_dome 3 >}}: rings of 12, 8, and 4 loudspeakers at 0°, 30°, and 60° elevation, and one at the top.
+A toggle adds an imaginary loudspeaker below.
 
-The map shows loudspeaker 7, in front and 26.6° above the horizon, from white (gain 0) to red (gain 1):
+The map shows loudspeaker 1, in front on the horizon, from white (gain 0) to red (gain 1), with the imaginary loudspeaker below:
 
 ![world map with the gain of one loudspeaker, which decreases to zero towards the neighbouring loudspeakers, and the edges of the convex hull](panning_function.svg)
 
@@ -128,12 +130,14 @@ The blue lines are the edges of the convex hull, which divide the sphere into th
 - At the direction of the loudspeaker, its gain is 1, and all others are 0.
 - On an edge, only the two loudspeakers at its ends are active, and halfway between them, both gains are 0.707.
 - Outside the triangles around the loudspeaker, its gain is 0.
+- Below the horizon, the gain fades out towards the imaginary loudspeaker. Without the imaginary loudspeaker, there are no gains below the horizon at all.
 
 ## Gaps in the loudspeaker layout
 
 The loudspeakers must surround the listener. Typical gaps are the missing loudspeakers below a hemisphere (3D),
-or behind a frontal arc (2D). Sources may then get no gains at all (all zero),
-or be assigned to loudspeakers that are too far apart.
+or behind a frontal arc (2D). Sources in a gap get no gains at all (all zero) if the loudspeakers around it lie in one plane with the listener or if the listener is outside the convex hull there.
+The triplets or pairs that close such a gap, e.g. the triangles below a hemisphere, are not used.
+Other gaps are bridged by loudspeakers that may be too far apart.
 To avoid this, insert an imaginary loudspeaker into the gap, and leave out its row of the output matrix.
 
 ## Reference

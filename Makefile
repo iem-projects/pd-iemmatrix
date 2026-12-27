@@ -161,6 +161,7 @@ class.sources = \
 	src/mtx_ge.c \
 	src/mtx_gt.c \
 	src/mtx_ifft.c \
+	src/mtx_image.c \
 	src/mtx_index.c \
 	src/mtx_int.c \
 	src/mtx_inverse.c \

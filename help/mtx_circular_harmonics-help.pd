@@ -6,7 +6,7 @@
 #X text 74 54 [mtx_circular_harmonics] circular harmonics evaluated at a set of points given in phi coordinates.;
 #X text 284 160 for an L points 1xL input matrix \, [mtx_circular_harmonics] evaluates the (2*nmax+1) circular harmonics at L points and delivers an Lx(2*nmax+1) output matrix.;
 #X text 167 235 PHI_m(phi) = sqrt((2-delta_m) / (2*pi)) * cos(m*phi);
-#X text 126 284 The order of the harmonics in the output columns is specified by the linear index k=nmax+m+1.;
+#X text 126 284 The order of the harmonics in the output columns is specified by the linear index q=nmax+m+1.;
 #N canvas 0 0 450 300 (subpatch) 0;
 #X array circularharmonic1 100 float 0;
 #X coords 0 1 99 -1 200 50 1;

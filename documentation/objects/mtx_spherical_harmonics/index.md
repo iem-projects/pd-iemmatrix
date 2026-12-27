@@ -20,6 +20,6 @@ draft: false
 Useful for Ambisonic encoding and decoding. The object permits several different normalizations N3D (default), N3D4PI, and SN3D.
 
 The help patch evaluates the spherical harmonics on a grid of azimuth and zenith angles
-and plots the one that is selected by its index, here \(n=2\), \(m=-1\):
+and plots all of them up to the order \(N=2\) (red: positive, blue: negative):
 
-![help patch of mtx_spherical_harmonics with a plot of one of the spherical harmonics](mtx_spherical_harmonics-help.pd.svg)
+![help patch of mtx_spherical_harmonics with plots of the nine spherical harmonics up to second order](mtx_spherical_harmonics-help.pd.svg)

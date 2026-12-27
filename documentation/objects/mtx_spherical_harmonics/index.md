@@ -38,7 +38,7 @@ and `[mtx_spherical_harmonics 1 SN3D]` delivers one row per direction and one co
 
 In first-order Ambisonics, these four columns are also known as W, Y, Z, and X.
 
-The help patch evaluates the spherical harmonics on a grid of azimuth and zenith angles
-and plots all of them up to the order \(N=2\) (red: positive, blue: negative):
+The help patch shows the spherical harmonics on a world map (Hammer projection, front in the center, left on the left; red: positive, blue: negative).
+A slider scrolls through all of them up to the order \(N=7\), and the overview contains those up to \(N=3\):
 
-![help patch of mtx_spherical_harmonics with plots of the nine spherical harmonics up to second order](mtx_spherical_harmonics-help.pd.svg)
+![help patch of mtx_spherical_harmonics with a world map of a single spherical harmonic and an overview of all up to third order](mtx_spherical_harmonics-help.pd.svg)

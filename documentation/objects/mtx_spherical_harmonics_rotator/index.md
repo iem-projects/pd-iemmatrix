@@ -24,7 +24,10 @@ Creates a 3D rotation matrix for spherical harmonics of order \(n\).
 
 Useful for manipulating Ambisonic encoded soundfields.
 
-The help patch rotates three directions (x, y, and z axis) that are encoded in spherical harmonics of the order \(n=7\),
-and plots the result over azimuth and zenith, here before the rotation:
+The matrix \(R\) rotates **columns** of spherical-harmonic coefficients, \(R\,c\), so that a positive angle \(\alpha\) turns the front to the left.
+Directions encoded by {{< pdobj mtx_spherical_harmonics >}} are rows, and they need the transposed matrix: \(c^\mathrm{T}R^\mathrm{T}\).
 
-![help patch of mtx_spherical_harmonics_rotator with a plot of the three encoded directions](mtx_spherical_harmonics_rotator-help.pd.svg)
+The help patch rotates three directions (x, y, and z axis) that are encoded in spherical harmonics of the order \(n=7\),
+and shows the result on a world map (Hammer projection, front in the center, left on the left), here before the rotation:
+
+![help patch of mtx_spherical_harmonics_rotator with a world map of the three encoded directions](mtx_spherical_harmonics_rotator-help.pd.svg)

@@ -19,6 +19,25 @@ draft: false
 ---
 Useful for Ambisonic encoding and decoding. The object permits several different normalizations N3D (default), N3D4PI, and SN3D.
 
+The columns of the output are sorted by the index \(q=n^2+n+m+1\). For the three directions front, left, and up,
+the input matrix is (in degrees, to be converted to radians by `[mtx_./ 57.2958]`)
+
+$$\begin{pmatrix}
+0 & 90 & 0 \cr
+90 & 90 & 0
+\end{pmatrix}$$
+
+and `[mtx_spherical_harmonics 1 SN3D]` delivers one row per direction and one column per spherical harmonic:
+
+|       | \(q=1\) | \(q=2\) | \(q=3\) | \(q=4\) |
+|-------|---|---|---|---|
+| \(n, m\) | \(0, 0\) | \(1, -1\) | \(1, 0\) | \(1, 1\) |
+| front | 1 | 0 | 0 | 1 |
+| left  | 1 | 1 | 0 | 0 |
+| up    | 1 | 0 | 1 | 0 |
+
+In first-order Ambisonics, these four columns are also known as W, Y, Z, and X.
+
 The help patch evaluates the spherical harmonics on a grid of azimuth and zenith angles
 and plots all of them up to the order \(N=2\) (red: positive, blue: negative):
 

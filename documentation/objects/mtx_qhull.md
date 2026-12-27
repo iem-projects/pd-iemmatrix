@@ -5,6 +5,7 @@ categories:
 - object
 pdcategory: Coordinates
 see_also:
+- mtx_hullplot
 - mtx_vbap
 - mtx_sph2cart
 - mtx_cart2sph

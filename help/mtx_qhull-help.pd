@@ -114,6 +114,7 @@
 #X text 12 105 OUTLET_1 float;
 #X obj 13 150 declare -lib iemmatrix;
 #X restore 715 610 pd META;
+#X text 26 612 to draw the triangles \, see [mtx_hullplot], f 45;
 #X connect 0 0 1 0;
 #X connect 0 0 30 0;
 #X connect 0 1 29 0;

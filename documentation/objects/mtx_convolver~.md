@@ -14,6 +14,8 @@ inlets:
     description: \(n\times m\) matrix of gains, i.e. impulse responses with a length of a single sample
   - type: read <symbol>
     description: read the impulse responses from a file containing an array3 or a matrix
+  - type: ir <float>
+    description: sampling rate of the impulse responses in Hz, see below; 0 switches the resampling off
   m:
   - type: signal
     description: multiple input signals that are to be convolved using uniformly partitioned overlap save with the FFT size \(2L\), where the partition length \(L\) that subdivides the total impulse response length \(len\) is controlled by the subpatch [block~] setting in Pd. The object permits amplitude-complementary or power-complementary time-varying updates within an L samples output crossfade
@@ -28,6 +30,8 @@ arguments:
     description: "`-m` option to switch to multichannel input and output connections replacing the individual INs and OUTs"
   - type: <symbol>
     description: "`pow` option to switch from amplitude-complementary to power-complementary crossfades during time-varying updates"
+  - type: -ir <float>
+    description: "sampling rate of the impulse responses in Hz, e.g. `-ir 44100` (default: 0, no resampling)"
   - type: <symbol>
     description: file name to read the impulse responses from (array3 or matrix)
 
@@ -50,12 +54,20 @@ starting with `array3` (or `#array3`) and `matrix` (or `#matrix`), respectively.
 This includes the files written by the {{<pdobj matrix >}} object.
 A relative file name is searched for in the folder of the patch and in Pd's search paths.
 
+## sampling rate
+The formats above do not contain a sampling rate, so by default, the samples of the impulse responses are used as they are.
+If their sampling rate is given with the argument `-ir` or the message {{<pdmsg ir "<samplerate>" >}}, they are resampled whenever Pd runs at a different one.
+The gain and the timing of the filters are kept, and gains given as a matrix are not affected.
+
+Filters that start abruptly with their first sample become less accurate at high frequencies, because the resampled onset would have to start earlier.
+A few zeros at the beginning of the impulse responses avoid this.
+
 ## time-varying MIMO convolver
 The input signal \\(x_i[s]\\) of the input index \\(i\\) and sample index \\(s\\) is divided by Pd (or its local {{<pdobj "block~" "<L>">}} object's setting) into blocks \\(x_b[s]=x[bL+s]\\) of the length \\(L\\) with the local sample index \\(s=0\dots L\\).  Together with the previous block, it is being \\(2L\\) fast Fourier transformed for real-valued signals, at every DSP cycle indexed by \\(b\\):
 $$
  X_{i,b}[k]=\operatorname{rFFT_{2L}}\{[x_{b-1}[0]\dots x_{b-1}[L-1]], [x_{b}[0]\dots x_{b}[L-1]] \}.
 $$
-The impulse responses \\(h_{i,o,c}[s]\\) for the inlet \\(i=0\dots m-1\\), outlet \\(o=0\dots n-1\\) and current/old \\(c=0,1\\) crossfade index are partitioned by {{<pdobj "mtx_convolver~" >}} into blocks of also \\(L\\), using the partition index \\(p=0\dots P-1\\) with \\(P=\lceil\mathrm{len}/L\rceil\\) and Fourier transformed after zero-padding to the size \\(2L\\), and the frequency bin index \\(k=0\dots L\\) is relevant for real-valued signals:
+The impulse responses \\(h_{i,o,c}[s]\\) for the inlet \\(i=0\dots m-1\\), outlet \\(o=0\dots n-1\\) and current/old \\(c=0,1\\) crossfade index are, after resampling if required, partitioned by {{<pdobj "mtx_convolver~" >}} into blocks of also \\(L\\), using the partition index \\(p=0\dots P-1\\) with \\(P=\lceil\mathrm{len}/L\rceil\\) and Fourier transformed after zero-padding to the size \\(2L\\), and the frequency bin index \\(k=0\dots L\\) is relevant for real-valued signals:
 $$
  H_{i,o,p,c}[k]=\operatorname{rFFT_{2L}}\{[h_{i,o,c}[pL],\dots h_{i,o,c}[pL+L-1]], [0,\dots,0]\}.
 $$

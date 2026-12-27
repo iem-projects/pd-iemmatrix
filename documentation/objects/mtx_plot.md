@@ -5,6 +5,7 @@ categories:
 - object
 pdcategory: General
 see_also:
+- mtx_image
 - mtx_print
 - mtx_show
 inlets:
@@ -19,3 +20,4 @@ Values are silently clamped to the \\([0, +1]\\) range.
 The default greyscale display can be colorised via a mapping table.
 
 Note, that this object is very slow and should only be used for small matrices.
+For larger ones, use {{< pdobj mtx_image >}}.

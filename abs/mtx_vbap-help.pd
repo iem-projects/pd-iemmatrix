@@ -1,4 +1,5 @@
 #N canvas 150 60 820 604 10;
+#X declare -lib iemmatrix;
 #N struct mtx_vis-plot float x float y array mtx_vis-array mtx_vis-element;
 #N struct mtx_vis-element float x float y float c float dx float dy;
 #X text 20 12 [mtx_vbap]: loudspeaker gains for vector-base amplitude panning (VBAP), f 75;
@@ -47,6 +48,7 @@
 #X text 12 65 INLET_0 matrix;
 #X text 12 85 INLET_1 matrix;
 #X text 12 105 OUTLET_0 matrix;
+#X obj 13 150 declare -lib iemmatrix;
 #X restore 740 576 pd META;
 #X obj 20 460 mtx_transpose;
 #X text 625 110 first: loudspeakers (square);

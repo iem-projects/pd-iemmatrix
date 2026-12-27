@@ -1,4 +1,5 @@
 #N canvas 626 94 791 650 12;
+#X declare -lib iemmatrix;
 #X obj 30 498 mtx_qhull;
 #X obj 30 582 mtx_print facet_list;
 #X text 615 593 Franz Zotter \, 2026;
@@ -104,6 +105,15 @@
 #X text 682 547 square;
 #X text 531 567 with inner point (not in hull);
 #X text 25 23 [mtx_qhull] convex hull of two-/three-dimensional sets of points \, (Nx2) or (Nx3) input.;
+#N canvas 426 373 494 171 META 0;
+#X text 12 5 KEYWORDS control matrix;
+#X text 12 25 LICENSE GPL-2+;
+#X text 12 45 DESCRIPTION convex hull of points in space or in the plane;
+#X text 12 65 INLET_0 matrix;
+#X text 12 85 OUTLET_0 matrix;
+#X text 12 105 OUTLET_1 float;
+#X obj 13 150 declare -lib iemmatrix;
+#X restore 715 610 pd META;
 #X connect 0 0 1 0;
 #X connect 0 0 30 0;
 #X connect 0 1 29 0;

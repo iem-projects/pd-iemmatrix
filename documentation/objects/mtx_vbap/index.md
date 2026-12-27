@@ -112,6 +112,23 @@ $$
 
 For an azimuth angle \(\varphi\), the vector is \((\cos\varphi, \sin\varphi)\).
 
+## Panning functions on a world map
+
+Each row of the output matrix is the panning function of one loudspeaker: its gain for all the source directions.
+The subpatch {{< pdobj "pd panning_functions" >}} of the help patch calculates the gains of 12 loudspeakers for many directions at once, and a slider selects the loudspeaker to show.
+The loudspeakers are the corners of an icosahedron: one at the top, ten in a zigzag around the horizon, and one at the bottom.
+
+The map shows loudspeaker 7, in front and 26.6° above the horizon, from white (gain 0) to red (gain 1):
+
+![world map with the gain of one loudspeaker, which decreases to zero towards the neighbouring loudspeakers, and the edges of the convex hull](panning_function.svg)
+
+The front is in the center, and left is on the left (Hammer projection). The black grid lines are 45° apart in azimuth and 30° in elevation.
+The blue lines are the edges of the convex hull, which divide the sphere into the loudspeaker triplets:
+
+- At the direction of the loudspeaker, its gain is 1, and all others are 0.
+- On an edge, only the two loudspeakers at its ends are active, and halfway between them, both gains are 0.707.
+- Outside the triangles around the loudspeaker, its gain is 0.
+
 ## Gaps in the loudspeaker layout
 
 The loudspeakers must surround the listener. Typical gaps are the missing loudspeakers below a hemisphere (3D),

@@ -1,6 +1,6 @@
 ---
 title: mtx_.cabs2
-description: element-wise absolute value of complex-valued matrix
+description: element-wise squared absolute value of complex-valued matrix
 categories:
 - object
 pdcategory: Element Math
@@ -20,6 +20,6 @@ inlets:
 outlets:
   1st:
   - type: matrix
-    description: absolute values of A+jB
+    description: squared absolute values of A+jB
 ---
-$$C_{m\times n} = (A_{m\times n}+jB_{m\times n})^{|\circ|} \quad \equiv \quad c_{hi} = |a_{hi}+j{b_{hi}}| = \sqrt{a^2_{hi}+b^2_{hi}}$$
+$$C_{m\times n} = (A_{m\times n}+jB_{m\times n})^{|\circ|^2} \quad \equiv \quad c_{hi} = |a_{hi}+j{b_{hi}}|^2 = a^2_{hi}+b^2_{hi}$$

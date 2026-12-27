@@ -96,7 +96,8 @@ typedef struct _mtx_convolver_tilde {
    * otherwise h_orig is 0, and h contains the received ones itself. */
   t_float   ***h_orig;
   unsigned int h_orig_len;
-  unsigned int ir_sr; // sampling rate of the given responses ('-ir'), 0=off
+  unsigned int ir_sr; // sampling rate of the received responses, 0=off
+  unsigned int ir_default; // ir_sr unless given in the file ('-ir' or 'ir')
   unsigned int sr;    // current sampling rate, 0=unknown yet
 } t_mtx_convolver_tilde;
 
@@ -522,6 +523,7 @@ static void mtx_convolver_tilde_array3(t_mtx_convolver_tilde *x, t_symbol *s,
                  objname, h_num_ins, h_num_outs, h_len, x->blocksize);
 
   mtx_convolver_discard_resampling(x);
+  x->ir_sr = x->ir_default;
   if ((h_num_ins != x->h_num_ins) || (h_num_outs != x->h_num_outs) ||
       (h_len != x->h_len)) {
     _debug_logpost(x, PD_DEBUG,
@@ -601,6 +603,20 @@ static void mtx_convolver_tilde_matrix(t_mtx_convolver_tilde *x, t_symbol *s,
   freebytes(ap, (argc + 1) * sizeof(t_atom));
 }
 
+/* return the sampling rate, if a file ends with 'ir <samplerate>', or else 0 */
+static unsigned int mtx_convolver_file_sr(const t_binbuf *bbuf)
+{
+  const t_atom *ap = binbuf_getvec(bbuf);
+  int           n  = binbuf_getnatom(bbuf);
+  if (n > 0 && ap[n - 1].a_type == A_SEMI)
+    n--;
+  if (n < 2 || ap[n - 2].a_type != A_SYMBOL || ap[n - 1].a_type != A_FLOAT ||
+      strcmp(ap[n - 2].a_w.w_symbol->s_name, "ir") ||
+      ap[n - 1].a_w.w_float < 1)
+    return 0;
+  return (unsigned int)(ap[n - 1].a_w.w_float + 0.5);
+}
+
 static void mtx_convolver_tilde_read(t_mtx_convolver_tilde *x,
                                      t_symbol              *filename)
 {
@@ -608,13 +624,18 @@ static void mtx_convolver_tilde_read(t_mtx_convolver_tilde *x,
   t_binbuf   *bbuf    = binbuf_new();
   t_atom     *ap;
   int         n;
+  unsigned int file_sr, ir_default = x->ir_default;
   if (binbuf_read_via_path(bbuf, filename->s_name,
                            canvas_getdir(x->x_canvas)->s_name, 0)) {
     pd_error(x, "[%s] failed to read '%s'", objname, filename->s_name);
   }
   ap = binbuf_getvec(bbuf);
   n  = binbuf_getnatom(bbuf) - 1;
-  if (ap->a_type == A_SYMBOL) {
+
+  file_sr = mtx_convolver_file_sr(bbuf);
+  if (file_sr) // applies to this file only
+    x->ir_default = file_sr;
+  if (n > 0 && ap->a_type == A_SYMBOL) {
     if (!strcmp(ap->a_w.w_symbol->s_name, "array3") ||
         !strcmp(ap->a_w.w_symbol->s_name, "#array3")) {
       mtx_convolver_tilde_array3(x, gensym("array3"), n, ap + 1);
@@ -623,12 +644,14 @@ static void mtx_convolver_tilde_read(t_mtx_convolver_tilde *x,
       mtx_convolver_tilde_matrix(x, gensym("matrix"), n, ap + 1);
     }
   }
+  x->ir_default = ir_default;
   binbuf_free(bbuf);
 }
 
 static void mtx_convolver_tilde_ir(t_mtx_convolver_tilde *x, t_floatarg f)
 {
-  if (mtx_convolver_set_sr(x, (f > 0) ? (unsigned int)(f + 0.5) : 0, x->sr)) {
+  x->ir_default = (f > 0) ? (unsigned int)(f + 0.5) : 0;
+  if (mtx_convolver_set_sr(x, x->ir_default, x->sr)) {
     x->set_ir_at_dsp_start = 1;
     canvas_update_dsp();
   }
@@ -678,7 +701,7 @@ static void *mtx_convolver_tilde_new(t_symbol *s, int argc, t_atom *argv)
         !strcmp(argv[i].a_w.w_symbol->s_name, "-ir")) {
       t_float f = (i + 1 < argc) ? atom_getfloat(argv + i + 1) : 0;
       if (f > 0) {
-        x->ir_sr = (unsigned int)(f + 0.5);
+        x->ir_sr = x->ir_default = (unsigned int)(f + 0.5);
         i++;
       } else
         pd_error(x, "[%s] '-ir' requires a sampling rate", s->s_name);

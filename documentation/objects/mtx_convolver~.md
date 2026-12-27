@@ -13,7 +13,7 @@ inlets:
   - type: matrix
     description: \(n\times m\) matrix of gains, i.e. impulse responses with a length of a single sample
   - type: read <symbol>
-    description: read the impulse responses from a file containing an array3 or a matrix
+    description: read the impulse responses from a file containing an array3 or a matrix, preferably with their sampling rate
   - type: ir <float>
     description: sampling rate of the impulse responses in Hz, see below; 0 switches the resampling off
   m:
@@ -52,12 +52,22 @@ Rows are outputs and columns are inputs, so the object works as a matrix mixer t
 With {{<pdmsg read "<filename>" >}}, the impulse responses are read from a text file that contains either an array3 or a matrix,
 starting with `array3` (or `#array3`) and `matrix` (or `#matrix`), respectively.
 This includes the files written by the {{<pdobj matrix >}} object.
+The file should preferably end with the sampling rate of the impulse responses, e.g. `, ir 44100`, see below.
 A relative file name is searched for in the folder of the patch and in Pd's search paths.
 
 ## sampling rate
-The formats above do not contain a sampling rate, so by default, the samples of the impulse responses are used as they are.
-If their sampling rate is given with the argument `-ir` or the message {{<pdmsg ir "<samplerate>" >}}, they are resampled whenever Pd runs at a different one.
+By default, the samples of the impulse responses are used as they are.
+If their sampling rate is known, they are resampled whenever Pd runs at a different one. There are two ways to specify it:
+- preferably in the file, by appending `, ir <samplerate>` to the data, e.g. `array3 2 1 128 ... , ir 44100`. It applies to this file only, and versions of the object that do not know it yet ignore it.
+- with the argument `-ir` or the message {{<pdmsg ir "<samplerate>" >}}, for array3 messages and for files that do not contain a sampling rate.
+
 The gain and the timing of the filters are kept, and gains given as a matrix are not affected.
+
+Existing files can be extended without changing their data. In a shell (macOS, Linux), the following lines write copies of all arr3 files of a folder to the new folder `with_ir`, provided that all of them were made for 44.1 kHz:
+```sh
+mkdir -p with_ir
+for f in *.arr3; do { cat "$f"; echo ", ir 44100"; } > "with_ir/$f"; done
+```
 
 Filters that start abruptly with their first sample become less accurate at high frequencies, because the resampled onset would have to start earlier.
 A few zeros at the beginning of the impulse responses avoid this.

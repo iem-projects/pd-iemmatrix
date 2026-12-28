@@ -24,6 +24,10 @@ inlets:
     description: "azimuth and elevation of the viewer in degrees (default: 30 20)"
   - type: colors <list>
     description: eight colors from dark to bright, 000 to 999, the digits are red, green, and blue
+outlets:
+  1st:
+  - type: list
+    description: azimuth and elevation of the viewer in degrees, whenever the picture is dragged
 arguments:
   - type: <float>
     description: "size in pixels (default: 300)"

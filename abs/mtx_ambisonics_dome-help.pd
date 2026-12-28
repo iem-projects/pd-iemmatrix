@@ -11,7 +11,7 @@
 #X msg 156 117 5;
 #X obj 88 93 loadbang;
 #X obj 20 141 mtx_ambisonics_dome;
-#X text 200 117 number of rings K;
+#X text 200 117 number of rings K (3: IEM CUBE);
 #X obj 20 167 t a a a;
 #X obj 39 197 mtx_print points;
 #X obj 157 197 mtx_qhull;

@@ -16,7 +16,7 @@ inlets:
     description: directions of \(N\) sources as Cartesian vectors, one per column; \(3\times N\) (3D) or \(2\times N\) (2D)
   2nd:
   - type: matrix
-    description: directions of \(L\) loudspeakers as Cartesian unit vectors, one per column; \(3\times L\) (3D) or \(2\times L\) (2D)
+    description: directions of \(L\) loudspeakers as Cartesian vectors, one per column; \(3\times L\) (3D) or \(2\times L\) (2D); their lengths only affect the convex hull
 outlets:
   1st:
   - type: matrix

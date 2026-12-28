@@ -33,6 +33,8 @@ This is useful for finding the loudspeaker triplets of a three-dimensional louds
 
 The corners of each triangle are listed counter-clockwise, as seen from outside.
 
+{{< pdobj mtx_hullplot >}} draws the triangles, to look at them from all sides.
+
 ## Example
 
 A half octahedron, consisting of the points front, right, back, left, and up:

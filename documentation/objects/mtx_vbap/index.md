@@ -6,6 +6,7 @@ categories:
 pdcategory: Immersive Audio
 see_also:
 - mtx_ambisonics_dome
+- mtx_hullplot
 - mtx_qhull
 - mtx_sph2cart
 - mtx_*~
@@ -117,7 +118,7 @@ For an azimuth angle \(\varphi\), the vector is \((\cos\varphi, \sin\varphi)\).
 
 Each row of the output matrix is the panning function of one loudspeaker: its gain for all the source directions.
 The subpatch {{< pdobj "pd panning_functions" >}} of the help patch calculates the gains for many directions at once, and a slider selects the loudspeaker to show.
-The layout is {{< pdobj mtx_ambisonics_dome 3 >}}: rings of 12, 8, and 4 loudspeakers at 0°, 30°, and 60° elevation, and one at the top.
+The layout is {{< pdobj mtx_ambisonics_dome 3 >}}: rings of 12, 8, and 4 loudspeakers at 0°, 30°, and 60° elevation, and one at the top, as in the IEM CUBE.
 A toggle adds an imaginary loudspeaker below.
 
 The map shows loudspeaker 1, in front on the horizon, from white (gain 0) to red (gain 1), with the imaginary loudspeaker below:
@@ -139,6 +140,8 @@ or behind a frontal arc (2D). Sources in a gap get no gains at all (all zero) if
 The triplets or pairs that close such a gap, e.g. the triangles below a hemisphere, are not used.
 Other gaps are bridged by loudspeakers that may be too far apart.
 To avoid this, insert an imaginary loudspeaker into the gap, and leave out its row of the output matrix.
+
+To find such gaps in 3D, {{< pdobj mtx_hullplot >}} draws the triangles between the loudspeakers. It takes one loudspeaker per row, i.e. the transposed matrix.
 
 ## Reference
 

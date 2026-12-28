@@ -2,304 +2,324 @@
  <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "Graphics/SVG/1.1/DTD/svg11.dtd">
 <svg width='771' height='720' viewBox='0 0 771 720' version='1.1' xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink'>
   <style>:root { --pd-foreground: #000000; }@media (prefers-color-scheme: dark) { :root { --pd-foreground: #BCC0C3; } }</style>
-	<text x='22.0' y='24.0' id='.xa2104cd00.ta21145720 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>[mtx_hullplot]: draw the triangles of the convex hull of points around the origin, e.g. loudspeakers</text>
-	<text x='22.0' y='42.0' id='.xa2104cd00.ta211457c0 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>Rotate it to find gaps that need imaginary loudspeakers, or wrong entries. Numbers are matrix rows.</text>
-	<polyline points='20.0 84.0 138.0 84.0 138.0 100.0 20.0 100.0 20.0 84.0' id='.xa2104cd00.ta21145860R obj' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; stroke-linecap: square; fill: none;'/>
-	<rect x='20.0' y='98.0' width='7.0' height='2.0' id='.xa2104cd00.ta21145860o0 outlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
-	<rect x='20.0' y='84.0' width='7.0' height='2.0' id='.xa2104cd00.ta21145860i0 inlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
-	<text x='22.0' y='96.0' id='.xa2104cd00.ta21145860 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>mtx_platonic_solids</text>
-	<polyline points='20.0 60.0 46.0 60.0 42.0 64.0 42.0 72.0 46.0 76.0 20.0 76.0 20.0 60.0' id='.xa2104cd00.ta21145900R msg' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; stroke-linecap: square; fill: none;'/>
-	<rect x='20.0' y='74.0' width='7.0' height='2.0' id='.xa2104cd00.ta21145900o0 outlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
-	<rect x='20.0' y='60.0' width='7.0' height='2.0' id='.xa2104cd00.ta21145900i0 inlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
-	<text x='22.0' y='72.0' id='.xa2104cd00.ta21145900 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>4  </text>
-	<polyline points='50.0 60.0 76.0 60.0 72.0 64.0 72.0 72.0 76.0 76.0 50.0 76.0 50.0 60.0' id='.xa2104cd00.ta211459a0R msg' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; stroke-linecap: square; fill: none;'/>
-	<rect x='50.0' y='74.0' width='7.0' height='2.0' id='.xa2104cd00.ta211459a0o0 outlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
-	<rect x='50.0' y='60.0' width='7.0' height='2.0' id='.xa2104cd00.ta211459a0i0 inlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
-	<text x='52.0' y='72.0' id='.xa2104cd00.ta211459a0 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>6  </text>
-	<polyline points='80.0 60.0 106.0 60.0 102.0 64.0 102.0 72.0 106.0 76.0 80.0 76.0 80.0 60.0' id='.xa2104cd00.ta21145a40R msg' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; stroke-linecap: square; fill: none;'/>
-	<rect x='80.0' y='74.0' width='7.0' height='2.0' id='.xa2104cd00.ta21145a40o0 outlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
-	<rect x='80.0' y='60.0' width='7.0' height='2.0' id='.xa2104cd00.ta21145a40i0 inlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
-	<text x='82.0' y='72.0' id='.xa2104cd00.ta21145a40 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>8  </text>
-	<polyline points='110.0 60.0 136.0 60.0 132.0 64.0 132.0 72.0 136.0 76.0 110.0 76.0 110.0 60.0' id='.xa2104cd00.ta21145ae0R msg' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; stroke-linecap: square; fill: none;'/>
-	<rect x='110.0' y='74.0' width='7.0' height='2.0' id='.xa2104cd00.ta21145ae0o0 outlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
-	<rect x='110.0' y='60.0' width='7.0' height='2.0' id='.xa2104cd00.ta21145ae0i0 inlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
-	<text x='112.0' y='72.0' id='.xa2104cd00.ta21145ae0 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>12 </text>
-	<polyline points='140.0 60.0 166.0 60.0 162.0 64.0 162.0 72.0 166.0 76.0 140.0 76.0 140.0 60.0' id='.xa2104cd00.ta21145b80R msg' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; stroke-linecap: square; fill: none;'/>
-	<rect x='140.0' y='74.0' width='7.0' height='2.0' id='.xa2104cd00.ta21145b80o0 outlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
-	<rect x='140.0' y='60.0' width='7.0' height='2.0' id='.xa2104cd00.ta21145b80i0 inlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
-	<text x='142.0' y='72.0' id='.xa2104cd00.ta21145b80 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>20 </text>
-	<polyline points='236.0 86.0 306.0 86.0 306.0 102.0 236.0 102.0 236.0 86.0' id='.xa2104cd00.ta21145c20R obj' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; stroke-linecap: square; fill: none;'/>
-	<rect x='236.0' y='100.0' width='7.0' height='2.0' id='.xa2104cd00.ta21145c20o0 outlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
-	<rect x='236.0' y='86.0' width='7.0' height='2.0' id='.xa2104cd00.ta21145c20i0 inlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
-	<text x='238.0' y='98.0' id='.xa2104cd00.ta21145c20 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>mtx_tdesign</text>
-	<text x='416.0' y='73.0' id='.xa2104cd00.ta21145cc0 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>degree t</text>
-	<polyline points='236.0 62.0 262.0 62.0 258.0 66.0 258.0 74.0 262.0 78.0 236.0 78.0 236.0 62.0' id='.xa2104cd00.ta21145d60R msg' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; stroke-linecap: square; fill: none;'/>
-	<rect x='236.0' y='76.0' width='7.0' height='2.0' id='.xa2104cd00.ta21145d60o0 outlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
-	<rect x='236.0' y='62.0' width='7.0' height='2.0' id='.xa2104cd00.ta21145d60i0 inlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
-	<text x='238.0' y='74.0' id='.xa2104cd00.ta21145d60 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>7  </text>
-	<polyline points='266.0 62.0 292.0 62.0 288.0 66.0 288.0 74.0 292.0 78.0 266.0 78.0 266.0 62.0' id='.xa2104cd00.ta21145e00R msg' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; stroke-linecap: square; fill: none;'/>
-	<rect x='266.0' y='76.0' width='7.0' height='2.0' id='.xa2104cd00.ta21145e00o0 outlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
-	<rect x='266.0' y='62.0' width='7.0' height='2.0' id='.xa2104cd00.ta21145e00i0 inlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
-	<text x='268.0' y='74.0' id='.xa2104cd00.ta21145e00 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>9  </text>
-	<polyline points='296.0 62.0 322.0 62.0 318.0 66.0 318.0 74.0 322.0 78.0 296.0 78.0 296.0 62.0' id='.xa2104cd00.ta21145ea0R msg' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; stroke-linecap: square; fill: none;'/>
-	<rect x='296.0' y='76.0' width='7.0' height='2.0' id='.xa2104cd00.ta21145ea0o0 outlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
-	<rect x='296.0' y='62.0' width='7.0' height='2.0' id='.xa2104cd00.ta21145ea0i0 inlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
-	<text x='298.0' y='74.0' id='.xa2104cd00.ta21145ea0 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>11 </text>
-	<polyline points='326.0 62.0 352.0 62.0 348.0 66.0 348.0 74.0 352.0 78.0 326.0 78.0 326.0 62.0' id='.xa2104cd00.ta21145f40R msg' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; stroke-linecap: square; fill: none;'/>
-	<rect x='326.0' y='76.0' width='7.0' height='2.0' id='.xa2104cd00.ta21145f40o0 outlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
-	<rect x='326.0' y='62.0' width='7.0' height='2.0' id='.xa2104cd00.ta21145f40i0 inlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
-	<text x='328.0' y='74.0' id='.xa2104cd00.ta21145f40 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>13 </text>
-	<polyline points='356.0 62.0 382.0 62.0 378.0 66.0 378.0 74.0 382.0 78.0 356.0 78.0 356.0 62.0' id='.xa2104cd00.ta21145fe0R msg' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; stroke-linecap: square; fill: none;'/>
-	<rect x='356.0' y='76.0' width='7.0' height='2.0' id='.xa2104cd00.ta21145fe0o0 outlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
-	<rect x='356.0' y='62.0' width='7.0' height='2.0' id='.xa2104cd00.ta21145fe0i0 inlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
-	<text x='358.0' y='74.0' id='.xa2104cd00.ta21145fe0 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>15 </text>
-	<polyline points='386.0 62.0 412.0 62.0 408.0 66.0 408.0 74.0 412.0 78.0 386.0 78.0 386.0 62.0' id='.xa2104cd00.ta21146080R msg' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; stroke-linecap: square; fill: none;'/>
-	<rect x='386.0' y='76.0' width='7.0' height='2.0' id='.xa2104cd00.ta21146080o0 outlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
-	<rect x='386.0' y='62.0' width='7.0' height='2.0' id='.xa2104cd00.ta21146080i0 inlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
-	<text x='388.0' y='74.0' id='.xa2104cd00.ta21146080 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>18 </text>
-	<polyline points='478.0 87.0 578.0 87.0 578.0 103.0 478.0 103.0 478.0 87.0' id='.xa2104cd00.ta21146120R obj' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; stroke-linecap: square; fill: none;'/>
-	<rect x='478.0' y='101.0' width='7.0' height='2.0' id='.xa2104cd00.ta21146120o0 outlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
-	<rect x='478.0' y='87.0' width='7.0' height='2.0' id='.xa2104cd00.ta21146120i0 inlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
-	<text x='480.0' y='99.0' id='.xa2104cd00.ta21146120 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>mtx_mincond_grid</text>
-	<text x='659.0' y='74.0' id='.xa2104cd00.ta211461c0 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>order N</text>
-	<polyline points='478.0 63.0 504.0 63.0 500.0 67.0 500.0 75.0 504.0 79.0 478.0 79.0 478.0 63.0' id='.xa2104cd00.ta21146260R msg' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; stroke-linecap: square; fill: none;'/>
-	<rect x='478.0' y='77.0' width='7.0' height='2.0' id='.xa2104cd00.ta21146260o0 outlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
-	<rect x='478.0' y='63.0' width='7.0' height='2.0' id='.xa2104cd00.ta21146260i0 inlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
-	<text x='480.0' y='75.0' id='.xa2104cd00.ta21146260 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>2  </text>
-	<polyline points='508.0 63.0 534.0 63.0 530.0 67.0 530.0 75.0 534.0 79.0 508.0 79.0 508.0 63.0' id='.xa2104cd00.ta21146300R msg' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; stroke-linecap: square; fill: none;'/>
-	<rect x='508.0' y='77.0' width='7.0' height='2.0' id='.xa2104cd00.ta21146300o0 outlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
-	<rect x='508.0' y='63.0' width='7.0' height='2.0' id='.xa2104cd00.ta21146300i0 inlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
-	<text x='510.0' y='75.0' id='.xa2104cd00.ta21146300 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>3  </text>
-	<polyline points='538.0 63.0 564.0 63.0 560.0 67.0 560.0 75.0 564.0 79.0 538.0 79.0 538.0 63.0' id='.xa2104cd00.ta211463a0R msg' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; stroke-linecap: square; fill: none;'/>
-	<rect x='538.0' y='77.0' width='7.0' height='2.0' id='.xa2104cd00.ta211463a0o0 outlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
-	<rect x='538.0' y='63.0' width='7.0' height='2.0' id='.xa2104cd00.ta211463a0i0 inlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
-	<text x='540.0' y='75.0' id='.xa2104cd00.ta211463a0 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>4  </text>
-	<polyline points='568.0 63.0 594.0 63.0 590.0 67.0 590.0 75.0 594.0 79.0 568.0 79.0 568.0 63.0' id='.xa2104cd00.ta21146440R msg' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; stroke-linecap: square; fill: none;'/>
-	<rect x='568.0' y='77.0' width='7.0' height='2.0' id='.xa2104cd00.ta21146440o0 outlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
-	<rect x='568.0' y='63.0' width='7.0' height='2.0' id='.xa2104cd00.ta21146440i0 inlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
-	<text x='570.0' y='75.0' id='.xa2104cd00.ta21146440 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>5  </text>
-	<polyline points='598.0 63.0 624.0 63.0 620.0 67.0 620.0 75.0 624.0 79.0 598.0 79.0 598.0 63.0' id='.xa2104cd00.ta211464e0R msg' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; stroke-linecap: square; fill: none;'/>
-	<rect x='598.0' y='77.0' width='7.0' height='2.0' id='.xa2104cd00.ta211464e0o0 outlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
-	<rect x='598.0' y='63.0' width='7.0' height='2.0' id='.xa2104cd00.ta211464e0i0 inlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
-	<text x='600.0' y='75.0' id='.xa2104cd00.ta211464e0 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>6  </text>
-	<polyline points='628.0 63.0 654.0 63.0 650.0 67.0 650.0 75.0 654.0 79.0 628.0 79.0 628.0 63.0' id='.xa2104cd00.ta21146580R msg' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; stroke-linecap: square; fill: none;'/>
-	<rect x='628.0' y='77.0' width='7.0' height='2.0' id='.xa2104cd00.ta21146580o0 outlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
-	<rect x='628.0' y='63.0' width='7.0' height='2.0' id='.xa2104cd00.ta21146580i0 inlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
-	<text x='630.0' y='75.0' id='.xa2104cd00.ta21146580 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>7  </text>
-	<polyline points='20.0 173.0 138.0 173.0 138.0 189.0 20.0 189.0 20.0 173.0' id='.xa2104cd00.ta21146620R obj' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; stroke-linecap: square; fill: none;'/>
-	<rect x='20.0' y='187.0' width='7.0' height='2.0' id='.xa2104cd00.ta21146620o0 outlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
-	<rect x='20.0' y='173.0' width='7.0' height='2.0' id='.xa2104cd00.ta21146620i0 inlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
-	<text x='22.0' y='185.0' id='.xa2104cd00.ta21146620 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>mtx_ambisonics_dome</text>
-	<text x='180.0' y='158.0' id='.xa2104cd00.ta211466c0 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>number of rings</text>
-	<polyline points='20.0 149.0 46.0 149.0 42.0 153.0 42.0 161.0 46.0 165.0 20.0 165.0 20.0 149.0' id='.xa2104cd00.ta21146760R msg' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; stroke-linecap: square; fill: none;'/>
-	<rect x='20.0' y='163.0' width='7.0' height='2.0' id='.xa2104cd00.ta21146760o0 outlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
-	<rect x='20.0' y='149.0' width='7.0' height='2.0' id='.xa2104cd00.ta21146760i0 inlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
-	<text x='22.0' y='161.0' id='.xa2104cd00.ta21146760 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>1  </text>
-	<polyline points='50.0 149.0 76.0 149.0 72.0 153.0 72.0 161.0 76.0 165.0 50.0 165.0 50.0 149.0' id='.xa2104cd00.ta21146800R msg' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; stroke-linecap: square; fill: none;'/>
-	<rect x='50.0' y='163.0' width='7.0' height='2.0' id='.xa2104cd00.ta21146800o0 outlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
-	<rect x='50.0' y='149.0' width='7.0' height='2.0' id='.xa2104cd00.ta21146800i0 inlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
-	<text x='52.0' y='161.0' id='.xa2104cd00.ta21146800 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>2  </text>
-	<polyline points='80.0 149.0 106.0 149.0 102.0 153.0 102.0 161.0 106.0 165.0 80.0 165.0 80.0 149.0' id='.xa2104cd00.ta211468a0R msg' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; stroke-linecap: square; fill: none;'/>
-	<rect x='80.0' y='163.0' width='7.0' height='2.0' id='.xa2104cd00.ta211468a0o0 outlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
-	<rect x='80.0' y='149.0' width='7.0' height='2.0' id='.xa2104cd00.ta211468a0i0 inlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
-	<text x='82.0' y='161.0' id='.xa2104cd00.ta211468a0 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>3  </text>
-	<polyline points='110.0 149.0 136.0 149.0 132.0 153.0 132.0 161.0 136.0 165.0 110.0 165.0 110.0 149.0' id='.xa2104cd00.ta21146940R msg' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; stroke-linecap: square; fill: none;'/>
-	<rect x='110.0' y='163.0' width='7.0' height='2.0' id='.xa2104cd00.ta21146940o0 outlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
-	<rect x='110.0' y='149.0' width='7.0' height='2.0' id='.xa2104cd00.ta21146940i0 inlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
-	<text x='112.0' y='161.0' id='.xa2104cd00.ta21146940 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>4  </text>
-	<polyline points='140.0 149.0 166.0 149.0 162.0 153.0 162.0 161.0 166.0 165.0 140.0 165.0 140.0 149.0' id='.xa2104cd00.ta211469e0R msg' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; stroke-linecap: square; fill: none;'/>
-	<rect x='140.0' y='163.0' width='7.0' height='2.0' id='.xa2104cd00.ta211469e0o0 outlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
-	<rect x='140.0' y='149.0' width='7.0' height='2.0' id='.xa2104cd00.ta211469e0i0 inlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
-	<text x='142.0' y='161.0' id='.xa2104cd00.ta211469e0 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>5  </text>
-	<polyline points='80.0 127.0 132.0 127.0 132.0 143.0 80.0 143.0 80.0 127.0' id='.xa2104cd00.ta21146a80R obj' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; stroke-linecap: square; fill: none;'/>
-	<rect x='80.0' y='141.0' width='7.0' height='2.0' id='.xa2104cd00.ta21146a80o0 outlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
-	<text x='82.0' y='139.0' id='.xa2104cd00.ta21146a80 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>loadbang</text>
-	<polyline points='20.0 191.0 72.0 191.0 72.0 207.0 20.0 207.0 20.0 191.0' id='.xa2104cd00.ta21146b20R obj' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; stroke-linecap: square; fill: none;'/>
-	<rect x='20.0' y='205.0' width='7.0' height='2.0' id='.xa2104cd00.ta21146b20o0 outlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
-	<rect x='20.0' y='191.0' width='7.0' height='2.0' id='.xa2104cd00.ta21146b20i0 inlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
-	<rect x='65.0' y='191.0' width='7.0' height='2.0' id='.xa2104cd00.ta21146b20i1 inlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
-	<text x='22.0' y='203.0' id='.xa2104cd00.ta21146b20 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>pd nadir</text>
-	<rect x='168.0' y='173.0' width='17.0' height='17.0' id='0x100fac870OBJ 0x100fac870BASE' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: none;'/>
-	<rect x='168.0' y='188.0' width='7.0' height='2.0' id='0x100fac870OBJ 0x100fac870OUT0' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
-	<rect x='168.0' y='173.0' width='7.0' height='2.0' id='0x100fac870OBJ 0x100fac870IN0' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
-	<text x='168.0' y='183.5' id='0x100fac870OBJ 0x100fac870LABEL label text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'/>
-	<text x='192.0' y='185.0' id='.xa2104cd00.ta21146bc0 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>imaginary loudspeaker below</text>
-	<text x='22.0' y='352.0' id='.xa2104cd00.ta21146c60 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>mtx_hullplot 320</text>
-	<rect x='20.0' y='340.0' width='7.0' height='2.0' id='grapha2104d300i0 inlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
-	<rect x='177.0' y='340.0' width='7.0' height='2.0' id='grapha2104d300i1 inlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
-	<rect x='335.0' y='340.0' width='7.0' height='2.0' id='grapha2104d300i2 inlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
-	<polyline points='20.0 340.0 20.0 681.0 342.0 681.0 342.0 340.0 20.0 340.0' id='grapha2104d300 graph' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; stroke-linecap: square; fill: none;'/>
-	<polyline points='21.0 360.0 21.0 680.0 341.0 680.0 341.0 360.0 21.0 360.0' id='grapha2122e600 graph' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; stroke-linecap: square; fill: none;'/>
-	<polyline points='22.28 678.72 339.72 678.72 339.72 361.28 22.28 361.28 22.28 678.72' id='curve0xa2104dd00_data0xa211f59c8 curve0xa2104dd00 curve' style='stroke: #ffffff; stroke-width: 1.0; stroke-linejoin: round; fill: none;'/>
-	<polygon points='88.9245 533.91 145.718 539.248 111.993 470.359' id='curve0xa2104ec00_data0xa20e38018 curve0xa2104ec00 curve' style='fill-rule: evenodd; stroke: #000000; stroke-width: 1.0; stroke-linejoin: round; fill: #e0e0ff;'/>
-	<polygon points='88.9245 533.91 111.993 470.359 70.8613 458.751' id='curve0xa2104f400_data0xa20e38018 curve0xa2104f400 curve' style='fill-rule: evenodd; stroke: #000000; stroke-width: 1.0; stroke-linejoin: round; fill: #a0a0c0;'/>
-	<polygon points='56.8021 524.844 88.9245 533.91 70.8613 458.751' id='curve0xa2104f600_data0xa20e38018 curve0xa2104f600 curve' style='fill-rule: evenodd; stroke: #000000; stroke-width: 1.0; stroke-linejoin: round; fill: #a0a0c0;'/>
-	<polygon points='57.9585 514.481 56.8021 524.844 70.8613 458.751' id='curve0xa2104f800_data0xa20e38018 curve0xa2104f800 curve' style='fill-rule: evenodd; stroke: #000000; stroke-width: 1.0; stroke-linejoin: round; fill: #606080;'/>
-	<polygon points='163.359 420.137 181.0 393.576 119.479 407.754' id='curve0xa2104fc00_data0xa20e38018 curve0xa2104fc00 curve' style='fill-rule: evenodd; stroke: #000000; stroke-width: 1.0; stroke-linejoin: round; fill: #8080a0;'/>
-	<polygon points='111.993 470.359 163.359 420.137 119.479 407.754' id='curve0xa2104fe00_data0xa20e38018 curve0xa2104fe00 curve' style='fill-rule: evenodd; stroke: #000000; stroke-width: 1.0; stroke-linejoin: round; fill: #a0a0c0;'/>
-	<polygon points='70.8613 458.751 111.993 470.359 119.479 407.754' id='curve0xa211f8000_data0xa20e38018 curve0xa211f8000 curve' style='fill-rule: evenodd; stroke: #000000; stroke-width: 1.0; stroke-linejoin: round; fill: #a0a0c0;'/>
-	<polygon points='111.993 470.359 145.718 539.248 193.549 474.017' id='curve0xa211f8200_data0xa20e38018 curve0xa211f8200 curve' style='fill-rule: evenodd; stroke: #000000; stroke-width: 1.0; stroke-linejoin: round; fill: #e0e0ff;'/>
-	<polygon points='163.359 420.137 111.993 470.359 193.549 474.017' id='curve0xa211f8400_data0xa20e38018 curve0xa211f8400 curve' style='fill-rule: evenodd; stroke: #000000; stroke-width: 1.0; stroke-linejoin: round; fill: #e0e0ff;'/>
-	<polygon points='193.549 474.017 145.718 539.248 211.966 539.429' id='curve0xa211f9600_data0xa20e38018 curve0xa211f9600 curve' style='fill-rule: evenodd; stroke: #000000; stroke-width: 1.0; stroke-linejoin: round; fill: #e0e0ff;'/>
-	<polygon points='267.753 467.583 193.549 474.017 211.966 539.429' id='curve0xa211f9800_data0xa20e38018 curve0xa211f9800 curve' style='fill-rule: evenodd; stroke: #000000; stroke-width: 1.0; stroke-linejoin: round; fill: #e0e0ff;'/>
-	<polygon points='269.916 534.404 267.753 467.583 211.966 539.429' id='curve0xa211f9a00_data0xa20e38018 curve0xa211f9a00 curve' style='fill-rule: evenodd; stroke: #000000; stroke-width: 1.0; stroke-linejoin: round; fill: #e0e0ff;'/>
-	<polygon points='291.139 454.825 267.753 467.583 304.042 525.519' id='curve0xa211f9c00_data0xa20e38018 curve0xa211f9c00 curve' style='fill-rule: evenodd; stroke: #000000; stroke-width: 1.0; stroke-linejoin: round; fill: #8080a0;'/>
-	<polygon points='305.198 515.156 291.139 454.825 304.042 525.519' id='curve0xa211f9e00_data0xa20e38018 curve0xa211f9e00 curve' style='fill-rule: evenodd; stroke: #000000; stroke-width: 1.0; stroke-linejoin: round; fill: #606080;'/>
-	<polygon points='267.753 467.583 269.916 534.404 304.042 525.519' id='curve0xa211fb400_data0xa20e38018 curve0xa211fb400 curve' style='fill-rule: evenodd; stroke: #000000; stroke-width: 1.0; stroke-linejoin: round; fill: #a0a0c0;'/>
-	<polygon points='267.753 467.583 291.139 454.825 242.521 413.273' id='curve0xa211fb600_data0xa20e38018 curve0xa211fb600 curve' style='fill-rule: evenodd; stroke: #000000; stroke-width: 1.0; stroke-linejoin: round; fill: #8080a0;'/>
-	<polygon points='193.549 474.017 267.753 467.583 242.521 413.273' id='curve0xa211fb800_data0xa20e38018 curve0xa211fb800 curve' style='fill-rule: evenodd; stroke: #000000; stroke-width: 1.0; stroke-linejoin: round; fill: #c0c0e0;'/>
-	<polygon points='163.359 420.137 193.549 474.017 242.521 413.273' id='curve0xa211fba00_data0xa20e38018 curve0xa211fba00 curve' style='fill-rule: evenodd; stroke: #000000; stroke-width: 1.0; stroke-linejoin: round; fill: #c0c0e0;'/>
-	<polygon points='181.0 393.576 163.359 420.137 242.521 413.273' id='curve0xa211fbc00_data0xa20e38018 curve0xa211fbc00 curve' style='fill-rule: evenodd; stroke: #000000; stroke-width: 1.0; stroke-linejoin: round; fill: #a0a0c0;'/>
-	<text x='137.0' y='542.0' id='.xa2104cd00.ta21146da0 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: #ff0000;'>1</text>
-	<text x='74.0' y='536.0' id='.xa2104cd00.ta21146e40 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: #ff0000;'>2</text>
-	<text x='39.0' y='526.0' id='.xa2104cd00.ta21146ee0 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: #ff0000;'>3</text>
-	<text x='40.0' y='515.0' id='.xa2104cd00.ta21146f80 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: #ff0000;'>4</text>
-	<text x='312.0' y='515.0' id='.xa2104cd00.ta211472a0 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: #ff0000;'>9</text>
-	<text x='311.0' y='527.0' id='.xa2104cd00.ta21147340 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: #ff0000;'>10</text>
-	<text x='273.0' y='537.0' id='.xa2104cd00.ta211473e0 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: #ff0000;'>11</text>
-	<text x='209.0' y='542.0' id='.xa2104cd00.ta21147480 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: #ff0000;'>12</text>
-	<text x='99.0' y='466.0' id='.xa2104cd00.ta21147520 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: #ff0000;'>13</text>
-	<text x='54.0' y='453.0' id='.xa2104cd00.ta211475c0 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: #ff0000;'>14</text>
-	<text x='297.0' y='449.0' id='.xa2104cd00.ta21147840 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: #ff0000;'>18</text>
-	<text x='271.0' y='463.0' id='.xa2104cd00.ta211478e0 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: #ff0000;'>19</text>
-	<text x='189.0' y='470.0' id='.xa2104cd00.ta21147980 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: #ff0000;'>20</text>
-	<text x='156.0' y='411.0' id='.xa2104cd00.ta21147a20 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: #ff0000;'>21</text>
-	<text x='108.0' y='397.0' id='.xa2104cd00.ta21147ac0 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: #ff0000;'>22</text>
-	<text x='243.0' y='403.0' id='.xa2104cd00.ta21147c00 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: #ff0000;'>24</text>
-	<text x='175.0' y='382.0' id='.xa2104cd00.ta21147ca0 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: #ff0000;'>25</text>
-	<text x='443.0' y='262.0' id='.xa2104cd00.ta21309ea0 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>direction of the viewer in degrees</text>
-	<text x='382.0' y='352.0' id='.xa2104cd00.ta21309f40 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>1st inlet: points as Lx3 matrix, one row x, y, z per point</text>
-	<text x='382.0' y='402.0' id='.xa2104cd00.ta21309fe0 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>3rd inlet: azimuth and elevation of the viewer in degrees</text>
-	<text x='382.0' y='420.0' id='.xa2104cd00.ta2130a080 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>argument: size in pixels (default: 300)</text>
-	<text x='382.0' y='438.0' id='.xa2104cd00.ta2130a120 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>at most 180 points are shown</text>
-	<text x='382.0' y='466.0' id='.xa2104cd00.ta2130a1c0 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'><tspan x='382.0' dy='0'>From the front (0 0), x points to the viewer, y to the right,</tspan><tspan x='382.0' dy='11'>z up. Triangles facing away are hidden. The picture can also</tspan><tspan x='382.0' dy='11'>be dragged with the mouse (since Pd 0.56).</tspan></text>
-	<text x='382.0' y='512.0' id='.xa2104cd00.ta2130a260 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>see also:</text>
-	<polyline points='440.0 500.0 498.0 500.0 498.0 516.0 440.0 516.0 440.0 500.0' id='.xa2104cd00.ta2130a300R obj' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; stroke-linecap: square; fill: none;'/>
-	<rect x='440.0' y='514.0' width='7.0' height='2.0' id='.xa2104cd00.ta2130a300o0 outlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
-	<rect x='491.0' y='514.0' width='7.0' height='2.0' id='.xa2104cd00.ta2130a300o1 outlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
-	<rect x='440.0' y='500.0' width='7.0' height='2.0' id='.xa2104cd00.ta2130a300i0 inlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
-	<text x='442.0' y='512.0' id='.xa2104cd00.ta2130a300 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>mtx_qhull</text>
-	<polyline points='520.0 500.0 572.0 500.0 572.0 516.0 520.0 516.0 520.0 500.0' id='.xa2104cd00.ta2130a3a0R obj' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; stroke-linecap: square; fill: none;'/>
-	<rect x='520.0' y='514.0' width='7.0' height='2.0' id='.xa2104cd00.ta2130a3a0o0 outlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
-	<rect x='520.0' y='500.0' width='7.0' height='2.0' id='.xa2104cd00.ta2130a3a0i0 inlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
-	<rect x='565.0' y='500.0' width='7.0' height='2.0' id='.xa2104cd00.ta2130a3a0i1 inlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
-	<text x='522.0' y='512.0' id='.xa2104cd00.ta2130a3a0 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>mtx_vbap</text>
-	<polyline points='640.0 650.0 686.0 650.0 686.0 666.0 640.0 666.0 640.0 650.0' id='.xa2104cd00.ta2130a440R obj' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; stroke-linecap: square; fill: none;'/>
-	<text x='642.0' y='662.0' id='.xa2104cd00.ta2130a440 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>pd META</text>
-	<polyline points='39.0 288.0 91.0 288.0 91.0 304.0 39.0 304.0 39.0 288.0' id='.xa2104cd00.ta2130a4e0R obj' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; stroke-linecap: square; fill: none;'/>
-	<rect x='39.0' y='302.0' width='7.0' height='2.0' id='.xa2104cd00.ta2130a4e0o0 outlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
-	<rect x='84.0' y='302.0' width='7.0' height='2.0' id='.xa2104cd00.ta2130a4e0o1 outlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
-	<rect x='39.0' y='288.0' width='7.0' height='2.0' id='.xa2104cd00.ta2130a4e0i0 inlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
-	<text x='41.0' y='300.0' id='.xa2104cd00.ta2130a4e0 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>mtx_size</text>
-	<polyline points='39.0 310.0 68.0 310.0 71.0 313.0 71.0 325.0 39.0 325.0 39.0 310.0' id='.xa2104cd00.ta2130a580R atom' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; stroke-linecap: square; fill: none;'/>
-	<rect x='39.0' y='323.0' width='7.0' height='2.0' id='.xa2104cd00.ta2130a580o0 outlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
-	<rect x='39.0' y='310.0' width='7.0' height='2.0' id='.xa2104cd00.ta2130a580i0 inlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
-	<text x='41.0' y='322.0' id='.xa2104cd00.ta2130a580 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>25</text>
-	<text x='173.0' y='70.0' id='.xa2104cd00.ta2130a620 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>num pts.</text>
-	<polyline points='20.0 103.0 72.0 103.0 72.0 119.0 20.0 119.0 20.0 103.0' id='.xa2104cd00.ta2130a6c0R obj' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; stroke-linecap: square; fill: none;'/>
-	<rect x='20.0' y='103.0' width='7.0' height='2.0' id='.xa2104cd00.ta2130a6c0i0 inlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
-	<text x='22.0' y='115.0' id='.xa2104cd00.ta2130a6c0 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>s $0-pts</text>
-	<polyline points='236.0 106.0 288.0 106.0 288.0 122.0 236.0 122.0 236.0 106.0' id='.xa2104cd00.ta2130a760R obj' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; stroke-linecap: square; fill: none;'/>
-	<rect x='236.0' y='106.0' width='7.0' height='2.0' id='.xa2104cd00.ta2130a760i0 inlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
-	<text x='238.0' y='118.0' id='.xa2104cd00.ta2130a760 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>s $0-pts</text>
-	<polyline points='478.0 108.0 530.0 108.0 530.0 124.0 478.0 124.0 478.0 108.0' id='.xa2104cd00.ta2130a800R obj' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; stroke-linecap: square; fill: none;'/>
-	<rect x='478.0' y='108.0' width='7.0' height='2.0' id='.xa2104cd00.ta2130a800i0 inlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
-	<text x='480.0' y='120.0' id='.xa2104cd00.ta2130a800 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>s $0-pts</text>
-	<polyline points='20.0 210.0 72.0 210.0 72.0 226.0 20.0 226.0 20.0 210.0' id='.xa2104cd00.ta2130a8a0R obj' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; stroke-linecap: square; fill: none;'/>
-	<rect x='20.0' y='210.0' width='7.0' height='2.0' id='.xa2104cd00.ta2130a8a0i0 inlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
-	<text x='22.0' y='222.0' id='.xa2104cd00.ta2130a8a0 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>s $0-pts</text>
-	<polyline points='20.0 243.0 72.0 243.0 72.0 259.0 20.0 259.0 20.0 243.0' id='.xa2104cd00.ta2130a940R obj' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; stroke-linecap: square; fill: none;'/>
-	<rect x='20.0' y='257.0' width='7.0' height='2.0' id='.xa2104cd00.ta2130a940o0 outlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
-	<text x='22.0' y='255.0' id='.xa2104cd00.ta2130a940 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>r $0-pts</text>
-	<text x='83.0' y='323.0' id='.xa2104cd00.ta2130a9e0 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>num pts.</text>
-	<text x='382.0' y='370.0' id='.xa2104cd00.ta2130aa80 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'><tspan x='382.0' dy='0'>2nd inlet: triangles as Mx3 matrix, one row of point numbers</tspan><tspan x='382.0' dy='11'>each, e.g. from mtx_qhull</tspan></text>
-	<polyline points='20.0 265.0 66.0 265.0 66.0 281.0 20.0 281.0 20.0 265.0' id='.xa2104cd00.ta2130ab20R obj' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; stroke-linecap: square; fill: none;'/>
-	<rect x='20.0' y='279.0' width='7.0' height='2.0' id='.xa2104cd00.ta2130ab20o0 outlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
-	<rect x='39.0' y='279.0' width='7.0' height='2.0' id='.xa2104cd00.ta2130ab20o1 outlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
-	<rect x='59.0' y='279.0' width='7.0' height='2.0' id='.xa2104cd00.ta2130ab20o2 outlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
-	<rect x='20.0' y='265.0' width='7.0' height='2.0' id='.xa2104cd00.ta2130ab20i0 inlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
-	<text x='22.0' y='277.0' id='.xa2104cd00.ta2130ab20 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>t a a a</text>
-	<polyline points='177.0 291.0 235.0 291.0 235.0 307.0 177.0 307.0 177.0 291.0' id='.xa2104cd00.ta2130abc0R obj' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; stroke-linecap: square; fill: none;'/>
-	<rect x='177.0' y='305.0' width='7.0' height='2.0' id='.xa2104cd00.ta2130abc0o0 outlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
-	<rect x='228.0' y='305.0' width='7.0' height='2.0' id='.xa2104cd00.ta2130abc0o1 outlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
-	<rect x='177.0' y='291.0' width='7.0' height='2.0' id='.xa2104cd00.ta2130abc0i0 inlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
-	<text x='179.0' y='303.0' id='.xa2104cd00.ta2130abc0 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>mtx_qhull</text>
-	<rect x='335.0' y='205.0' width='186.0' height='15.0' id='0xa21244000OBJ 0xa21244000BASE' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: none;'/>
-	<rect x='335.0' y='218.0' width='7.0' height='2.0' id='0xa21244000OBJ 0xa21244000OUT0' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
-	<rect x='335.0' y='205.0' width='7.0' height='2.0' id='0xa21244000OBJ 0xa21244000IN0' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
-	<line x1='436.0' y1='207.0' x2='436.0' y2='218.0' id='0xa21244000OBJ 0xa21244000KNOB' style='stroke: var(--pd-foreground); stroke-width: 3.0; fill: none;'/>
-	<text x='524.0' y='215.5' id='0xa21244000OBJ 0xa21244000LABEL label text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>azimuth</text>
-	<rect x='353.0' y='224.0' width='15.0' height='66.0' id='0xa21244500OBJ 0xa21244500BASE' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: none;'/>
-	<rect x='353.0' y='288.0' width='7.0' height='2.0' id='0xa21244500OBJ 0xa21244500OUT0' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
-	<rect x='353.0' y='224.0' width='7.0' height='2.0' id='0xa21244500OBJ 0xa21244500IN0' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
-	<line x1='355.0' y1='253.0' x2='366.0' y2='253.0' id='0xa21244500OBJ 0xa21244500KNOB' style='stroke: var(--pd-foreground); stroke-width: 3.0; fill: none;'/>
-	<text x='375.0' y='259.5' id='0xa21244500OBJ 0xa21244500LABEL label text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>elevation</text>
-	<polyline points='353.0 294.0 387.0 294.0 387.0 310.0 353.0 310.0 353.0 294.0' id='.xa2104cd00.ta2130ac60R obj' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; stroke-linecap: square; fill: none;'/>
-	<rect x='353.0' y='308.0' width='7.0' height='2.0' id='.xa2104cd00.ta2130ac60o0 outlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
-	<rect x='380.0' y='308.0' width='7.0' height='2.0' id='.xa2104cd00.ta2130ac60o1 outlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
-	<rect x='353.0' y='294.0' width='7.0' height='2.0' id='.xa2104cd00.ta2130ac60i0 inlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
-	<text x='355.0' y='306.0' id='.xa2104cd00.ta2130ac60 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>t b f</text>
-	<polyline points='335.0 316.0 387.0 316.0 387.0 332.0 335.0 332.0 335.0 316.0' id='.xa2104cd00.ta2130ad00R obj' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; stroke-linecap: square; fill: none;'/>
-	<rect x='335.0' y='330.0' width='7.0' height='2.0' id='.xa2104cd00.ta2130ad00o0 outlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
-	<rect x='335.0' y='316.0' width='7.0' height='2.0' id='.xa2104cd00.ta2130ad00i0 inlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
-	<rect x='380.0' y='316.0' width='7.0' height='2.0' id='.xa2104cd00.ta2130ad00i1 inlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
-	<text x='337.0' y='328.0' id='.xa2104cd00.ta2130ad00 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>pack f f</text>
-	<polyline points='440.0 316.0 472.0 316.0 468.0 320.0 468.0 328.0 472.0 332.0 440.0 332.0 440.0 316.0' id='.xa2104cd00.ta2130ada0R msg' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; stroke-linecap: square; fill: none;'/>
-	<rect x='440.0' y='330.0' width='7.0' height='2.0' id='.xa2104cd00.ta2130ada0o0 outlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
-	<rect x='440.0' y='316.0' width='7.0' height='2.0' id='.xa2104cd00.ta2130ada0i0 inlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
-	<text x='442.0' y='328.0' id='.xa2104cd00.ta2130ada0 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>90 0</text>
-	<text x='482.0' y='328.0' id='.xa2104cd00.ta2130ae40 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>from the left</text>
-	<text x='238.0' y='58.0' id='.xa2104cd00.ta2130aee0 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>24</text>
-	<text x='271.0' y='58.0' id='.xa2104cd00.ta2130af80 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>48</text>
-	<text x='300.0' y='58.0' id='.xa2104cd00.ta2130b020 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>70</text>
-	<text x='329.0' y='58.0' id='.xa2104cd00.ta2130b0c0 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>94</text>
-	<text x='359.0' y='59.0' id='.xa2104cd00.ta2130b160 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>120</text>
-	<text x='389.0' y='58.0' id='.xa2104cd00.ta2130b200 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>180</text>
-	<text x='482.0' y='59.0' id='.xa2104cd00.ta2130b2a0 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>9</text>
-	<text x='512.0' y='58.0' id='.xa2104cd00.ta2130b340 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>16</text>
-	<text x='542.0' y='59.0' id='.xa2104cd00.ta2130b3e0 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>25</text>
-	<text x='568.0' y='58.0' id='.xa2104cd00.ta2130b480 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>36</text>
-	<text x='601.0' y='58.0' id='.xa2104cd00.ta2130b520 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>49</text>
-	<text x='633.0' y='58.0' id='.xa2104cd00.ta2130b5c0 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>64</text>
-	<polyline points='23.0 100.0 23.0 103.0' id='l0xa20e63a30 cord' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; fill: none;'/>
-	<polyline points='23.0 76.0 23.0 84.0' id='l0xa20e63a40 cord' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; fill: none;'/>
-	<polyline points='53.0 76.0 23.0 84.0' id='l0xa20e63a50 cord' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; fill: none;'/>
-	<polyline points='83.0 76.0 23.0 84.0' id='l0xa20e63a60 cord' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; fill: none;'/>
-	<polyline points='113.0 76.0 23.0 84.0' id='l0xa20e63a70 cord' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; fill: none;'/>
-	<polyline points='143.0 76.0 23.0 84.0' id='l0xa20e63a80 cord' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; fill: none;'/>
-	<polyline points='239.0 102.0 239.0 106.0' id='l0xa20e63a90 cord' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; fill: none;'/>
-	<polyline points='239.0 78.0 239.0 86.0' id='l0xa20e63aa0 cord' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; fill: none;'/>
-	<polyline points='269.0 78.0 239.0 86.0' id='l0xa20e63ab0 cord' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; fill: none;'/>
-	<polyline points='299.0 78.0 239.0 86.0' id='l0xa20e63ac0 cord' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; fill: none;'/>
-	<polyline points='329.0 78.0 239.0 86.0' id='l0xa20e63ad0 cord' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; fill: none;'/>
-	<polyline points='359.0 78.0 239.0 86.0' id='l0xa20e63ae0 cord' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; fill: none;'/>
-	<polyline points='389.0 78.0 239.0 86.0' id='l0xa20e63af0 cord' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; fill: none;'/>
-	<polyline points='481.0 103.0 481.0 108.0' id='l0xa20e63b00 cord' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; fill: none;'/>
-	<polyline points='481.0 79.0 481.0 87.0' id='l0xa20e63b10 cord' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; fill: none;'/>
-	<polyline points='511.0 79.0 481.0 87.0' id='l0xa20e63b20 cord' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; fill: none;'/>
-	<polyline points='541.0 79.0 481.0 87.0' id='l0xa20e63b30 cord' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; fill: none;'/>
-	<polyline points='571.0 79.0 481.0 87.0' id='l0xa20e63b40 cord' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; fill: none;'/>
-	<polyline points='601.0 79.0 481.0 87.0' id='l0xa20e63b50 cord' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; fill: none;'/>
-	<polyline points='631.0 79.0 481.0 87.0' id='l0xa20e63b60 cord' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; fill: none;'/>
-	<polyline points='23.0 189.0 23.0 191.0' id='l0xa20e63b70 cord' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; fill: none;'/>
-	<polyline points='23.0 165.0 23.0 173.0' id='l0xa20e63b80 cord' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; fill: none;'/>
-	<polyline points='53.0 165.0 23.0 173.0' id='l0xa20e63b90 cord' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; fill: none;'/>
-	<polyline points='83.0 165.0 23.0 173.0' id='l0xa20e63ba0 cord' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; fill: none;'/>
-	<polyline points='113.0 165.0 23.0 173.0' id='l0xa20e63bb0 cord' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; fill: none;'/>
-	<polyline points='143.0 165.0 23.0 173.0' id='l0xa20e63bc0 cord' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; fill: none;'/>
-	<polyline points='83.0 143.0 83.0 149.0' id='l0xa20e63bd0 cord' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; fill: none;'/>
-	<polyline points='23.0 207.0 23.0 210.0' id='l0xa20e63be0 cord' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; fill: none;'/>
-	<polyline points='171.0 190.0 68.0 191.0' id='l0xa20e63bf0 cord' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; fill: none;'/>
-	<polyline points='42.0 304.0 42.0 310.0' id='l0xa20e63c00 cord' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; fill: none;'/>
-	<polyline points='23.0 259.0 23.0 265.0' id='l0xa20e63c10 cord' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; fill: none;'/>
-	<polyline points='23.0 281.0 23.0 340.0' id='l0xa20e63c20 cord' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; fill: none;'/>
-	<polyline points='42.0 281.0 42.0 288.0' id='l0xa20e63c30 cord' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; fill: none;'/>
-	<polyline points='62.0 281.0 180.0 291.0' id='l0xa20e63c40 cord' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; fill: none;'/>
-	<polyline points='180.0 307.0 180.0 340.0' id='l0xa20e63c50 cord' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; fill: none;'/>
-	<polyline points='338.0 220.0 338.0 316.0' id='l0xa20e63c60 cord' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; fill: none;'/>
-	<polyline points='356.0 290.0 356.0 294.0' id='l0xa20e63c70 cord' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; fill: none;'/>
-	<polyline points='356.0 310.0 338.0 316.0' id='l0xa20e63c80 cord' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; fill: none;'/>
-	<polyline points='383.0 310.0 383.0 316.0' id='l0xa20e63c90 cord' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; fill: none;'/>
-	<polyline points='338.0 332.0 338.0 340.0' id='l0xa20e63ca0 cord' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; fill: none;'/>
-	<polyline points='443.0 332.0 338.0 340.0' id='l0xa20e63cb0 cord' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; fill: none;'/>
+	<text x='22.0' y='24.0' id='.xc30800700.tc30d79860 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>[mtx_hullplot]: draw the triangles of the convex hull of points around the origin, e.g. loudspeakers</text>
+	<text x='22.0' y='42.0' id='.xc30800700.tc30d79900 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>Rotate it to find gaps that need imaginary loudspeakers, or wrong entries. Numbers are matrix rows.</text>
+	<polyline points='20.0 84.0 138.0 84.0 138.0 100.0 20.0 100.0 20.0 84.0' id='.xc30800700.tc30d799a0R obj' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; stroke-linecap: square; fill: none;'/>
+	<rect x='20.0' y='98.0' width='7.0' height='2.0' id='.xc30800700.tc30d799a0o0 outlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
+	<rect x='20.0' y='84.0' width='7.0' height='2.0' id='.xc30800700.tc30d799a0i0 inlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
+	<text x='22.0' y='96.0' id='.xc30800700.tc30d799a0 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>mtx_platonic_solids</text>
+	<polyline points='20.0 60.0 46.0 60.0 42.0 64.0 42.0 72.0 46.0 76.0 20.0 76.0 20.0 60.0' id='.xc30800700.tc30d79a40R msg' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; stroke-linecap: square; fill: none;'/>
+	<rect x='20.0' y='74.0' width='7.0' height='2.0' id='.xc30800700.tc30d79a40o0 outlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
+	<rect x='20.0' y='60.0' width='7.0' height='2.0' id='.xc30800700.tc30d79a40i0 inlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
+	<text x='22.0' y='72.0' id='.xc30800700.tc30d79a40 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>4  </text>
+	<polyline points='50.0 60.0 76.0 60.0 72.0 64.0 72.0 72.0 76.0 76.0 50.0 76.0 50.0 60.0' id='.xc30800700.tc30d79ae0R msg' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; stroke-linecap: square; fill: none;'/>
+	<rect x='50.0' y='74.0' width='7.0' height='2.0' id='.xc30800700.tc30d79ae0o0 outlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
+	<rect x='50.0' y='60.0' width='7.0' height='2.0' id='.xc30800700.tc30d79ae0i0 inlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
+	<text x='52.0' y='72.0' id='.xc30800700.tc30d79ae0 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>6  </text>
+	<polyline points='80.0 60.0 106.0 60.0 102.0 64.0 102.0 72.0 106.0 76.0 80.0 76.0 80.0 60.0' id='.xc30800700.tc30d79b80R msg' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; stroke-linecap: square; fill: none;'/>
+	<rect x='80.0' y='74.0' width='7.0' height='2.0' id='.xc30800700.tc30d79b80o0 outlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
+	<rect x='80.0' y='60.0' width='7.0' height='2.0' id='.xc30800700.tc30d79b80i0 inlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
+	<text x='82.0' y='72.0' id='.xc30800700.tc30d79b80 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>8  </text>
+	<polyline points='110.0 60.0 136.0 60.0 132.0 64.0 132.0 72.0 136.0 76.0 110.0 76.0 110.0 60.0' id='.xc30800700.tc30d79c20R msg' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; stroke-linecap: square; fill: none;'/>
+	<rect x='110.0' y='74.0' width='7.0' height='2.0' id='.xc30800700.tc30d79c20o0 outlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
+	<rect x='110.0' y='60.0' width='7.0' height='2.0' id='.xc30800700.tc30d79c20i0 inlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
+	<text x='112.0' y='72.0' id='.xc30800700.tc30d79c20 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>12 </text>
+	<polyline points='140.0 60.0 166.0 60.0 162.0 64.0 162.0 72.0 166.0 76.0 140.0 76.0 140.0 60.0' id='.xc30800700.tc30d79cc0R msg' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; stroke-linecap: square; fill: none;'/>
+	<rect x='140.0' y='74.0' width='7.0' height='2.0' id='.xc30800700.tc30d79cc0o0 outlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
+	<rect x='140.0' y='60.0' width='7.0' height='2.0' id='.xc30800700.tc30d79cc0i0 inlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
+	<text x='142.0' y='72.0' id='.xc30800700.tc30d79cc0 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>20 </text>
+	<polyline points='236.0 86.0 306.0 86.0 306.0 102.0 236.0 102.0 236.0 86.0' id='.xc30800700.tc30d79d60R obj' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; stroke-linecap: square; fill: none;'/>
+	<rect x='236.0' y='100.0' width='7.0' height='2.0' id='.xc30800700.tc30d79d60o0 outlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
+	<rect x='236.0' y='86.0' width='7.0' height='2.0' id='.xc30800700.tc30d79d60i0 inlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
+	<text x='238.0' y='98.0' id='.xc30800700.tc30d79d60 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>mtx_tdesign</text>
+	<text x='416.0' y='73.0' id='.xc30800700.tc30d79e00 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>degree t</text>
+	<polyline points='236.0 62.0 262.0 62.0 258.0 66.0 258.0 74.0 262.0 78.0 236.0 78.0 236.0 62.0' id='.xc30800700.tc30d79ea0R msg' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; stroke-linecap: square; fill: none;'/>
+	<rect x='236.0' y='76.0' width='7.0' height='2.0' id='.xc30800700.tc30d79ea0o0 outlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
+	<rect x='236.0' y='62.0' width='7.0' height='2.0' id='.xc30800700.tc30d79ea0i0 inlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
+	<text x='238.0' y='74.0' id='.xc30800700.tc30d79ea0 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>7  </text>
+	<polyline points='266.0 62.0 292.0 62.0 288.0 66.0 288.0 74.0 292.0 78.0 266.0 78.0 266.0 62.0' id='.xc30800700.tc30d79f40R msg' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; stroke-linecap: square; fill: none;'/>
+	<rect x='266.0' y='76.0' width='7.0' height='2.0' id='.xc30800700.tc30d79f40o0 outlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
+	<rect x='266.0' y='62.0' width='7.0' height='2.0' id='.xc30800700.tc30d79f40i0 inlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
+	<text x='268.0' y='74.0' id='.xc30800700.tc30d79f40 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>9  </text>
+	<polyline points='296.0 62.0 322.0 62.0 318.0 66.0 318.0 74.0 322.0 78.0 296.0 78.0 296.0 62.0' id='.xc30800700.tc30d79fe0R msg' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; stroke-linecap: square; fill: none;'/>
+	<rect x='296.0' y='76.0' width='7.0' height='2.0' id='.xc30800700.tc30d79fe0o0 outlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
+	<rect x='296.0' y='62.0' width='7.0' height='2.0' id='.xc30800700.tc30d79fe0i0 inlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
+	<text x='298.0' y='74.0' id='.xc30800700.tc30d79fe0 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>11 </text>
+	<polyline points='326.0 62.0 352.0 62.0 348.0 66.0 348.0 74.0 352.0 78.0 326.0 78.0 326.0 62.0' id='.xc30800700.tc30d7a080R msg' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; stroke-linecap: square; fill: none;'/>
+	<rect x='326.0' y='76.0' width='7.0' height='2.0' id='.xc30800700.tc30d7a080o0 outlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
+	<rect x='326.0' y='62.0' width='7.0' height='2.0' id='.xc30800700.tc30d7a080i0 inlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
+	<text x='328.0' y='74.0' id='.xc30800700.tc30d7a080 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>13 </text>
+	<polyline points='356.0 62.0 382.0 62.0 378.0 66.0 378.0 74.0 382.0 78.0 356.0 78.0 356.0 62.0' id='.xc30800700.tc30d7a120R msg' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; stroke-linecap: square; fill: none;'/>
+	<rect x='356.0' y='76.0' width='7.0' height='2.0' id='.xc30800700.tc30d7a120o0 outlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
+	<rect x='356.0' y='62.0' width='7.0' height='2.0' id='.xc30800700.tc30d7a120i0 inlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
+	<text x='358.0' y='74.0' id='.xc30800700.tc30d7a120 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>15 </text>
+	<polyline points='386.0 62.0 412.0 62.0 408.0 66.0 408.0 74.0 412.0 78.0 386.0 78.0 386.0 62.0' id='.xc30800700.tc30d7a1c0R msg' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; stroke-linecap: square; fill: none;'/>
+	<rect x='386.0' y='76.0' width='7.0' height='2.0' id='.xc30800700.tc30d7a1c0o0 outlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
+	<rect x='386.0' y='62.0' width='7.0' height='2.0' id='.xc30800700.tc30d7a1c0i0 inlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
+	<text x='388.0' y='74.0' id='.xc30800700.tc30d7a1c0 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>18 </text>
+	<polyline points='478.0 87.0 578.0 87.0 578.0 103.0 478.0 103.0 478.0 87.0' id='.xc30800700.tc30d7a260R obj' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; stroke-linecap: square; fill: none;'/>
+	<rect x='478.0' y='101.0' width='7.0' height='2.0' id='.xc30800700.tc30d7a260o0 outlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
+	<rect x='478.0' y='87.0' width='7.0' height='2.0' id='.xc30800700.tc30d7a260i0 inlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
+	<text x='480.0' y='99.0' id='.xc30800700.tc30d7a260 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>mtx_mincond_grid</text>
+	<text x='659.0' y='74.0' id='.xc30800700.tc30d7a300 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>order N</text>
+	<polyline points='478.0 63.0 504.0 63.0 500.0 67.0 500.0 75.0 504.0 79.0 478.0 79.0 478.0 63.0' id='.xc30800700.tc30d7a3a0R msg' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; stroke-linecap: square; fill: none;'/>
+	<rect x='478.0' y='77.0' width='7.0' height='2.0' id='.xc30800700.tc30d7a3a0o0 outlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
+	<rect x='478.0' y='63.0' width='7.0' height='2.0' id='.xc30800700.tc30d7a3a0i0 inlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
+	<text x='480.0' y='75.0' id='.xc30800700.tc30d7a3a0 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>2  </text>
+	<polyline points='508.0 63.0 534.0 63.0 530.0 67.0 530.0 75.0 534.0 79.0 508.0 79.0 508.0 63.0' id='.xc30800700.tc30d7a440R msg' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; stroke-linecap: square; fill: none;'/>
+	<rect x='508.0' y='77.0' width='7.0' height='2.0' id='.xc30800700.tc30d7a440o0 outlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
+	<rect x='508.0' y='63.0' width='7.0' height='2.0' id='.xc30800700.tc30d7a440i0 inlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
+	<text x='510.0' y='75.0' id='.xc30800700.tc30d7a440 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>3  </text>
+	<polyline points='538.0 63.0 564.0 63.0 560.0 67.0 560.0 75.0 564.0 79.0 538.0 79.0 538.0 63.0' id='.xc30800700.tc30d7a4e0R msg' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; stroke-linecap: square; fill: none;'/>
+	<rect x='538.0' y='77.0' width='7.0' height='2.0' id='.xc30800700.tc30d7a4e0o0 outlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
+	<rect x='538.0' y='63.0' width='7.0' height='2.0' id='.xc30800700.tc30d7a4e0i0 inlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
+	<text x='540.0' y='75.0' id='.xc30800700.tc30d7a4e0 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>4  </text>
+	<polyline points='568.0 63.0 594.0 63.0 590.0 67.0 590.0 75.0 594.0 79.0 568.0 79.0 568.0 63.0' id='.xc30800700.tc30d7a580R msg' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; stroke-linecap: square; fill: none;'/>
+	<rect x='568.0' y='77.0' width='7.0' height='2.0' id='.xc30800700.tc30d7a580o0 outlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
+	<rect x='568.0' y='63.0' width='7.0' height='2.0' id='.xc30800700.tc30d7a580i0 inlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
+	<text x='570.0' y='75.0' id='.xc30800700.tc30d7a580 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>5  </text>
+	<polyline points='598.0 63.0 624.0 63.0 620.0 67.0 620.0 75.0 624.0 79.0 598.0 79.0 598.0 63.0' id='.xc30800700.tc30d7a620R msg' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; stroke-linecap: square; fill: none;'/>
+	<rect x='598.0' y='77.0' width='7.0' height='2.0' id='.xc30800700.tc30d7a620o0 outlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
+	<rect x='598.0' y='63.0' width='7.0' height='2.0' id='.xc30800700.tc30d7a620i0 inlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
+	<text x='600.0' y='75.0' id='.xc30800700.tc30d7a620 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>6  </text>
+	<polyline points='628.0 63.0 654.0 63.0 650.0 67.0 650.0 75.0 654.0 79.0 628.0 79.0 628.0 63.0' id='.xc30800700.tc30d7a6c0R msg' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; stroke-linecap: square; fill: none;'/>
+	<rect x='628.0' y='77.0' width='7.0' height='2.0' id='.xc30800700.tc30d7a6c0o0 outlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
+	<rect x='628.0' y='63.0' width='7.0' height='2.0' id='.xc30800700.tc30d7a6c0i0 inlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
+	<text x='630.0' y='75.0' id='.xc30800700.tc30d7a6c0 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>7  </text>
+	<polyline points='20.0 173.0 138.0 173.0 138.0 189.0 20.0 189.0 20.0 173.0' id='.xc30800700.tc30d7a760R obj' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; stroke-linecap: square; fill: none;'/>
+	<rect x='20.0' y='187.0' width='7.0' height='2.0' id='.xc30800700.tc30d7a760o0 outlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
+	<rect x='20.0' y='173.0' width='7.0' height='2.0' id='.xc30800700.tc30d7a760i0 inlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
+	<text x='22.0' y='185.0' id='.xc30800700.tc30d7a760 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>mtx_ambisonics_dome</text>
+	<text x='180.0' y='158.0' id='.xc30800700.tc30d7a800 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>number of rings</text>
+	<polyline points='20.0 149.0 46.0 149.0 42.0 153.0 42.0 161.0 46.0 165.0 20.0 165.0 20.0 149.0' id='.xc30800700.tc30d7a8a0R msg' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; stroke-linecap: square; fill: none;'/>
+	<rect x='20.0' y='163.0' width='7.0' height='2.0' id='.xc30800700.tc30d7a8a0o0 outlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
+	<rect x='20.0' y='149.0' width='7.0' height='2.0' id='.xc30800700.tc30d7a8a0i0 inlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
+	<text x='22.0' y='161.0' id='.xc30800700.tc30d7a8a0 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>1  </text>
+	<polyline points='50.0 149.0 76.0 149.0 72.0 153.0 72.0 161.0 76.0 165.0 50.0 165.0 50.0 149.0' id='.xc30800700.tc30d7a940R msg' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; stroke-linecap: square; fill: none;'/>
+	<rect x='50.0' y='163.0' width='7.0' height='2.0' id='.xc30800700.tc30d7a940o0 outlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
+	<rect x='50.0' y='149.0' width='7.0' height='2.0' id='.xc30800700.tc30d7a940i0 inlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
+	<text x='52.0' y='161.0' id='.xc30800700.tc30d7a940 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>2  </text>
+	<polyline points='80.0 149.0 106.0 149.0 102.0 153.0 102.0 161.0 106.0 165.0 80.0 165.0 80.0 149.0' id='.xc30800700.tc30d7a9e0R msg' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; stroke-linecap: square; fill: none;'/>
+	<rect x='80.0' y='163.0' width='7.0' height='2.0' id='.xc30800700.tc30d7a9e0o0 outlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
+	<rect x='80.0' y='149.0' width='7.0' height='2.0' id='.xc30800700.tc30d7a9e0i0 inlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
+	<text x='82.0' y='161.0' id='.xc30800700.tc30d7a9e0 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>3  </text>
+	<polyline points='110.0 149.0 136.0 149.0 132.0 153.0 132.0 161.0 136.0 165.0 110.0 165.0 110.0 149.0' id='.xc30800700.tc30d7aa80R msg' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; stroke-linecap: square; fill: none;'/>
+	<rect x='110.0' y='163.0' width='7.0' height='2.0' id='.xc30800700.tc30d7aa80o0 outlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
+	<rect x='110.0' y='149.0' width='7.0' height='2.0' id='.xc30800700.tc30d7aa80i0 inlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
+	<text x='112.0' y='161.0' id='.xc30800700.tc30d7aa80 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>4  </text>
+	<polyline points='140.0 149.0 166.0 149.0 162.0 153.0 162.0 161.0 166.0 165.0 140.0 165.0 140.0 149.0' id='.xc30800700.tc30d7ab20R msg' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; stroke-linecap: square; fill: none;'/>
+	<rect x='140.0' y='163.0' width='7.0' height='2.0' id='.xc30800700.tc30d7ab20o0 outlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
+	<rect x='140.0' y='149.0' width='7.0' height='2.0' id='.xc30800700.tc30d7ab20i0 inlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
+	<text x='142.0' y='161.0' id='.xc30800700.tc30d7ab20 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>5  </text>
+	<polyline points='80.0 127.0 132.0 127.0 132.0 143.0 80.0 143.0 80.0 127.0' id='.xc30800700.tc30d7abc0R obj' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; stroke-linecap: square; fill: none;'/>
+	<rect x='80.0' y='141.0' width='7.0' height='2.0' id='.xc30800700.tc30d7abc0o0 outlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
+	<text x='82.0' y='139.0' id='.xc30800700.tc30d7abc0 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>loadbang</text>
+	<polyline points='20.0 191.0 72.0 191.0 72.0 207.0 20.0 207.0 20.0 191.0' id='.xc30800700.tc30d7ac60R obj' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; stroke-linecap: square; fill: none;'/>
+	<rect x='20.0' y='205.0' width='7.0' height='2.0' id='.xc30800700.tc30d7ac60o0 outlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
+	<rect x='20.0' y='191.0' width='7.0' height='2.0' id='.xc30800700.tc30d7ac60i0 inlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
+	<rect x='65.0' y='191.0' width='7.0' height='2.0' id='.xc30800700.tc30d7ac60i1 inlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
+	<text x='22.0' y='203.0' id='.xc30800700.tc30d7ac60 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>pd nadir</text>
+	<rect x='168.0' y='173.0' width='17.0' height='17.0' id='0xc310a4000OBJ 0xc310a4000BASE' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: none;'/>
+	<rect x='168.0' y='188.0' width='7.0' height='2.0' id='0xc310a4000OBJ 0xc310a4000OUT0' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
+	<rect x='168.0' y='173.0' width='7.0' height='2.0' id='0xc310a4000OBJ 0xc310a4000IN0' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
+	<text x='168.0' y='183.5' id='0xc310a4000OBJ 0xc310a4000LABEL label text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'/>
+	<text x='192.0' y='185.0' id='.xc30800700.tc30d7ad00 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>imaginary loudspeaker below</text>
+	<text x='22.0' y='352.0' id='.xc30800700.tc30d7ada0 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>mtx_hullplot 320</text>
+	<rect x='20.0' y='340.0' width='7.0' height='2.0' id='graphc30800d00i0 inlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
+	<rect x='177.0' y='340.0' width='7.0' height='2.0' id='graphc30800d00i1 inlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
+	<rect x='335.0' y='340.0' width='7.0' height='2.0' id='graphc30800d00i2 inlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
+	<polyline points='20.0 340.0 20.0 681.0 342.0 681.0 342.0 340.0 20.0 340.0' id='graphc30800d00 graph' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; stroke-linecap: square; fill: none;'/>
+	<polyline points='21.0 360.0 21.0 680.0 341.0 680.0 341.0 360.0 21.0 360.0' id='graphc30ea6100 graph' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; stroke-linecap: square; fill: none;'/>
+	<polyline points='22.28 678.72 339.72 678.72 339.72 361.28 22.28 361.28 22.28 678.72' id='curve0xc30801700_data0xc30e62b08 curve0xc30801700 curve' style='stroke: #ffffff; stroke-width: 1.0; stroke-linejoin: round; fill: none;'/>
+	<polygon points='88.9245 533.91 145.718 539.248 111.993 470.359' id='curve0xc30802700_data0xc311fc018 curve0xc30802700 curve' style='fill-rule: evenodd; stroke: #000000; stroke-width: 1.0; stroke-linejoin: round; fill: #c0e0ff;'/>
+	<polygon points='88.9245 533.91 111.993 470.359 70.8613 458.751' id='curve0xc30802f00_data0xc311fc018 curve0xc30802f00 curve' style='fill-rule: evenodd; stroke: #000000; stroke-width: 1.0; stroke-linejoin: round; fill: #80a0e0;'/>
+	<polygon points='56.8021 524.844 88.9245 533.91 70.8613 458.751' id='curve0xc30803100_data0xc311fc018 curve0xc30803100 curve' style='fill-rule: evenodd; stroke: #000000; stroke-width: 1.0; stroke-linejoin: round; fill: #80a0e0;'/>
+	<polygon points='57.9585 514.481 56.8021 524.844 70.8613 458.751' id='curve0xc30803300_data0xc311fc018 curve0xc30803300 curve' style='fill-rule: evenodd; stroke: #000000; stroke-width: 1.0; stroke-linejoin: round; fill: #204080;'/>
+	<polygon points='163.359 420.137 181.0 393.576 119.479 407.754' id='curve0xc30803700_data0xc311fc018 curve0xc30803700 curve' style='fill-rule: evenodd; stroke: #000000; stroke-width: 1.0; stroke-linejoin: round; fill: #4060a0;'/>
+	<polygon points='111.993 470.359 163.359 420.137 119.479 407.754' id='curve0xc30803900_data0xc311fc018 curve0xc30803900 curve' style='fill-rule: evenodd; stroke: #000000; stroke-width: 1.0; stroke-linejoin: round; fill: #6080c0;'/>
+	<polygon points='70.8613 458.751 111.993 470.359 119.479 407.754' id='curve0xc30803b00_data0xc311fc018 curve0xc30803b00 curve' style='fill-rule: evenodd; stroke: #000000; stroke-width: 1.0; stroke-linejoin: round; fill: #6080c0;'/>
+	<polygon points='111.993 470.359 145.718 539.248 193.549 474.017' id='curve0xc30803d00_data0xc311fc018 curve0xc30803d00 curve' style='fill-rule: evenodd; stroke: #000000; stroke-width: 1.0; stroke-linejoin: round; fill: #e0ffff;'/>
+	<polygon points='163.359 420.137 111.993 470.359 193.549 474.017' id='curve0xc30803f00_data0xc311fc018 curve0xc30803f00 curve' style='fill-rule: evenodd; stroke: #000000; stroke-width: 1.0; stroke-linejoin: round; fill: #c0e0ff;'/>
+	<polygon points='193.549 474.017 145.718 539.248 211.966 539.429' id='curve0xc30e65100_data0xc311fc018 curve0xc30e65100 curve' style='fill-rule: evenodd; stroke: #000000; stroke-width: 1.0; stroke-linejoin: round; fill: #e0ffff;'/>
+	<polygon points='267.753 467.583 193.549 474.017 211.966 539.429' id='curve0xc30e65300_data0xc311fc018 curve0xc30e65300 curve' style='fill-rule: evenodd; stroke: #000000; stroke-width: 1.0; stroke-linejoin: round; fill: #c0e0ff;'/>
+	<polygon points='269.916 534.404 267.753 467.583 211.966 539.429' id='curve0xc30e65500_data0xc311fc018 curve0xc30e65500 curve' style='fill-rule: evenodd; stroke: #000000; stroke-width: 1.0; stroke-linejoin: round; fill: #c0e0ff;'/>
+	<polygon points='291.139 454.825 267.753 467.583 304.042 525.519' id='curve0xc30e65700_data0xc311fc018 curve0xc30e65700 curve' style='fill-rule: evenodd; stroke: #000000; stroke-width: 1.0; stroke-linejoin: round; fill: #4060a0;'/>
+	<polygon points='305.198 515.156 291.139 454.825 304.042 525.519' id='curve0xc30e65900_data0xc311fc018 curve0xc30e65900 curve' style='fill-rule: evenodd; stroke: #000000; stroke-width: 1.0; stroke-linejoin: round; fill: #204080;'/>
+	<polygon points='267.753 467.583 269.916 534.404 304.042 525.519' id='curve0xc30e66f00_data0xc311fc018 curve0xc30e66f00 curve' style='fill-rule: evenodd; stroke: #000000; stroke-width: 1.0; stroke-linejoin: round; fill: #80a0e0;'/>
+	<polygon points='267.753 467.583 291.139 454.825 242.521 413.273' id='curve0xc30e67100_data0xc311fc018 curve0xc30e67100 curve' style='fill-rule: evenodd; stroke: #000000; stroke-width: 1.0; stroke-linejoin: round; fill: #4060a0;'/>
+	<polygon points='193.549 474.017 267.753 467.583 242.521 413.273' id='curve0xc30e67300_data0xc311fc018 curve0xc30e67300 curve' style='fill-rule: evenodd; stroke: #000000; stroke-width: 1.0; stroke-linejoin: round; fill: #a0c0ff;'/>
+	<polygon points='163.359 420.137 193.549 474.017 242.521 413.273' id='curve0xc30e67500_data0xc311fc018 curve0xc30e67500 curve' style='fill-rule: evenodd; stroke: #000000; stroke-width: 1.0; stroke-linejoin: round; fill: #a0c0ff;'/>
+	<polygon points='181.0 393.576 163.359 420.137 242.521 413.273' id='curve0xc30e67700_data0xc311fc018 curve0xc30e67700 curve' style='fill-rule: evenodd; stroke: #000000; stroke-width: 1.0; stroke-linejoin: round; fill: #6080c0;'/>
+	<text x='137.0' y='542.0' id='.xc30800700.tc30d7aee0 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: #ff0000;'>1</text>
+	<text x='74.0' y='536.0' id='.xc30800700.tc30d7af80 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: #ff0000;'>2</text>
+	<text x='39.0' y='526.0' id='.xc30800700.tc30d7b020 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: #ff0000;'>3</text>
+	<text x='40.0' y='515.0' id='.xc30800700.tc30d7b0c0 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: #ff0000;'>4</text>
+	<text x='312.0' y='515.0' id='.xc30800700.tc30d7b3e0 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: #ff0000;'>9</text>
+	<text x='311.0' y='527.0' id='.xc30800700.tc30d7b480 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: #ff0000;'>10</text>
+	<text x='273.0' y='537.0' id='.xc30800700.tc30d7b520 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: #ff0000;'>11</text>
+	<text x='209.0' y='542.0' id='.xc30800700.tc30d7b5c0 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: #ff0000;'>12</text>
+	<text x='99.0' y='466.0' id='.xc30800700.tc30d7b660 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: #ff0000;'>13</text>
+	<text x='54.0' y='453.0' id='.xc30800700.tc30d7b700 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: #ff0000;'>14</text>
+	<text x='297.0' y='449.0' id='.xc30800700.tc30d7b980 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: #ff0000;'>18</text>
+	<text x='271.0' y='463.0' id='.xc30800700.tc30d7ba20 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: #ff0000;'>19</text>
+	<text x='189.0' y='470.0' id='.xc30800700.tc30d7bac0 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: #ff0000;'>20</text>
+	<text x='156.0' y='411.0' id='.xc30800700.tc30d7bb60 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: #ff0000;'>21</text>
+	<text x='108.0' y='397.0' id='.xc30800700.tc30d7bc00 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: #ff0000;'>22</text>
+	<text x='243.0' y='403.0' id='.xc30800700.tc30d7bd40 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: #ff0000;'>24</text>
+	<text x='175.0' y='382.0' id='.xc30800700.tc30d7bde0 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: #ff0000;'>25</text>
+	<text x='443.0' y='262.0' id='.xc30800700.tc30f09fe0 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>direction of the viewer in degrees</text>
+	<text x='382.0' y='352.0' id='.xc30800700.tc30f0a080 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>1st inlet: points as Lx3 matrix, one row x, y, z per point</text>
+	<text x='382.0' y='402.0' id='.xc30800700.tc30f0a120 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>3rd inlet: azimuth and elevation of the viewer in degrees</text>
+	<text x='382.0' y='420.0' id='.xc30800700.tc30f0a1c0 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>argument: size in pixels (default: 300)</text>
+	<text x='382.0' y='438.0' id='.xc30800700.tc30f0a260 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>at most 180 points are shown</text>
+	<text x='382.0' y='466.0' id='.xc30800700.tc30f0a300 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'><tspan x='382.0' dy='0'>From the front (0 0), x points to the viewer, y to the right,</tspan><tspan x='382.0' dy='11'>z up. Triangles facing away are hidden. The picture can also</tspan><tspan x='382.0' dy='11'>be dragged with the mouse (since Pd 0.56).</tspan></text>
+	<text x='382.0' y='512.0' id='.xc30800700.tc30f0a3a0 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>see also:</text>
+	<polyline points='440.0 500.0 498.0 500.0 498.0 516.0 440.0 516.0 440.0 500.0' id='.xc30800700.tc30f0a440R obj' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; stroke-linecap: square; fill: none;'/>
+	<rect x='440.0' y='514.0' width='7.0' height='2.0' id='.xc30800700.tc30f0a440o0 outlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
+	<rect x='491.0' y='514.0' width='7.0' height='2.0' id='.xc30800700.tc30f0a440o1 outlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
+	<rect x='440.0' y='500.0' width='7.0' height='2.0' id='.xc30800700.tc30f0a440i0 inlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
+	<text x='442.0' y='512.0' id='.xc30800700.tc30f0a440 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>mtx_qhull</text>
+	<polyline points='520.0 500.0 572.0 500.0 572.0 516.0 520.0 516.0 520.0 500.0' id='.xc30800700.tc30f0a4e0R obj' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; stroke-linecap: square; fill: none;'/>
+	<rect x='520.0' y='514.0' width='7.0' height='2.0' id='.xc30800700.tc30f0a4e0o0 outlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
+	<rect x='520.0' y='500.0' width='7.0' height='2.0' id='.xc30800700.tc30f0a4e0i0 inlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
+	<rect x='565.0' y='500.0' width='7.0' height='2.0' id='.xc30800700.tc30f0a4e0i1 inlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
+	<text x='522.0' y='512.0' id='.xc30800700.tc30f0a4e0 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>mtx_vbap</text>
+	<polyline points='640.0 650.0 686.0 650.0 686.0 666.0 640.0 666.0 640.0 650.0' id='.xc30800700.tc30f0a580R obj' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; stroke-linecap: square; fill: none;'/>
+	<text x='642.0' y='662.0' id='.xc30800700.tc30f0a580 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>pd META</text>
+	<polyline points='39.0 288.0 91.0 288.0 91.0 304.0 39.0 304.0 39.0 288.0' id='.xc30800700.tc30f0a620R obj' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; stroke-linecap: square; fill: none;'/>
+	<rect x='39.0' y='302.0' width='7.0' height='2.0' id='.xc30800700.tc30f0a620o0 outlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
+	<rect x='84.0' y='302.0' width='7.0' height='2.0' id='.xc30800700.tc30f0a620o1 outlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
+	<rect x='39.0' y='288.0' width='7.0' height='2.0' id='.xc30800700.tc30f0a620i0 inlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
+	<text x='41.0' y='300.0' id='.xc30800700.tc30f0a620 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>mtx_size</text>
+	<polyline points='39.0 310.0 68.0 310.0 71.0 313.0 71.0 325.0 39.0 325.0 39.0 310.0' id='.xc30800700.tc30f0a6c0R atom' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; stroke-linecap: square; fill: none;'/>
+	<rect x='39.0' y='323.0' width='7.0' height='2.0' id='.xc30800700.tc30f0a6c0o0 outlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
+	<rect x='39.0' y='310.0' width='7.0' height='2.0' id='.xc30800700.tc30f0a6c0i0 inlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
+	<text x='41.0' y='322.0' id='.xc30800700.tc30f0a6c0 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>25</text>
+	<text x='173.0' y='70.0' id='.xc30800700.tc30f0a760 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>num pts.</text>
+	<polyline points='20.0 103.0 72.0 103.0 72.0 119.0 20.0 119.0 20.0 103.0' id='.xc30800700.tc30f0a800R obj' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; stroke-linecap: square; fill: none;'/>
+	<rect x='20.0' y='103.0' width='7.0' height='2.0' id='.xc30800700.tc30f0a800i0 inlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
+	<text x='22.0' y='115.0' id='.xc30800700.tc30f0a800 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>s $0-pts</text>
+	<polyline points='236.0 106.0 288.0 106.0 288.0 122.0 236.0 122.0 236.0 106.0' id='.xc30800700.tc30f0a8a0R obj' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; stroke-linecap: square; fill: none;'/>
+	<rect x='236.0' y='106.0' width='7.0' height='2.0' id='.xc30800700.tc30f0a8a0i0 inlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
+	<text x='238.0' y='118.0' id='.xc30800700.tc30f0a8a0 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>s $0-pts</text>
+	<polyline points='478.0 108.0 530.0 108.0 530.0 124.0 478.0 124.0 478.0 108.0' id='.xc30800700.tc30f0a940R obj' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; stroke-linecap: square; fill: none;'/>
+	<rect x='478.0' y='108.0' width='7.0' height='2.0' id='.xc30800700.tc30f0a940i0 inlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
+	<text x='480.0' y='120.0' id='.xc30800700.tc30f0a940 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>s $0-pts</text>
+	<polyline points='20.0 210.0 72.0 210.0 72.0 226.0 20.0 226.0 20.0 210.0' id='.xc30800700.tc30f0a9e0R obj' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; stroke-linecap: square; fill: none;'/>
+	<rect x='20.0' y='210.0' width='7.0' height='2.0' id='.xc30800700.tc30f0a9e0i0 inlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
+	<text x='22.0' y='222.0' id='.xc30800700.tc30f0a9e0 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>s $0-pts</text>
+	<polyline points='20.0 243.0 72.0 243.0 72.0 259.0 20.0 259.0 20.0 243.0' id='.xc30800700.tc30f0aa80R obj' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; stroke-linecap: square; fill: none;'/>
+	<rect x='20.0' y='257.0' width='7.0' height='2.0' id='.xc30800700.tc30f0aa80o0 outlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
+	<text x='22.0' y='255.0' id='.xc30800700.tc30f0aa80 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>r $0-pts</text>
+	<text x='83.0' y='323.0' id='.xc30800700.tc30f0ab20 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>num pts.</text>
+	<text x='382.0' y='370.0' id='.xc30800700.tc30f0abc0 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'><tspan x='382.0' dy='0'>2nd inlet: triangles as Mx3 matrix, one row of point numbers</tspan><tspan x='382.0' dy='11'>each, e.g. from mtx_qhull</tspan></text>
+	<polyline points='20.0 265.0 66.0 265.0 66.0 281.0 20.0 281.0 20.0 265.0' id='.xc30800700.tc30f0ac60R obj' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; stroke-linecap: square; fill: none;'/>
+	<rect x='20.0' y='279.0' width='7.0' height='2.0' id='.xc30800700.tc30f0ac60o0 outlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
+	<rect x='39.0' y='279.0' width='7.0' height='2.0' id='.xc30800700.tc30f0ac60o1 outlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
+	<rect x='59.0' y='279.0' width='7.0' height='2.0' id='.xc30800700.tc30f0ac60o2 outlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
+	<rect x='20.0' y='265.0' width='7.0' height='2.0' id='.xc30800700.tc30f0ac60i0 inlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
+	<text x='22.0' y='277.0' id='.xc30800700.tc30f0ac60 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>t a a a</text>
+	<polyline points='177.0 291.0 235.0 291.0 235.0 307.0 177.0 307.0 177.0 291.0' id='.xc30800700.tc30f0ad00R obj' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; stroke-linecap: square; fill: none;'/>
+	<rect x='177.0' y='305.0' width='7.0' height='2.0' id='.xc30800700.tc30f0ad00o0 outlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
+	<rect x='228.0' y='305.0' width='7.0' height='2.0' id='.xc30800700.tc30f0ad00o1 outlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
+	<rect x='177.0' y='291.0' width='7.0' height='2.0' id='.xc30800700.tc30f0ad00i0 inlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
+	<text x='179.0' y='303.0' id='.xc30800700.tc30f0ad00 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>mtx_qhull</text>
+	<rect x='335.0' y='205.0' width='186.0' height='15.0' id='0xc310a4500OBJ 0xc310a4500BASE' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: none;'/>
+	<rect x='335.0' y='218.0' width='7.0' height='2.0' id='0xc310a4500OBJ 0xc310a4500OUT0' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
+	<rect x='335.0' y='205.0' width='7.0' height='2.0' id='0xc310a4500OBJ 0xc310a4500IN0' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
+	<line x1='436.0' y1='207.0' x2='436.0' y2='218.0' id='0xc310a4500OBJ 0xc310a4500KNOB' style='stroke: var(--pd-foreground); stroke-width: 3.0; fill: none;'/>
+	<text x='524.0' y='215.5' id='0xc310a4500OBJ 0xc310a4500LABEL label text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>azimuth</text>
+	<rect x='353.0' y='224.0' width='15.0' height='66.0' id='0xc310a4a00OBJ 0xc310a4a00BASE' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: none;'/>
+	<rect x='353.0' y='288.0' width='7.0' height='2.0' id='0xc310a4a00OBJ 0xc310a4a00OUT0' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
+	<rect x='353.0' y='224.0' width='7.0' height='2.0' id='0xc310a4a00OBJ 0xc310a4a00IN0' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
+	<line x1='355.0' y1='253.0' x2='366.0' y2='253.0' id='0xc310a4a00OBJ 0xc310a4a00KNOB' style='stroke: var(--pd-foreground); stroke-width: 3.0; fill: none;'/>
+	<text x='375.0' y='259.5' id='0xc310a4a00OBJ 0xc310a4a00LABEL label text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>elevation</text>
+	<polyline points='353.0 294.0 387.0 294.0 387.0 310.0 353.0 310.0 353.0 294.0' id='.xc30800700.tc30f0ada0R obj' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; stroke-linecap: square; fill: none;'/>
+	<rect x='353.0' y='308.0' width='7.0' height='2.0' id='.xc30800700.tc30f0ada0o0 outlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
+	<rect x='380.0' y='308.0' width='7.0' height='2.0' id='.xc30800700.tc30f0ada0o1 outlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
+	<rect x='353.0' y='294.0' width='7.0' height='2.0' id='.xc30800700.tc30f0ada0i0 inlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
+	<text x='355.0' y='306.0' id='.xc30800700.tc30f0ada0 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>t b f</text>
+	<polyline points='335.0 316.0 387.0 316.0 387.0 332.0 335.0 332.0 335.0 316.0' id='.xc30800700.tc30f0ae40R obj' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; stroke-linecap: square; fill: none;'/>
+	<rect x='335.0' y='330.0' width='7.0' height='2.0' id='.xc30800700.tc30f0ae40o0 outlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
+	<rect x='335.0' y='316.0' width='7.0' height='2.0' id='.xc30800700.tc30f0ae40i0 inlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
+	<rect x='380.0' y='316.0' width='7.0' height='2.0' id='.xc30800700.tc30f0ae40i1 inlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
+	<text x='337.0' y='328.0' id='.xc30800700.tc30f0ae40 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>pack f f</text>
+	<polyline points='440.0 316.0 472.0 316.0 468.0 320.0 468.0 328.0 472.0 332.0 440.0 332.0 440.0 316.0' id='.xc30800700.tc30f0aee0R msg' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; stroke-linecap: square; fill: none;'/>
+	<rect x='440.0' y='330.0' width='7.0' height='2.0' id='.xc30800700.tc30f0aee0o0 outlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
+	<rect x='440.0' y='316.0' width='7.0' height='2.0' id='.xc30800700.tc30f0aee0i0 inlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
+	<text x='442.0' y='328.0' id='.xc30800700.tc30f0aee0 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>90 0</text>
+	<text x='482.0' y='328.0' id='.xc30800700.tc30f0af80 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>from the left</text>
+	<text x='238.0' y='58.0' id='.xc30800700.tc30f0b020 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>24</text>
+	<text x='271.0' y='58.0' id='.xc30800700.tc30f0b0c0 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>48</text>
+	<text x='300.0' y='58.0' id='.xc30800700.tc30f0b160 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>70</text>
+	<text x='329.0' y='58.0' id='.xc30800700.tc30f0b200 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>94</text>
+	<text x='359.0' y='59.0' id='.xc30800700.tc30f0b2a0 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>120</text>
+	<text x='389.0' y='58.0' id='.xc30800700.tc30f0b340 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>180</text>
+	<text x='482.0' y='59.0' id='.xc30800700.tc30f0b3e0 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>9</text>
+	<text x='512.0' y='58.0' id='.xc30800700.tc30f0b480 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>16</text>
+	<text x='542.0' y='59.0' id='.xc30800700.tc30f0b520 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>25</text>
+	<text x='568.0' y='58.0' id='.xc30800700.tc30f0b5c0 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>36</text>
+	<text x='601.0' y='58.0' id='.xc30800700.tc30f0b660 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>49</text>
+	<text x='633.0' y='58.0' id='.xc30800700.tc30f0b700 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>64</text>
+	<polyline points='255.0 316.0 325.0 316.0 325.0 332.0 255.0 332.0 255.0 316.0' id='.xc30800700.tc30f0b7a0R obj' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; stroke-linecap: square; fill: none;'/>
+	<rect x='255.0' y='330.0' width='7.0' height='2.0' id='.xc30800700.tc30f0b7a0o0 outlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
+	<text x='257.0' y='328.0' id='.xc30800700.tc30f0b7a0 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>r $0-colors</text>
+	<text x='382.0' y='548.0' id='.xc30800700.tc30f0b840 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>also 3rd inlet: 8 colors rgb 000..999 from dark to bright</text>
+	<polyline points='380.0 556.0 616.0 556.0 612.0 560.0 612.0 568.0 616.0 572.0 380.0 572.0 380.0 556.0' id='.xc30800700.tc30f0b8e0R msg' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; stroke-linecap: square; fill: none;'/>
+	<rect x='380.0' y='570.0' width='7.0' height='2.0' id='.xc30800700.tc30f0b8e0o0 outlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
+	<rect x='380.0' y='556.0' width='7.0' height='2.0' id='.xc30800700.tc30f0b8e0i0 inlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
+	<text x='382.0' y='568.0' id='.xc30800700.tc30f0b8e0 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>colors 124 224 235 346 457 568 678 788</text>
+	<text x='642.0' y='568.0' id='.xc30800700.tc30f0b980 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>blue (default)</text>
+	<polyline points='380.0 580.0 616.0 580.0 612.0 584.0 612.0 592.0 616.0 596.0 380.0 596.0 380.0 580.0' id='.xc30800700.tc30f0ba20R msg' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; stroke-linecap: square; fill: none;'/>
+	<rect x='380.0' y='594.0' width='7.0' height='2.0' id='.xc30800700.tc30f0ba20o0 outlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
+	<rect x='380.0' y='580.0' width='7.0' height='2.0' id='.xc30800700.tc30f0ba20i0 inlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
+	<text x='382.0' y='592.0' id='.xc30800700.tc30f0ba20 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>colors 112 223 334 445 556 667 667 778</text>
+	<text x='642.0' y='592.0' id='.xc30800700.tc30f0bac0 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>grey</text>
+	<polyline points='380.0 608.0 450.0 608.0 450.0 624.0 380.0 624.0 380.0 608.0' id='.xc30800700.tc30f0bb60R obj' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; stroke-linecap: square; fill: none;'/>
+	<rect x='380.0' y='608.0' width='7.0' height='2.0' id='.xc30800700.tc30f0bb60i0 inlet' style='stroke: var(--pd-foreground); stroke-width: 1.0; fill: var(--pd-foreground);'/>
+	<text x='382.0' y='620.0' id='.xc30800700.tc30f0bb60 text' style='stroke-width: 0; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 10px; fill: var(--pd-foreground);'>s $0-colors</text>
+	<polyline points='23.0 100.0 23.0 103.0' id='l0xc31234040 cord' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; fill: none;'/>
+	<polyline points='23.0 76.0 23.0 84.0' id='l0xc31234050 cord' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; fill: none;'/>
+	<polyline points='53.0 76.0 23.0 84.0' id='l0xc31234060 cord' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; fill: none;'/>
+	<polyline points='83.0 76.0 23.0 84.0' id='l0xc31234070 cord' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; fill: none;'/>
+	<polyline points='113.0 76.0 23.0 84.0' id='l0xc31234080 cord' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; fill: none;'/>
+	<polyline points='143.0 76.0 23.0 84.0' id='l0xc31234090 cord' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; fill: none;'/>
+	<polyline points='239.0 102.0 239.0 106.0' id='l0xc312340a0 cord' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; fill: none;'/>
+	<polyline points='239.0 78.0 239.0 86.0' id='l0xc312340b0 cord' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; fill: none;'/>
+	<polyline points='269.0 78.0 239.0 86.0' id='l0xc312340c0 cord' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; fill: none;'/>
+	<polyline points='299.0 78.0 239.0 86.0' id='l0xc312340d0 cord' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; fill: none;'/>
+	<polyline points='329.0 78.0 239.0 86.0' id='l0xc312340e0 cord' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; fill: none;'/>
+	<polyline points='359.0 78.0 239.0 86.0' id='l0xc312340f0 cord' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; fill: none;'/>
+	<polyline points='389.0 78.0 239.0 86.0' id='l0xc31234100 cord' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; fill: none;'/>
+	<polyline points='481.0 103.0 481.0 108.0' id='l0xc31234110 cord' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; fill: none;'/>
+	<polyline points='481.0 79.0 481.0 87.0' id='l0xc31234120 cord' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; fill: none;'/>
+	<polyline points='511.0 79.0 481.0 87.0' id='l0xc31234130 cord' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; fill: none;'/>
+	<polyline points='541.0 79.0 481.0 87.0' id='l0xc31234140 cord' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; fill: none;'/>
+	<polyline points='571.0 79.0 481.0 87.0' id='l0xc31234150 cord' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; fill: none;'/>
+	<polyline points='601.0 79.0 481.0 87.0' id='l0xc31234160 cord' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; fill: none;'/>
+	<polyline points='631.0 79.0 481.0 87.0' id='l0xc31234170 cord' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; fill: none;'/>
+	<polyline points='23.0 189.0 23.0 191.0' id='l0xc31234180 cord' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; fill: none;'/>
+	<polyline points='23.0 165.0 23.0 173.0' id='l0xc31234190 cord' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; fill: none;'/>
+	<polyline points='53.0 165.0 23.0 173.0' id='l0xc312341a0 cord' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; fill: none;'/>
+	<polyline points='83.0 165.0 23.0 173.0' id='l0xc312341b0 cord' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; fill: none;'/>
+	<polyline points='113.0 165.0 23.0 173.0' id='l0xc312341c0 cord' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; fill: none;'/>
+	<polyline points='143.0 165.0 23.0 173.0' id='l0xc312341d0 cord' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; fill: none;'/>
+	<polyline points='83.0 143.0 83.0 149.0' id='l0xc312341e0 cord' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; fill: none;'/>
+	<polyline points='23.0 207.0 23.0 210.0' id='l0xc312341f0 cord' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; fill: none;'/>
+	<polyline points='171.0 190.0 68.0 191.0' id='l0xc31234200 cord' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; fill: none;'/>
+	<polyline points='42.0 304.0 42.0 310.0' id='l0xc31234210 cord' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; fill: none;'/>
+	<polyline points='23.0 259.0 23.0 265.0' id='l0xc31234220 cord' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; fill: none;'/>
+	<polyline points='23.0 281.0 23.0 340.0' id='l0xc31234230 cord' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; fill: none;'/>
+	<polyline points='42.0 281.0 42.0 288.0' id='l0xc31234240 cord' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; fill: none;'/>
+	<polyline points='62.0 281.0 180.0 291.0' id='l0xc31234250 cord' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; fill: none;'/>
+	<polyline points='180.0 307.0 180.0 340.0' id='l0xc31234260 cord' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; fill: none;'/>
+	<polyline points='338.0 220.0 338.0 316.0' id='l0xc31234270 cord' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; fill: none;'/>
+	<polyline points='356.0 290.0 356.0 294.0' id='l0xc31234280 cord' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; fill: none;'/>
+	<polyline points='356.0 310.0 338.0 316.0' id='l0xc31234290 cord' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; fill: none;'/>
+	<polyline points='383.0 310.0 383.0 316.0' id='l0xc312342a0 cord' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; fill: none;'/>
+	<polyline points='338.0 332.0 338.0 340.0' id='l0xc312342b0 cord' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; fill: none;'/>
+	<polyline points='443.0 332.0 338.0 340.0' id='l0xc312342c0 cord' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; fill: none;'/>
+	<polyline points='258.0 332.0 338.0 340.0' id='l0xc312342d0 cord' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; fill: none;'/>
+	<polyline points='383.0 572.0 383.0 608.0' id='l0xc312342e0 cord' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; fill: none;'/>
+	<polyline points='383.0 596.0 383.0 608.0' id='l0xc312342f0 cord' style='stroke: var(--pd-foreground); stroke-width: 1.0; stroke-linejoin: round; fill: none;'/>
 </svg>

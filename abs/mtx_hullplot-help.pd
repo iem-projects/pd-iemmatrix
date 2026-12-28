@@ -114,6 +114,13 @@
 #X text 566 46 36;
 #X text 599 46 49;
 #X text 631 46 64;
+#X obj 255 316 r \$0-colors;
+#X text 380 536 also 3rd inlet: 8 colors rgb 000..999 from dark to bright, f 62;
+#X msg 380 556 colors 124 224 235 346 457 568 678 788;
+#X text 640 556 blue (default);
+#X msg 380 580 colors 112 223 334 445 556 667 667 778;
+#X text 640 580 grey;
+#X obj 380 608 s \$0-colors;
 #X connect 2 0 49 0;
 #X connect 3 0 2 0;
 #X connect 4 0 2 0;
@@ -155,3 +162,6 @@
 #X connect 60 1 61 1;
 #X connect 61 0 35 2;
 #X connect 62 0 35 2;
+#X connect 76 0 35 2;
+#X connect 78 0 82 0;
+#X connect 80 0 82 0;

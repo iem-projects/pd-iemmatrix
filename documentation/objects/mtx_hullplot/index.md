@@ -22,6 +22,8 @@ inlets:
   3rd:
   - type: list
     description: "azimuth and elevation of the viewer in degrees (default: 30 20)"
+  - type: colors <list>
+    description: eight colors from dark to bright, 000 to 999, the digits are red, green, and blue
 arguments:
   - type: <float>
     description: "size in pixels (default: 300)"
@@ -39,3 +41,5 @@ The drawing is useful to check loudspeaker arrangements for {{< pdobj mtx_vbap >
 To look at it from all sides, send the azimuth and elevation of the viewer to the third inlet, or drag the picture with the mouse (requires Pd 0.56 or later).
 From the front (0 0), \(x\) points to the viewer, \(y\) to the right, and \(z\) up.
 Triangles facing away are hidden, which requires the hull to be convex and the corners of the triangles to be in the order given by {{< pdobj mtx_qhull >}}, and the brightness depends on the angle to the viewer.
+The message `colors` changes the shading, e.g. to grey with `colors 112 223 334 445 556 667 667 778`.
+The default is `colors 124 224 235 346 457 568 678 788`, from dark to light blue.

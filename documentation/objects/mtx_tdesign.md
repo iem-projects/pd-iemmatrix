@@ -6,6 +6,7 @@ categories:
 pdcategory: Coordinates
 see_also:
 - mtx_platonic_solids
+- mtx_fibonacci_points
 - mtx_mincond_grid
 - mtx_ambisonics_dome
 - mtx_hullplot

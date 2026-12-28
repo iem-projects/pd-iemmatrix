@@ -21,9 +21,7 @@
 
 static void radialRecurrence(double x, double *y, int n);
 
-// the two recurrences for higher n:
-// by now no numeric stabilization for the bessel function is performed
-
+// recurrence for higher n
 static void radialRecurrence(double x, double *y, int n)
 {
   int k;
@@ -32,26 +30,40 @@ static void radialRecurrence(double x, double *y, int n)
   }
 }
 
-static void radialDiffRecurrence(double x, double *y1, double *yd, int n)
+// derivatives yd[0..n] from the functions y[0..n+1], without dividing by x
+static void radialDiffRecurrence(double *y, double *yd, int n)
 {
   int k;
-  for (k = 0; k < n; k++) {
-    yd[k] = y1[k] / x * n - y1[k + 1];
+  yd[0] = -y[1];
+  for (k = 1; k <= n; k++) {
+    yd[k] = (k * y[k - 1] - (k + 1) * y[k + 1]) / (2 * k + 1);
   }
 }
 
-void sphBessel(double x, double *y, int n) //TODO: small values!
+// for orders k above x, the recurrence is only stable downwards, there it is
+// applied to the ratios y[k]/y[k-1]; it works for small x and for x=0
+void sphBessel(double x, double *y, int n)
 {
-  if (y == 0) {
+  int    k, m;
+  double ratio = 0.0;
+  if ((y == 0) || (n < 0)) {
     return;
   }
-  if (n >= 0) {
-    y[0] = (x < EPS) ? 1.0 : sin(x) / x;
+  m    = (fabs(x) < n) ? (int)fabs(x) : n;
+  y[0] = (fabs(x) < EPS) ? 1.0 : sin(x) / x;
+  if (m >= 1) {
+    y[1] = (y[0] - cos(x)) / x;
   }
-  if (n >= 1) {
-    y[1] = -cos(x) / x + y[0] / x;
+  radialRecurrence(x, y, m);
+  for (k = 2 * n + 20; k > m; k--) {
+    ratio = x / (2 * k + 1 - x * ratio);
+    if (k <= n) {
+      y[k] = ratio;
+    }
   }
-  radialRecurrence(x, y, n);
+  for (k = m + 1; k <= n; k++) {
+    y[k] *= y[k - 1];
+  }
 }
 
 void sphNeumann(double x, double *y, int n)
@@ -63,7 +75,7 @@ void sphNeumann(double x, double *y, int n)
     y[0] = -cos(x) / x;
   }
   if (n >= 1) {
-    y[1] = ((x < EPS) ? 1.0 : sin(x) / x) - y[0] / x;
+    y[1] = y[0] / x - ((x < EPS) ? 1.0 : sin(x) / x);
   }
   radialRecurrence(x, y, n);
 }
@@ -78,7 +90,7 @@ void sphBesselDiff(double x, double *y, int n)
     return;
   }
   sphBessel(x, y1, n + 1);
-  radialDiffRecurrence(x, y1, y, n);
+  radialDiffRecurrence(y1, y, n);
   free(y1);
 }
 
@@ -91,7 +103,7 @@ void sphNeumannDiff(double x, double *y, int n)
   if ((y1 = (double *)calloc(n + 2, sizeof(double))) == 0) {
     return;
   }
-  sphNeumann(x, y, n + 1);
-  radialDiffRecurrence(x, y1, y, n);
+  sphNeumann(x, y1, n + 1);
+  radialDiffRecurrence(y1, y, n);
   free(y1);
 }

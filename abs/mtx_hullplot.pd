@@ -945,7 +945,7 @@
 #X obj 620 3958 drawnumber -v v180 n180 x180 y180 800;
 #X obj 900 64 route displace;
 #X obj 900 88 unpack p f f;
-#X obj 900 112 t p b p;
+#X obj 900 112 t b p p;
 #X msg 950 136 -0.04 0.06;
 #X obj 950 160 set mtx_hullplot-numbers x y;
 #X obj 900 190 get mtx_hullplot-numbers id;
@@ -958,8 +958,8 @@
 #X connect 183 0 184 0;
 #X connect 183 1 188 1;
 #X connect 183 2 188 2;
-#X connect 184 0 187 0;
-#X connect 184 1 185 0;
+#X connect 184 0 185 0;
+#X connect 184 1 187 0;
 #X connect 184 2 186 2;
 #X connect 185 0 186 0;
 #X connect 187 0 188 0;

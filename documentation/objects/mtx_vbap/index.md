@@ -34,11 +34,11 @@ The output can be used as matrix for {{< pdobj "mtx_*~" >}}.
 
 The steps are the same in 3D and 2D:
 
-1. Send the loudspeaker directions to the 2nd inlet.
+1. Send the directions of the \(L\) loudspeakers to the 2nd inlet.
    Their convex hull ({{< pdobj mtx_qhull >}}) yields the triplets (3D) or the pairs of neighbouring loudspeakers (2D).
-2. Send the source directions to the 1st inlet. This triggers the output.
+2. Send the directions of the \(N\) sources to the 1st inlet. This triggers the output.
 
-At least 4 loudspeakers are required in 3D, and at least 3 in 2D, including imaginary ones (see below).
+At least \(L=4\) loudspeakers are required in 3D, and at least \(L=3\) in 2D, including imaginary ones (see below).
 
 The help patch shows this in 3D and 2D, with the loudspeakers and sources of the examples below:
 
@@ -46,7 +46,7 @@ The help patch shows this in 3D and 2D, with the loudspeakers and sources of the
 
 ## Example in 3D
 
-Six loudspeakers: front, left, back, right, top, and bottom, with x, y, and z in the rows
+\(L=6\) loudspeakers: front, left, back, right, top, and bottom, with x, y, and z in the rows
 
 $$
 \begin{pmatrix}
@@ -56,7 +56,7 @@ $$
 \end{pmatrix}
 $$
 
-and three sources: front left, front top, and bottom
+and \(N=3\) sources: front left, front top, and bottom
 
 $$
 \begin{pmatrix}
@@ -83,7 +83,7 @@ $$
 
 ## Example in 2D
 
-Four loudspeakers: front, left, back, and right, with x and y in the rows
+\(L=4\) loudspeakers: front, left, back, and right, with x and y in the rows
 
 $$
 \begin{pmatrix}
@@ -92,7 +92,7 @@ $$
 \end{pmatrix}
 $$
 
-and three sources: front left, back left, and right
+and \(N=3\) sources: front left, back left, and right
 
 $$
 \begin{pmatrix}
@@ -116,7 +116,7 @@ For an azimuth angle \(\varphi\), the vector is \((\cos\varphi, \sin\varphi)\).
 
 ## Panning functions on a world map
 
-Each row of the output matrix is the panning function of one loudspeaker: its gain for all the source directions.
+Each of the \(L\) rows of the output matrix is the panning function of one loudspeaker: its gain for all the source directions.
 The subpatch {{< pdobj "pd panning_functions" >}} of the help patch calculates the gains for many directions at once, and a slider selects the loudspeaker to show.
 The layout is {{< pdobj mtx_ambisonics_dome 3 >}}: rings of 12, 8, and 4 loudspeakers at 0°, 30°, and 60° elevation, and one at the top, as in the IEM CUBE.
 A toggle adds an imaginary loudspeaker below.
@@ -139,7 +139,7 @@ The loudspeakers must surround the listener. Typical gaps are the missing loudsp
 or behind a frontal arc (2D). Sources in a gap get no gains at all (all zero) if the loudspeakers around it lie in one plane with the listener or if the listener is outside the convex hull there.
 The triplets or pairs that close such a gap, e.g. the triangles below a hemisphere, are not used.
 Other gaps are bridged by loudspeakers that may be too far apart.
-To avoid this, insert an imaginary loudspeaker into the gap, and leave out its row of the output matrix.
+To avoid this, insert an imaginary loudspeaker into the gap, and leave out its row of the output matrix. Of the \(L\) rows, only those of the \(L_\mathrm{real}\lt L\) real loudspeakers are left.
 
 To find such gaps in 3D, {{< pdobj mtx_hullplot >}} draws the triangles between the loudspeakers. It takes one loudspeaker per row, i.e. the transposed matrix.
 

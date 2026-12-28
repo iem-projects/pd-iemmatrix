@@ -8,7 +8,7 @@
 #X obj 40 88 clip 0 100;
 #X obj 40 112 i;
 #X obj 40 136 t f f, f 34;
-#X obj 40 216 expr cos(2.40681/(\$f1+1.51)), f 30;
+#X obj 40 216 expr cos(137.9/(\$f1+1.51)/57.2958), f 30;
 #X text 50 240 137.9 degrees / (N+1.51);
 #X obj 239 168 expr \$f1*(\$f1+2) \; (\$f1+1)*(\$f1+1), f 28;
 #X obj 239 206 pack f f, f 28;

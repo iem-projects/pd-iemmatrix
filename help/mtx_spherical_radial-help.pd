@@ -1,4 +1,4 @@
-#N canvas 180 25 525 851 10;
+#N canvas 180 60 525 851 10;
 #X declare -lib iemmatrix;
 #N canvas 0 0 450 300 (subpatch) 0;
 #X array j0 100 float 0;
@@ -118,6 +118,8 @@
 #X text 12 44 DESCRIPTION calculate spherical radials of a matrix of coordinates, f 67;
 #X obj 13 150 declare -lib iemmatrix;
 #X restore 421 16 pd META;
+#X text 283 44 1st argument: j \, y \, h = j + iy \, h2 = j - iy \, or the derivatives jd \, yd \, hd \, hd2, f 32;
+#X text 283 83 2nd argument: highest order. Same as [mtx_bessel] with lower case arguments., f 40;
 #X connect 6 0 7 0;
 #X connect 6 1 8 0;
 #X connect 8 0 7 1;

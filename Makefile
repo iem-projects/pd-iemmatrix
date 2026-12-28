@@ -220,9 +220,7 @@ mtx_qhull.class.sources = \
 	src/mtx_qhull/zhull.c \
 	$(empty)
 
-class.sources += \
-	src/mtx_spherical_radial.c
-mtx_spherical_radial.class.sources = \
+mtx_bessel.class.sources = \
 	src/mtx_spherical_harmonics/sph_radial.c \
 	$(empty)
 

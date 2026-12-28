@@ -225,6 +225,12 @@ mtx_bessel.class.sources = \
 	$(empty)
 
 class.sources += \
+	src/mtx_legendre.c
+mtx_legendre.class.sources = \
+	src/mtx_spherical_harmonics/legendre_u.c \
+	$(empty)
+
+class.sources += \
 	src/mtx_spherical_harmonics.c \
 	src/mtx_spherical_harmonics_rotator.c
 mtx_spherical_harmonics.class.sources = \

@@ -37,7 +37,7 @@
 #X text 12 44 DESCRIPTION compute rotation matrix for spherical harmonics;
 #X text 12 105 AUTHOR Thomas Röck;
 #X restore 988 26 pd META;
-#N canvas 100 100 620 370 hammer_map 0;
+#N canvas 100 100 620 370 apian_map 0;
 #X text 20 8 which direction is shown at each pixel of the map?;
 #X obj 20 36 inlet;
 #X obj 20 58 t b b;
@@ -58,7 +58,7 @@
 #X obj 20 212 mtx_:;
 #X obj 180 212 mtx_:;
 #X obj 20 260 mtx_concat col;
-#X obj 20 284 mtx_hammer2sph;
+#X obj 20 284 mtx_apian2sph;
 #X text 130 284 azimuth and zenith;
 #X obj 20 312 outlet;
 #X connect 1 0 2 0;
@@ -82,7 +82,7 @@
 #X connect 18 0 19 1;
 #X connect 19 0 20 0;
 #X connect 20 0 22 0;
-#X restore 424 137 pd hammer_map;
+#X restore 424 137 pd apian_map;
 #N canvas 100 100 383 235 world_map 0;
 #X obj 20 20 inlet;
 #X obj 20 44 t a b;
@@ -124,7 +124,7 @@
 #X connect 5 0 6 0;
 #X restore 540 484 pd color_table;
 #X obj 394 368 mtx_transpose;
-#X text 453 516 world map (Hammer): front in the center \, left on the left. red: + \, blue: - \, grid: 45 x 30 degrees;
+#X text 453 516 world map (Apian II): front in the center \, left on the left. red: + \, blue: - \, grid: 45 x 30 degrees;
 #X text 453 620 Franz Zotter \, Thomas Röck \, 2026;
 #X text 937 186 reset;
 #X text 453 650 see also:;

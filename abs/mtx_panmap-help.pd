@@ -1,7 +1,7 @@
 #N canvas 150 60 780 719 10;
 #X declare -lib iemmatrix;
 #X text 20 12 [mtx_panmap]: map of the sphere to pan one or several sources with the mouse, f 110;
-#X text 20 32 Hammer projection: front in the center \, left on the left \, zenith at the top. Grid: 45 x 30 degrees., f 118;
+#X text 20 32 Apian II projection: front in the center \, left on the left \, zenith at the top. Grid: 45 x 30 degrees., f 118;
 #X text 20 50 Drag anywhere to move the nearest source. Double click beside its number or alt-click: to the front., f 118;
 #X text 20 84 sources: x \, y \, z in the rows;
 #X obj 20 110 loadbang;
@@ -11,7 +11,7 @@
 #X floatatom 201 300 5 0 0 0 - - - 0;
 #X text 376 84 map: a spherical harmonic. Without sources \, it is just a map., f 62;
 #X obj 376 110 loadbang;
-#N canvas 100 100 620 370 hammer_map 0;
+#N canvas 100 100 620 370 apian_map 0;
 #X text 20 8 which direction is shown at each pixel of the map?;
 #X obj 20 36 inlet;
 #X obj 20 58 t b b;
@@ -32,7 +32,7 @@
 #X obj 20 212 mtx_:;
 #X obj 180 212 mtx_:;
 #X obj 20 260 mtx_concat col;
-#X obj 20 284 mtx_hammer2sph;
+#X obj 20 284 mtx_apian2sph;
 #X text 130 284 azimuth and zenith;
 #X obj 20 312 outlet;
 #X connect 1 0 2 0;
@@ -56,7 +56,7 @@
 #X connect 17 0 19 0;
 #X connect 19 0 20 0;
 #X connect 20 0 22 0;
-#X restore 376 132 pd hammer_map;
+#X restore 376 132 pd apian_map;
 #X text 486 132 direction shown at each pixel;
 #X obj 376 154 mtx_spherical_harmonics 3 N3D;
 #X obj 376 176 t b a;
@@ -98,7 +98,7 @@
 #X text 20 628 outlet: 3xS matrix \, only when dragged. The lengths of the vectors are kept., f 100;
 #X text 20 646 argument: width in pixels \, default 361 \, dragging requires Pd 0.56 or later., f 100;
 #X text 20 674 see also:;
-#X obj 90 674 mtx_hammer2sph;
+#X obj 90 674 mtx_apian2sph;
 #X obj 192 674 mtx_cart2sph;
 #X text 280 674 mtx_pandisc \, mtx_image;
 #N canvas 100 100 494 171 META 0;

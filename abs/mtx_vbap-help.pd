@@ -56,7 +56,7 @@
 #X obj 20 94 mtx_transpose;
 #X text 108 96 3xL;
 #X obj 20 116 t b a a;
-#N canvas 100 100 620 370 hammer_map 0;
+#N canvas 100 100 620 370 apian_map 0;
 #X text 20 8 which direction is shown at each pixel of the map?;
 #X obj 20 36 inlet;
 #X obj 20 58 t b b;
@@ -77,7 +77,7 @@
 #X obj 20 212 mtx_:;
 #X obj 180 212 mtx_:;
 #X obj 20 260 mtx_concat col;
-#X obj 20 284 mtx_hammer2sph;
+#X obj 20 284 mtx_apian2sph;
 #X text 130 284 azimuth and zenith;
 #X obj 20 312 outlet;
 #X connect 1 0 2 0;
@@ -101,7 +101,7 @@
 #X connect 18 0 19 1;
 #X connect 19 0 20 0;
 #X connect 20 0 22 0;
-#X restore 20 140 pd hammer_map;
+#X restore 20 140 pd apian_map;
 #X obj 20 160 t b a;
 #X msg 20 180 1 16471;
 #X obj 20 200 mtx_ones;
@@ -142,7 +142,7 @@
 #X connect 5 0 6 0;
 #X restore 434 455 pd color_table;
 #X obj 20 520 mtx_panmap;
-#X text 20 708 world map (Hammer) \, front in the center \, left on the left. black: grid 45 x 30 degrees \, blue: edges of the convex hull;
+#X text 20 708 world map (Apian II) \, front in the center \, left on the left. black: grid 45 x 30 degrees \, blue: edges of the convex hull;
 #N canvas 100 100 800 1180 hull_lines 0;
 #X text 20 8 edges of the convex hull (great circles) on the map \, updated with the loudspeakers;
 #X obj 20 34 inlet;
@@ -191,8 +191,8 @@
 #X obj 20 640 / 13;
 #X obj 20 670 expr $f2+$f1*($f5-$f2) \; $f3+$f1*($f6-$f3)+0.0001*($f3+$f6) \; $f4+$f1*($f7-$f4);
 #X obj 20 722 expr $f1/max(0.000001 \, sqrt($f1*$f1+$f2*$f2+$f3*$f3)) \; $f2/max(0.000001 \, sqrt($f1*$f1+$f2*$f2+$f3*$f3)) \; $f3/max(0.000001 \, sqrt($f1*$f1+$f2*$f2+$f3*$f3));
-#X obj 20 790 expr 180*(1-if($f2<0 \, -1 \, 1)*sqrt(max(0 \, sqrt($f1*$f1+$f2*$f2)*(sqrt($f1*$f1+$f2*$f2)-$f1)/2))/sqrt(1+sqrt(max(0 \, sqrt($f1*$f1+$f2*$f2)*(sqrt($f1*$f1+$f2*$f2)+$f1)/2)))) \; 90*(1-$f3/sqrt(1+sqrt(max(0 \, sqrt($f1*$f1+$f2*$f2)*(sqrt($f1*$f1+$f2*$f2)+$f1)/2))));
-#X text 480 790 Hammer projection;
+#X obj 20 790 expr 180-57.2958*atan2(\$f2 \, \$f1)*sqrt(max(0 \, 1-pow(1-0.63662*acos(max(-1 \, min(1 \, \$f3))) \, 2))) \; 57.2958*acos(max(-1 \, min(1 \, \$f3))), f 72;
+#X text 480 790 Apian II projection;
 #X obj 20 870 pack f f;
 #X obj 20 894 t l l;
 #X obj 20 934 unpack f f;
@@ -352,7 +352,7 @@
 #X text 432 189 adjust slider range;
 #X text 282 285 scroll through loudspeaker 1 ... L;
 #X text 189 396 zero the outside-map samples;
-#X text 203 143 16k pixel samples of the Hammer world map;
+#X text 203 143 16k pixel samples of the Apian world map;
 #X text 176 30 layout (by number of rings below zenith);
 #X text 101 221 radius 1 \, azimuth and zenith of each map pixel, f 26;
 #X connect 0 0 2 0;

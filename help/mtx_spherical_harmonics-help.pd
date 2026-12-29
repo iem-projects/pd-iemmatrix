@@ -49,7 +49,7 @@
 #X text 620 220 3;
 #X text 641 220 4;
 #X obj 471 236 loadbang;
-#N canvas 100 100 620 370 hammer_map 0;
+#N canvas 100 100 620 370 apian_map 0;
 #X text 20 8 which direction is shown at each pixel of the map?;
 #X obj 20 36 inlet;
 #X obj 20 58 t b b;
@@ -70,7 +70,7 @@
 #X obj 20 212 mtx_:;
 #X obj 180 212 mtx_:;
 #X obj 20 260 mtx_concat col;
-#X obj 20 284 mtx_hammer2sph;
+#X obj 20 284 mtx_apian2sph;
 #X text 130 284 azimuth and zenith;
 #X obj 20 312 outlet;
 #X connect 1 0 2 0;
@@ -94,7 +94,7 @@
 #X connect 18 0 19 1;
 #X connect 19 0 20 0;
 #X connect 20 0 22 0;
-#X restore 471 258 pd hammer_map;
+#X restore 471 258 pd apian_map;
 #X obj 471 280 mtx_spherical_harmonics 7 SN3D;
 #X obj 56 227 hsl 256 15 1 64 0 1 empty empty empty -2 -8 0 10 #fcfcfc #000000 #000000 12100 1;
 #X obj 53 246 i;
@@ -315,7 +315,7 @@
 #X text 780 516 [mtx_image];
 #X text 321 237 q=1 ... 64 (n=0 ... 7);
 #X text 320 222 scroll the harmonics;
-#X text 23 519 world map (Hammer) \, front in the center \, left on the left. grid: 45 x 30 degrees.;
+#X text 23 519 world map (Apian II) \, front in the center \, left on the left. grid: 45 x 30 degrees.;
 #X text 714 307 red: + \, blue: -;
 #X connect 27 0 28 0;
 #X connect 28 0 69 0;

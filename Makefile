@@ -120,8 +120,10 @@ common.sources = \
 class.sources = \
 	src/matrix.c \
 	src/mtx_abs.c \
+	src/mtx_acos.c \
 	src/mtx_add.c \
 	src/mtx_and.c \
+	src/mtx_asin.c \
 	src/mtx_atan.c \
 	src/mtx_atan2.c \
 	src/mtx_bessel.c \
@@ -310,7 +312,7 @@ include $(PDLIBBUILDER_DIR)/Makefile.pdlibbuilder
 
 src/iemmatrix.c: iemmatrix_sources.h VERSION.txt iemmatrix-meta.pd
 
-iemmatrix_sources.h:
+iemmatrix_sources.h: Makefile
 	$(SHELL) src/makesource.sh $(sort $(class.sources)) >$@
 
 %: %.in

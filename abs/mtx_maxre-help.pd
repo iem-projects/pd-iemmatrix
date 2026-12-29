@@ -15,11 +15,11 @@
 #X obj 20 176 loadbang;
 #X msg 20 200 matrix 6 4 0 0 0 1 90 0 0 1 180 0 0 1 -90 0 0 1 0 90 0 1 0 -90 0 1, f 72;
 #X obj 20 226 mtx_allrad 1;
-#X obj 20 250 mtx_.*, f 14;
+#X obj 20 250 mtx_.*;
 #X obj 20 274 mtx_print;
 #X obj 105 226 mtx_maxre 1;
 #X text 200 226 the same order as the decoder \, outputs the weights on load;
-#X text 20 316 inlet: order N (0 ... 100) or bang, f 60;
+#X text 20 316 inlet: order N or bang, f 60;
 #X text 20 334 outlet: 1 x (N+1)^2 matrix, f 60;
 #X text 20 352 argument: order N \, its weights are output on load, f 60;
 #X text 20 384 see also:;

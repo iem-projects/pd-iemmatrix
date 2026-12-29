@@ -17,6 +17,8 @@ inlets:
     description: the values \(x\)
   - type: bang
     description: output the last result again
+  - type: nmax <float>
+    description: set the maximum order \(N\), used with the next values \(x\)
 outlets:
   1st:
   - type: matrix

@@ -11,6 +11,8 @@ inlets:
   1st:
   - type: matrix
     description: \(2\times L\) matrix with azimuth angles (row 1) and  zenith angles (row 2) in radians for all \(L\) directions to evaluate
+  - type: nmax <float>
+    description: set the maximum order \(N\), used with the next input matrix
 outlets:
   1st:
   - type: matrix

@@ -169,6 +169,18 @@ static void *newMTXBessel(t_symbol *s, int argc, t_atom *argv)
   return ((void *)x);
 }
 
+/* set the maximum order, used with the next input matrix */
+static void mTXBesselNmax(MTXBessel *x, t_floatarg f)
+{
+  size_t nmax = (f < 0) ? 0 : (size_t)f;
+
+  if (nmax == x->nmax)
+    return;
+  deleteMTXBesseldata(x);
+  x->nmax = nmax;
+  x->l    = 0;
+}
+
 static void mTXBesselBang(MTXBessel *x)
 {
   if (x->list_g_im != 0) {
@@ -244,6 +256,8 @@ void mtx_bessel_setup(void)
   class_addbang(mtx_bessel_class, (t_method)mTXBesselBang);
   class_addmethod(mtx_bessel_class, (t_method)mTXBesselMatrix, gensym("matrix"),
                   A_GIMME, 0);
+  class_addmethod(mtx_bessel_class, (t_method)mTXBesselNmax, gensym("nmax"),
+                  A_FLOAT, 0);
 }
 
 void iemtx_bessel_setup(void) { mtx_bessel_setup(); }

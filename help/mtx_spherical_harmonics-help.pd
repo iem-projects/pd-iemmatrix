@@ -3,7 +3,7 @@
 #N struct \$0-element float x float y float v float c;
 #N struct hammer-grid-sh float x float y;
 #X text 241 88 2xL input matrix: one column per direction \, azimuth in row 1 and zenith in row 2 \, in radians.;
-#X text 242 59 [mtx_spherical_harmonics] requires a numerical creation argument <nmax> specifying the maximum order 0<=n<=nmax.;
+#X text 242 59 The numerical creation argument <nmax> specifies the maximum order 0<=n<=nmax. The message nmax changes it.;
 #N canvas 429 253 494 171 META 0;
 #X text 12 85 OUTLET_0 matrix;
 #X text 12 125 HELP_PATCH_AUTHORS IOhannes m zmölnig;

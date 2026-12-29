@@ -47,6 +47,20 @@ static void deleteMTXLegendre(MTXLegendre *x)
   free(x->list_p);
 }
 
+/* set the maximum order, used with the next values x */
+static void mTXLegendreNmax(MTXLegendre *x, t_floatarg f)
+{
+  size_t nmax = (f < 0) ? 0 : (size_t)f;
+
+  if (nmax == x->nmax)
+    return;
+  deleteMTXLegendre(x);
+  x->nmax   = nmax;
+  x->l      = 0;
+  x->list_p = 0;
+  x->p      = (double *)calloc(x->nmax + 1, sizeof(double));
+}
+
 static void mTXLegendreBang(MTXLegendre *x)
 {
   if (x->list_p != 0) {
@@ -113,6 +127,8 @@ void mtx_legendre_setup(void)
   class_addlist(mtx_legendre_class, (t_method)mTXLegendreList);
   class_addmethod(mtx_legendre_class, (t_method)mTXLegendreMatrix,
                   gensym("matrix"), A_GIMME, 0);
+  class_addmethod(mtx_legendre_class, (t_method)mTXLegendreNmax,
+                  gensym("nmax"), A_FLOAT, 0);
 }
 
 void iemtx_legendre_setup(void) { mtx_legendre_setup(); }

@@ -2,7 +2,7 @@
 #X declare -lib iemmatrix;
 #X text 620 234 for m>=0;
 #X text 619 250 for m< 0;
-#X text 288 118 [mtx_circular_harmonics] requires a numerical creation argument <nmax> specifying the maximum order 0<=n<=nmax.;
+#X text 288 118 The numerical creation argument <nmax> specifies the maximum order 0<=n<=nmax. The message nmax changes it.;
 #X text 74 54 [mtx_circular_harmonics] circular harmonics evaluated at a set of points given in phi coordinates.;
 #X text 284 160 for an L points 1xL input matrix \, [mtx_circular_harmonics] evaluates the (2*nmax+1) circular harmonics at L points and delivers an Lx(2*nmax+1) output matrix.;
 #X text 167 235 PHI_m(phi) = sqrt((2-delta_m) / (2*pi)) * cos(m*phi);

@@ -112,6 +112,18 @@ static void *newMTXSh(t_symbol *s, int argc, t_atom *argv)
   return ((void *)x);
 }
 
+/* set the maximum order, used with the next input matrix */
+static void mTXShNmax(MTXSh *x, t_floatarg f)
+{
+  size_t nmax = (f < 0) ? 0 : (size_t)f;
+
+  if (nmax == x->nmax)
+    return;
+  deleteMTXShdata(x);
+  x->nmax = nmax;
+  x->l    = 0;
+}
+
 static void mTXShBang(MTXSh *x)
 {
   if (x->list_sh != 0) {
@@ -258,6 +270,18 @@ static void *newMTXCh(t_symbol *s, int argc, t_atom *argv)
   return ((void *)x);
 }
 
+/* set the maximum order, used with the next input matrix */
+static void mTXChNmax(MTXCh *x, t_floatarg f)
+{
+  size_t nmax = (f < 0) ? 0 : (size_t)f;
+
+  if (nmax == x->nmax)
+    return;
+  deleteMTXChdata(x);
+  x->nmax = nmax;
+  x->l    = 0;
+}
+
 static void mTXChBang(MTXCh *x)
 {
   if (x->list_ch != 0) {
@@ -326,6 +350,8 @@ void mtx_spherical_harmonics_setup(void)
   class_addmethod(mtx_spherical_harmonics_class, (t_method)mTXShMatrix,
                   gensym("matrix"), A_GIMME, 0);
   class_addlist(mtx_spherical_harmonics_class, (t_method)mTXShList);
+  class_addmethod(mtx_spherical_harmonics_class, (t_method)mTXShNmax,
+                  gensym("nmax"), A_FLOAT, 0);
 }
 
 void mtx_circular_harmonics_setup(void)
@@ -337,6 +363,8 @@ void mtx_circular_harmonics_setup(void)
   class_addlist(mtx_circular_harmonics_class, (t_method)mTXChList);
   class_addmethod(mtx_circular_harmonics_class, (t_method)mTXChMatrix,
                   gensym("matrix"), A_GIMME, 0);
+  class_addmethod(mtx_circular_harmonics_class, (t_method)mTXChNmax,
+                  gensym("nmax"), A_FLOAT, 0);
 }
 
 void iemtx_spherical_harmonics_setup(void)

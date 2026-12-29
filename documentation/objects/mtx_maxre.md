@@ -8,10 +8,11 @@ see_also:
 - mtx_allrad
 - mtx_legendre
 - mtx_spherical_harmonics
+- mtx_vbap_kernel
 inlets:
   1st:
   - type: float
-    description: Ambisonic order \(N\), from 0 to 100
+    description: Ambisonic order \(N\)
   - type: bang
     description: output the weights again
 outlets:

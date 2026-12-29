@@ -112,7 +112,7 @@
 #X obj 428 53 mtx_bessel J;
 #X obj 428 73 mtx_bessel H;
 #X obj 428 93 mtx_bessel Y;
-#X text 563 34 1st argument: J \, Y \, H = J + iY \, H2 = J - iY \, or the derivatives Jd \, Yd \, Hd \, Hd2 (cylindrical). Lower case: spherical \, e.g. j \, h2. 2nd argument: highest order, f 44;
+#X text 563 34 1st argument: J \, Y \, H = J + iY \, H2 = J - iY \, or the derivatives Jd \, Yd \, Hd \, Hd2 (cylindrical). Lower case: spherical \, e.g. j \, h2. 2nd argument: highest order \, the message nmax changes it, f 44;
 #N canvas 0 0 450 300 (subpatch) 0;
 #X array j0 100 float 0;
 #A color 0;

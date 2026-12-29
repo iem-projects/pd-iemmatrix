@@ -40,7 +40,7 @@ The steps are the same in 3D and 2D:
 
 At least \(L=4\) loudspeakers are required in 3D, and at least \(L=3\) in 2D, including imaginary ones (see below).
 
-The help patch shows this in 3D and 2D, with the loudspeakers and sources of the examples below:
+The help patch shows this in 3D and 2D, with the loudspeakers and sources of the examples below. In 3D, the sources can be moved with the mouse on {{< pdobj mtx_pandisc >}}:
 
 ![help patch of mtx_vbap with an example in 3D and one in 2D](mtx_vbap-help.pd.svg)
 
@@ -56,13 +56,13 @@ $$
 \end{pmatrix}
 $$
 
-and \(N=3\) sources: front left, front top, and bottom
+and \(N=2\) sources: front left, and bottom right
 
 $$
 \begin{pmatrix}
-1 & 1 & 0 \cr
-1 & 0 & 0 \cr
-0 & 1 & -1
+1 & 0 \cr
+1 & -1 \cr
+0 & -1
 \end{pmatrix}
 $$
 
@@ -70,12 +70,12 @@ yield the gains
 
 $$
 \begin{pmatrix}
-0.707 & 0.707 & 0 \cr
-0.707 & 0 & 0 \cr
-0 & 0 & 0 \cr
-0 & 0 & 0 \cr
-0 & 0.707 & 0 \cr
-0 & 0 & 1
+0.707 & 0 \cr
+0.707 & 0 \cr
+0 & 0 \cr
+0 & 0.707 \cr
+0 & 0 \cr
+0 & 0.707
 \end{pmatrix}
 $$
 

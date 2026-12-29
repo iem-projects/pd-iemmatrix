@@ -62,7 +62,11 @@ The radius only affects the hull and not the gains. For example, this list for t
 -70 15 1 1;
 ```
 
-The help patch contains a text that can be edited with one loudspeaker per line, and it shows the hull and the panning function of each loudspeaker. A source can be moved with the mouse on {{< pdobj mtx_pandisc >}} to see its loudspeaker gains. The example is the upper half of the octahedron from the help patch of {{< pdobj mtx_vbap >}}.
+The help patch contains a text that can be edited with one loudspeaker per line, and it shows the hull. A source can be moved with the mouse on {{< pdobj mtx_pandisc >}} to see its loudspeaker gains. The example is the upper half of the octahedron from the help patch of {{< pdobj mtx_vbap >}}:
+
+![help patch of mtx_allrad with an editable list of loudspeakers, their convex hull, and a source to be moved with the mouse](mtx_allrad-help.pd.svg)
+
+The subpatch `allrad_panning_fcn` shows the panning function of each loudspeaker on a world map, for the basic decoder and the layouts from {{< pdobj mtx_ambisonics_dome >}}, e.g. the IEM CUBE. The help patch of {{< pdobj mtx_vbap >}} shows the same for VBAP.
 
 ## Reference
 

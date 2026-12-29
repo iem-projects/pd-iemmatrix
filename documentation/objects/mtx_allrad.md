@@ -6,7 +6,9 @@ categories:
 pdcategory: Immersive Audio
 see_also:
 - mtx_vbap
+- mtx_pandisc
 - mtx_maxre
+- mtx_sn3d2n3d
 - mtx_fibonacci_points
 - mtx_spherical_harmonics
 - mtx_qhull
@@ -33,7 +35,7 @@ draft: false
 ---
 
 The decoder plays the Ambisonic signals on 2000 virtual loudspeakers, evenly spaced by {{< pdobj mtx_fibonacci_points >}}, and {{< pdobj mtx_vbap >}} pans each of them to the real loudspeakers.
-It expects spherical harmonics as from {{< pdobj mtx_spherical_harmonics >}} with the argument `N3D`. It is a basic decoder: max-\(\boldsymbol r_\mathrm{E}\) weights from {{< pdobj mtx_maxre >}} need to be applied to the Ambisonic signals or to the columns of the decoder.
+It expects spherical harmonics as from {{< pdobj mtx_spherical_harmonics >}} with the argument `N3D`. It is a basic decoder: max-\(\boldsymbol r_\mathrm{E}\) weights from {{< pdobj mtx_maxre >}} need to be applied to the Ambisonic signals or to the columns of the decoder. For SN3D signals (AmbiX), the columns also need the weights from {{< pdobj mtx_sn3d2n3d >}}.
 
 ## Imaginary loudspeakers
 
@@ -60,7 +62,7 @@ The radius only affects the hull and not the gains. For example, this list for t
 -70 15 1 1;
 ```
 
-The help patch contains a text that can be edited with one loudspeaker per line, and it shows the hull and the panning function of each loudspeaker. The layouts IEM CUBE and 5.1.4 can be loaded into it.
+The help patch contains a text that can be edited with one loudspeaker per line, and it shows the hull and the panning function of each loudspeaker. A source can be moved with the mouse on {{< pdobj mtx_pandisc >}} to see its loudspeaker gains. The example is the upper half of the octahedron from the help patch of {{< pdobj mtx_vbap >}}.
 
 ## Reference
 

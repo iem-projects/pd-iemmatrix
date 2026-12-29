@@ -381,7 +381,7 @@
 #X restore 120 46 pd dot;
 #X obj 101 101 mtx_image 361 181;
 #N canvas 500 100 500 300 \$0-map 0;
-#X scalar mtx_panmap-view 0 0 1008 1 \; 0 -3.09086e-08 1 0.0166205 0.0552486 \; 0.541196 -3.34552e-08 2 0.0166205 0.0552486 \; 0.707107 0.707107 3 0.0166205 0.0552486 \; \;;
+#X scalar mtx_panmap-view 0 0 0 0 \; 0 0 0 0 0 \; \;;
 #X coords 1 1 -1 -1 361 181 2 100 100;
 #X restore 101 101 pd \$0-map;
 #N canvas 100 100 640 460 resize 0;

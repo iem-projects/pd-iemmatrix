@@ -6,6 +6,7 @@ categories:
 pdcategory: Immersive Audio
 see_also:
 - mtx_spherical_harmonics
+- mtx_panmap
 arguments:
 - type: float
   description: order \(n\) of the spherical harmonics
@@ -28,6 +29,7 @@ The matrix \(R\) rotates **columns** of spherical-harmonic coefficients, \(R\,c\
 Directions encoded by {{< pdobj mtx_spherical_harmonics >}} are rows, and they need the transposed matrix: \(c^\mathrm{T}R^\mathrm{T}\).
 
 The help patch rotates three directions (x, y, and z axis) that are encoded in spherical harmonics of the order \(n=7\),
-and shows the result on a world map (Hammer projection, front in the center, left on the left), here before the rotation:
+and shows the result on a world map (Hammer projection, front in the center, left on the left), here before the rotation.
+The numbered dots of {{< pdobj mtx_panmap >}} are the rotated axes. Dragging one of them with the mouse controls the rotation, and the angles are updated accordingly:
 
 ![help patch of mtx_spherical_harmonics_rotator with a world map of the three encoded directions](mtx_spherical_harmonics_rotator-help.pd.svg)

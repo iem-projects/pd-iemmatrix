@@ -7,8 +7,8 @@ pdcategory: Immersive Audio
 see_also:
 - mtx_pandisc
 - mtx_image
-- mtx_sph2hammer
-- mtx_hammer2sph
+- mtx_sph2apian
+- mtx_apian2sph
 - mtx_spherical_harmonics
 - mtx_vbap
 inlets:
@@ -34,11 +34,11 @@ draft: false
 ---
 
 {{< pdobj mtx_panmap >}} shows the directions of one or several sources on a map of the sphere and moves them with the mouse (requires Pd 0.56 or later).
-The map is a Hammer projection with the front in the center, left on the left, and the zenith at the top. The grid lines are 45° apart in azimuth and 30° in zenith.
+The map is an Apian II projection with the front in the center, left on the left, and the zenith at the top. The grid lines are 45° apart in azimuth and 30° in zenith.
 
 ![help patch of mtx_panmap with three numbered sources and a spherical harmonic as map](mtx_panmap-help.pd.svg)
 
-Drag anywhere on the map to move the nearest source. When dragged outside, it stays at the edge, which is the direction to the back.
+Drag anywhere on the map to move the nearest source. When dragged beyond the left or right edge, which is the direction to the back, it goes on at the same height from the opposite edge. When dragged beyond the zenith or nadir, it returns on the opposite side of the sphere. Dragging back leads to the same directions again.
 A double click or alt-click moves the source to the front; on the number of a dot, only the alt-click works.
 If sources lie on top of each other, choose one by its number at the second inlet.
 
@@ -47,5 +47,5 @@ There are no dots until the first matrix arrives, and `[mtx_panmap]` can be used
 
 ## Map
 
-The third inlet passes its messages to {{< pdobj mtx_image >}} below the grid. The matrix must contain the values of the pixels in the Hammer projection:
-{{< pdobj mtx_hammer2sph >}} provides the direction of each pixel, for which the values can be calculated, e.g. with {{< pdobj mtx_spherical_harmonics >}} or {{< pdobj mtx_vbap >}}. The subpatch `hammer_map` in the help patch shows how.
+The third inlet passes its messages to {{< pdobj mtx_image >}} below the grid. The matrix must contain the values of the pixels in the Apian II projection:
+{{< pdobj mtx_apian2sph >}} provides the direction of each pixel, for which the values can be calculated, e.g. with {{< pdobj mtx_spherical_harmonics >}} or {{< pdobj mtx_vbap >}}. The subpatch `apian_map` in the help patch shows how.

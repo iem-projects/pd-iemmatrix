@@ -112,8 +112,8 @@
 #X obj 20 640 / 13;
 #X obj 20 670 expr $f2+$f1*($f5-$f2) \; $f3+$f1*($f6-$f3)+0.0001*($f3+$f6) \; $f4+$f1*($f7-$f4);
 #X obj 20 722 expr $f1/max(0.000001 \, sqrt($f1*$f1+$f2*$f2+$f3*$f3)) \; $f2/max(0.000001 \, sqrt($f1*$f1+$f2*$f2+$f3*$f3)) \; $f3/max(0.000001 \, sqrt($f1*$f1+$f2*$f2+$f3*$f3));
-#X obj 20 790 expr 180*(1-if($f2<0 \, -1 \, 1)*sqrt(max(0 \, sqrt($f1*$f1+$f2*$f2)*(sqrt($f1*$f1+$f2*$f2)-$f1)/2))/sqrt(1+sqrt(max(0 \, sqrt($f1*$f1+$f2*$f2)*(sqrt($f1*$f1+$f2*$f2)+$f1)/2)))) \; 90*(1-$f3/sqrt(1+sqrt(max(0 \, sqrt($f1*$f1+$f2*$f2)*(sqrt($f1*$f1+$f2*$f2)+$f1)/2))));
-#X text 480 790 Hammer projection;
+#X obj 20 790 expr 180-57.2958*atan2(\$f2 \, \$f1)*sqrt(max(0 \, 1-pow(1-0.63662*acos(max(-1 \, min(1 \, \$f3))) \, 2))) \; 57.2958*acos(max(-1 \, min(1 \, \$f3))), f 72;
+#X text 480 790 Apian II projection;
 #X obj 20 870 pack f f;
 #X obj 20 894 t l l;
 #X obj 20 934 unpack f f;
@@ -219,7 +219,7 @@
 #X connect 62 0 17 0;
 #X restore 130 188 pd hull_lines;
 #X obj 370 30 loadbang;
-#N canvas 100 100 620 370 hammer_map 0;
+#N canvas 100 100 620 370 apian_map 0;
 #X text 20 8 which direction is shown at each pixel of the map?;
 #X obj 20 36 inlet;
 #X obj 20 58 t b b;
@@ -240,7 +240,7 @@
 #X obj 20 212 mtx_:;
 #X obj 180 212 mtx_:;
 #X obj 20 260 mtx_concat col;
-#X obj 20 284 mtx_hammer2sph;
+#X obj 20 284 mtx_apian2sph;
 #X text 130 284 azimuth and zenith;
 #X obj 20 312 outlet;
 #X connect 1 0 2 0;
@@ -264,7 +264,7 @@
 #X connect 18 0 19 1;
 #X connect 19 0 20 0;
 #X connect 20 0 22 0;
-#X restore 392 74 pd hammer_map;
+#X restore 392 74 pd apian_map;
 #X obj 392 98 mtx_spherical_harmonics 5 N3D;
 #X obj 392 202 mtx_transpose;
 #X text 484 202 same order as mtx_allrad;
@@ -304,7 +304,7 @@
 #X connect 3 1 5 0;
 #X connect 5 0 6 0;
 #X restore 434 520 pd color_table;
-#X text 20 780 world map (Hammer) \, front in the center \, left on the left. black: grid 45 x 30 degrees \, blue: edges of the convex hull, f 90;
+#X text 20 780 world map (Apian II) \, front in the center \, left on the left. black: grid 45 x 30 degrees \, blue: edges of the convex hull, f 90;
 #X scalar allrad-hull 21 591 \; 0 0 0 0 \; \;;
 #X text 18 575 unused pan inlet of [mtx_panmap];
 #X text 315 565 map inlet;
@@ -314,7 +314,7 @@
 #X text 224 194 edges of the convex hull;
 #X text 224 182 draw blue;
 #X text 133 300 adjust slider range;
-#X text 440 30 16k pixel samples of the Hammer world map;
+#X text 440 30 16k pixel samples of the Apian world map;
 #X obj 370 52 t b b;
 #X msg 20 30 1;
 #X msg 50 30 2;

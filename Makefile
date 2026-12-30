@@ -203,6 +203,7 @@ class.sources = \
 	src/mtx_slice.c \
 	src/mtx_sndfileread.c \
 	src/mtx_sort.c \
+	src/mtx_sph2map.c \
 	src/mtx_sqrt.c \
 	src/mtx_sub.c \
 	src/mtx_sum.c \

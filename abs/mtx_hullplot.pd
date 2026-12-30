@@ -267,7 +267,7 @@
 #X obj 350 308 list split 3;
 #X obj 250 328 list split 3;
 #X obj 510 100 mtx_*;
-#X obj 510 125 mtx_* 1.1;
+#X obj 510 125 mtx_* 1.07;
 #X obj 510 150 mtx_transpose;
 #X obj 510 172 mtx_slice 1 2 end 3;
 #X obj 510 218 mtx_resize 180 2;

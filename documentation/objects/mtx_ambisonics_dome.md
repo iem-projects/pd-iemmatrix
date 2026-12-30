@@ -38,7 +38,7 @@ a loudspeaker at the zenith and \(K\) rings of 4, 8, 12... loudspeakers, at equa
 | 4 | 1+4+8+12+16 = 41 | 90, 67.5, 45, 22.5, 0 |
 | 5 | 1+4+8+12+16+20 = 61 | 90, 72, 54, 36, 18, 0 |
 
-Neighboring rings are staggered in azimuth as much as possible: the rings of 4, 12, and 20 have a loudspeaker in front, and the rings of 8 and 16 are shifted by half a step.
+The horizontal ring always has a loudspeaker in front, at 0 degrees azimuth. Above it, the rings of 4 and 12 also have a loudspeaker in front, and the rings of 8 and 16 are shifted by half a step.
 
 \(K=3\) is the present arrangement of the IEM CUBE (*Computerunterstützte Beschallungseinheit*) in Graz, with 25 loudspeakers (nominal angles).
 

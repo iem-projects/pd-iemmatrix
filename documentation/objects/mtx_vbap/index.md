@@ -125,7 +125,7 @@ The map shows loudspeaker 1, in front on the horizon, from white (gain 0) to red
 
 ![world map with the gain of one loudspeaker, which decreases to zero towards the neighbouring loudspeakers, and the edges of the convex hull](panning_function.svg)
 
-The front is in the center, and left is on the left (Apian II projection). The black grid lines are 45° apart in azimuth and 30° in elevation.
+The front is in the center, and left is on the left (Hammer projection). The black grid lines are 45° apart in azimuth and 30° in elevation.
 The blue lines are the edges of the convex hull, which divide the sphere into the loudspeaker triplets:
 
 - At the direction of the loudspeaker, its gain is 1, and all others are 0.

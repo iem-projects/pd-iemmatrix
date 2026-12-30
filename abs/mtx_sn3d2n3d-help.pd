@@ -1,7 +1,7 @@
 #N canvas 533 69 680 430 10;
 #X declare -lib iemmatrix;
-#X text 20 12 [mtx_sn3d2n3d]: weights to use SN3D signals (AmbiX) with an N3D decoder, f 100;
-#X text 20 30 One weight sqrt((2n+1)/(4 pi)) per spherical harmonic \, equal for all harmonics of the same order n., f 106;
+#X text 20 12 [mtx_sn3d2n3d]: weights to use SN3D signals (AmbiX) with an N3D decoder (N3D4PI in mtx_spherical_harmonics), f 120;
+#X text 20 30 One weight sqrt(2n+1) per spherical harmonic \, equal for all harmonics of the same order n., f 106;
 #X msg 20 64 0;
 #X msg 48 64 1;
 #X msg 76 64 2;

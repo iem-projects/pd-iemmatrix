@@ -45,12 +45,12 @@
 #X text 20 560 inlet: Lx4 matrix \, one row per loudspeaker, f 80;
 #X text 20 578 1st outlet: decoder \, one row per real loudspeaker \, one column per harmonic (N3D \, ACN), f 95;
 #X text 20 596 2nd and 3rd outlet: points and triangles for mtx_hullplot, f 80;
-#X text 20 614 argument: order N. The decoder is basic and for N3D. Weights: [mtx_maxre] for max-rE \, [mtx_sn3d2n3d] for SN3D signals., f 122;
+#X text 20 614 argument: order N. The decoder is basic and for N3D (mtx_spherical_harmonics using N3D4PI). Weights: [mtx_maxre] for max-rE \, [mtx_sn3d2n3d] for SN3D signals., f 122;
 #X text 20 642 see also:;
 #X obj 90 642 mtx_vbap;
 #X obj 160 642 mtx_qhull;
 #X obj 236 642 mtx_fibonacci_points 20;
-#X obj 400 642 mtx_spherical_harmonics 1 N3D;
+#X obj 400 642 mtx_spherical_harmonics 1 N3D4PI;
 #N canvas 100 100 494 171 META 0;
 #X text 12 5 KEYWORDS control matrix;
 #X text 12 25 LICENSE GPL-2+;
@@ -134,7 +134,7 @@
 #X connect 18 1 19 0;
 #X connect 19 0 20 0;
 #X restore 397 74 pd world_map;
-#X obj 397 98 mtx_spherical_harmonics 5 N3D;
+#X obj 397 98 mtx_spherical_harmonics 5 N3D4PI;
 #X obj 397 202 mtx_transpose;
 #X text 489 202 same order as mtx_allrad;
 #X obj 20 224 mtx_*;

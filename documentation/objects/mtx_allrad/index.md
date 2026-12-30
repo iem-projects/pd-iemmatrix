@@ -35,7 +35,7 @@ draft: false
 ---
 
 The decoder plays the Ambisonic signals on 2000 virtual loudspeakers, evenly spaced by {{< pdobj mtx_fibonacci_points >}}, and {{< pdobj mtx_vbap >}} pans each of them to the real loudspeakers.
-It expects spherical harmonics as from {{< pdobj mtx_spherical_harmonics >}} with the argument `N3D`. It is a basic decoder: max-\(\boldsymbol r_\mathrm{E}\) weights from {{< pdobj mtx_maxre >}} need to be applied to the Ambisonic signals or to the columns of the decoder. For SN3D signals (AmbiX), the columns also need the weights from {{< pdobj mtx_sn3d2n3d >}}.
+It expects N3D signals ({{< pdobj mtx_spherical_harmonics >}} using `N3D4PI`). It is a basic decoder: max-\(\boldsymbol r_\mathrm{E}\) weights from {{< pdobj mtx_maxre >}} need to be applied to the Ambisonic signals or to the columns of the decoder. For SN3D signals (AmbiX), the columns also need the weights from {{< pdobj mtx_sn3d2n3d >}}.
 
 ## Imaginary loudspeakers
 

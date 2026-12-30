@@ -26,10 +26,10 @@ draft: false
 
 All \(2n+1\) spherical harmonics of the order \(n\) get the same weight
 
-$$\sqrt{\frac{2n+1}{4\pi}}.$$
+$$\sqrt{2n+1}.$$
 
-It converts the normalization `SN3D`, which is used in the AmbiX format, to the default `N3D` of {{< pdobj mtx_spherical_harmonics >}}.
+It converts the normalization `SN3D`, which is used in the AmbiX format, to N3D, i.e. {{< pdobj mtx_spherical_harmonics >}} with the argument `N3D4PI`.
 
 To use SN3D signals with a decoder for N3D, e.g. from {{< pdobj mtx_allrad >}}, connect the decoder to the left inlet of `[mtx_.*]` and the weights to the right one: each column of the decoder is multiplied by its weight.
 
-In iemmatrix, `N3D` is orthonormal and contains the factor \(1/\sqrt{4\pi}\). Without this factor, the normalization is called `N3D4PI`.
+With the argument `N3D` (default), {{< pdobj mtx_spherical_harmonics >}} is orthonormal instead: its harmonics contain an additional factor \(1/\sqrt{4\pi}\), which only scales the overall level.

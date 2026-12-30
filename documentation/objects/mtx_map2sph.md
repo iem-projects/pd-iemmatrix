@@ -9,8 +9,8 @@ see_also:
 - mtx_sph2cart
 arguments:
 - type: symbol
-  description: "map: mercator, apian, mollweide, hammer, or winkel"
-  default: apian
+  description: "map: mercator, mollweide, hammer, or winkel"
+  default: hammer
 inlets:
   1st:
   - type: matrix

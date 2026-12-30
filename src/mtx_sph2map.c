@@ -66,31 +66,6 @@ static void mercator2sph(const double *x, const double *y, double *azi,
   }
 }
 
-/* Apian II: ellipse, y is linear in the zenith angle */
-static void sph2apian(const double *azi, const double *zen, double *x,
-                      double *y, unsigned int sz)
-{
-  unsigned int n;
-
-  for (n = 0; n < sz; n++) {
-    y[n] = clip(1 - 2 * zen[n] / PI, 1);
-    x[n] = wrap(azi[n]) / PI * sqrt(1 - y[n] * y[n]);
-  }
-}
-
-static void apian2sph(const double *x, const double *y, double *azi,
-                      double *zen, unsigned int sz)
-{
-  unsigned int n;
-  double       yn;
-
-  for (n = 0; n < sz; n++) {
-    yn     = clip(y[n], 1);
-    azi[n] = azimuth_on_line(x[n], sqrt(1 - yn * yn));
-    zen[n] = (1 - yn) * PI / 2;
-  }
-}
-
 /* Mollweide: ellipse, equal area, 2b-sin(2b) = pi(1-cos(zen)), y = cos(b) */
 static void sph2mollweide(const double *azi, const double *zen, double *x,
                           double *y, unsigned int sz)
@@ -332,8 +307,8 @@ static void deleteMTXMap(MTXMap *x)
 
 static void mTXMapUnknown(MTXMap *x, t_symbol *s)
 {
-  pd_error(x, "[%s]: unknown map '%s', use mercator, apian, mollweide, "
-           "hammer, or winkel", x->name, s->s_name);
+  pd_error(x, "[%s]: unknown map '%s', use mercator, mollweide, hammer, "
+           "or winkel", x->name, s->s_name);
 }
 
 /* choose the projection, used with the next matrix */
@@ -341,8 +316,6 @@ static void mtx_sph2map_map(MTXMap *x, t_symbol *s)
 {
   if (s == gensym("mercator"))
     x->convert = sph2mercator;
-  else if (s == gensym("apian"))
-    x->convert = sph2apian;
   else if (s == gensym("mollweide"))
     x->convert = sph2mollweide;
   else if (s == gensym("hammer"))
@@ -358,9 +331,6 @@ static void mtx_map2sph_map(MTXMap *x, t_symbol *s)
   if (s == gensym("mercator")) {
     x->convert = mercator2sph;
     x->edge    = square_edge;
-  } else if (s == gensym("apian")) {
-    x->convert = apian2sph;
-    x->edge    = ellipse_edge;
   } else if (s == gensym("mollweide")) {
     x->convert = mollweide2sph;
     x->edge    = ellipse_edge;
@@ -390,7 +360,7 @@ static void *newMTXSph2Map(t_symbol *s)
 {
   MTXMap *x = newMTXMap(mtx_sph2map_class, "mtx_sph2map");
 
-  x->convert = sph2apian;
+  x->convert = sph2hammer;
   if (s != &s_)
     mtx_sph2map_map(x, s);
   return ((void *)x);
@@ -400,7 +370,7 @@ static void *newMTXMap2Sph(t_symbol *s)
 {
   MTXMap *x = newMTXMap(mtx_map2sph_class, "mtx_map2sph");
 
-  x->convert  = apian2sph;
+  x->convert  = hammer2sph;
   x->edge     = ellipse_edge;
   x->mask_out = outlet_new(&x->x_obj, gensym("matrix"));
   if (s != &s_)

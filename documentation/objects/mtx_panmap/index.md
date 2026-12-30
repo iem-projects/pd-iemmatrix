@@ -25,6 +25,16 @@ inlets:
     description: name of a table with the colors of the map, as in mtx_image
   - type: map <symbol>
     description: "projection of the map: mercator, mollweide, hammer, or winkel"
+  - type: landmarks <matrix>
+    description: \(3\times L\) matrix with \(L\) directions as Cartesian vectors, one per column, to be numbered on the map
+  - type: landmarks <float>
+    description: 0 hides and 1 shows the numbers
+  - type: landmarks color <float> <float>
+    description: color of the numbers and, optionally, of labels behind them, 0 for no labels (default)
+  - type: landmarks triangles <matrix>
+    description: \(T\times 3\) matrix with the numbers of three landmarks per triangle, whose edges are to be drawn
+  - type: landmarks triangles <float>
+    description: 0 hides and 1 shows the triangles
 outlets:
   1st:
   - type: matrix
@@ -49,7 +59,16 @@ If sources lie on top of each other, choose one by its number at the second inle
 The first inlet and the outlet work as in {{< pdobj mtx_pandisc >}}, so that one can replace the other: the lengths of the vectors are kept, and matrices at the inlet only update the picture.
 There are no dots until the first matrix arrives, and `[mtx_panmap]` can be used just to display a map.
 
+## Landmarks
+
+The message `landmarks matrix 3 L ...` at the third inlet writes the numbers 1 to \(L\) at the given directions, e.g. those of loudspeakers. The numbers follow when another projection is selected, and they cannot be moved with the mouse. To make the message from a matrix, use `[list prepend landmarks]` and `[list trim]`.
+
+The message `landmarks color` adapts the numbers to the colors of the map. The colors are given as three digits from 0 to 9 for red, green, and blue, e.g. 990 for yellow. By default, there is no label behind the numbers, so that the map remains visible; `landmarks color 141 999` writes dark green numbers on white labels. `landmarks 0` hides the numbers, and `landmarks 1` shows them again.
+
+The message `landmarks triangles matrix T 3 ...` draws triangles between the landmarks as blue lines on great circles, leaving out the numbers. The matrix contains three numbers of landmarks per row, as in the output of {{< pdobj mtx_qhull >}}, so that the convex hull of a loudspeaker layout can be shown. Send the landmarks first and then the triangles. `landmarks triangles 0` hides the lines, and `landmarks triangles 1` shows them again.
+The subpatch `hull_lines` in the help patches of {{< pdobj mtx_vbap >}} and {{< pdobj mtx_allrad >}} shows how.
+
 ## Map
 
-The third inlet passes its messages to {{< pdobj mtx_image >}} below the grid. The matrix must contain the values of the pixels in the selected projection:
+The third inlet passes matrices and the message `colormap` to {{< pdobj mtx_image >}} below the grid. The matrix must contain the values of the pixels in the selected projection:
 {{< pdobj mtx_map2sph >}} with the same name provides the direction of each pixel, for which the values can be calculated, e.g. with {{< pdobj mtx_spherical_harmonics >}} or {{< pdobj mtx_vbap >}}. The subpatch `world_map` in the help patch shows how.
